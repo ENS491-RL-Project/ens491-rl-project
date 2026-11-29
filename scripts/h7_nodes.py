@@ -52,6 +52,7 @@ from src.skills.predicates import (  # noqa: E402
     door_approach_blocked,
     door_approach_clear,
     door_locked,
+    ball_away_from_agent,
     door_open,
     front_not,
 )
@@ -86,6 +87,8 @@ H7A_BUDGETS = {
     "move_blocker": dict(budget=600_000, eval_every=20_000),
     # Decision 0017 option 2, run with --no-freeze (docs/plans/2026-11-29_move_blocker_b_plan.md).
     "move_blocker_b": dict(budget=600_000, eval_every=20_000),
+    # Decision 0017 option 2, strict (docs/plans/2026-11-29_move_blocker_c_plan.md), --no-freeze.
+    "move_blocker_c": dict(budget=600_000, eval_every=20_000),
 }
 
 
@@ -136,6 +139,16 @@ def h7_primitive_specs():
         "move_blocker_b": dict(
             node_id="{0,10} move_blocker_b", m=10,
             goal=all_of(door_approach_clear(), carrying_nothing(), front_not("ball")),
+            initiation=door_approach_blocked(),
+            timeout=PRIMITIVE_TIMEOUT,
+            env_ids=[BLOCKED],
+            hook=compose(randomize_carrying(0.5, "key"),
+                         randomize_agent_pose(anchor=None)),
+        ),
+        # [0017 option 2 strict, Proposed] no ball in the agent's 3x3 neighbourhood at handoff.
+        "move_blocker_c": dict(
+            node_id="{0,13} move_blocker_c", m=13,
+            goal=all_of(door_approach_clear(), carrying_nothing(), ball_away_from_agent(2)),
             initiation=door_approach_blocked(),
             timeout=PRIMITIVE_TIMEOUT,
             env_ids=[BLOCKED],

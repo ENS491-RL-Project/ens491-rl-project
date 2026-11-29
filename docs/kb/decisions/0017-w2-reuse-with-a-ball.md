@@ -45,6 +45,13 @@ Option 1, stage 1 (`get_key_b` only, 2026-11-29): STABLE on 1 of 3 seeds; after 
 0.41–0.64, so it does not pass either ([plan and result](../../plans/2026-11-29_get_key_b_plan.md)). Untested:
 a mixture that includes Unlock/DoorKey starts, with `open_door` treated the same (option 3 as new nodes).
 
+Option 2-strict (`move_blocker_c`, no ball in the agent's 3×3 neighbourhood, 2026-11-29): STABLE 3 of 3, but
+`get_key` 0.44–0.63 and `unlock_pickup` 0.11–0.32 after its handoff, with `drop_held` and `open_door` failing too
+([plan and result](../../plans/2026-11-29_move_blocker_c_plan.md)). Option 2 is closed. The other agent's mixture
+candidate `get_key_robust` (option 3, key only) keeps the home task (Unlock 0.90–0.97) but reaches 0.63–0.88
+after the handoff ([report](../../plans/2026-11-29_development_execution_report.md) §1). Remaining: option 3 as a
+ball-aware Unlock library (key, door, drop, and the selectors above them), costed as new nodes for C2.
+
 ## Affects
 W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in
 `scripts/h7_nodes.py` (a new spec string, not a change to `{0,5} move_blocker`); C2.
