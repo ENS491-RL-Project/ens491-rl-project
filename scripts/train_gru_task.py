@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -39,15 +40,18 @@ POLICY_TO_TASK = {
 }
 
 
-def load_original_splits(path, episodes):
+def load_original_splits(path, episodes, *, allow_task_subset=False):
     with path.open(encoding="utf-8") as f:
         saved = json.load(f)
     lookup = {(e["policy"], int(e["episode_id"])): i for i, e in enumerate(episodes)}
+    policies = {e["policy"] for e in episodes}
     result = {}
     all_indices = []
     for part in ("train", "val", "test"):
         result[part] = []
         for entry in saved[part]:
+            if allow_task_subset and entry["policy"] not in policies:
+                continue
             key = (entry["policy"], int(entry["episode_id"]))
             i = lookup[key]
             assert episodes[i]["seed"] == int(entry["seed"]), key
@@ -76,6 +80,9 @@ def load_episodes(data_dir, policy_to_task=None):
             ids = d["episode_ids"]
             seeds = d["episode_seeds"]
             successes = d["episode_successes"]
+            decision_offsets = d["decision_offsets"] if "decision_offsets" in d else np.zeros(len(lengths), dtype=int)
+            if len(decision_offsets) != len(lengths) or np.any(decision_offsets < 0) or np.any(decision_offsets > lengths):
+                raise ValueError("Decision offsets must lie inside each episode")
             assert obs.ndim == 2 and obs.shape[1] == 147
             assert len(ids) == len(obs)
             assert len(seeds) == len(successes) == len(lengths)
@@ -91,6 +98,7 @@ def load_episodes(data_dir, policy_to_task=None):
                     "policy": policy, "label": label, "episode_id": ep_id,
                     "seed": int(seeds[ep_id]), "success": bool(successes[ep_id]),
                     "observations": seq,
+                    "decision_offset": int(decision_offsets[ep_id]),
                 })
                 offset += count
             assert offset == len(obs)
@@ -133,7 +141,7 @@ class WindowDataset(Dataset):
         self.windows = []
         for ep_index in episode_indices:
             n_obs = len(episodes[ep_index]["observations"])
-            for end in range(1, n_obs + 1):
+            for end in range(episodes[ep_index].get("decision_offset", 0) + 1, n_obs + 1):
                 self.windows.append((ep_index, end))
 
     def __len__(self):
@@ -155,7 +163,7 @@ def collate(batch):
     return padded, lengths, labels
 
 
-def balanced_sampler(dataset, episodes, seed):
+def balanced_sampler(dataset, episodes, seed, num_samples=None):
     # Equal total weight per task; equal episode weight within each task.
     episodes_per_policy = np.bincount(
         [episodes[i]["label"] for i in {ep for ep, _ in dataset.windows}],
@@ -172,8 +180,23 @@ def balanced_sampler(dataset, episodes, seed):
     generator = torch.Generator().manual_seed(seed)
     return WeightedRandomSampler(
         torch.tensor(weights, dtype=torch.double),
-        num_samples=len(dataset), replacement=True, generator=generator,
+        num_samples=len(dataset) if num_samples is None else num_samples,
+        replacement=True, generator=generator,
     )
+
+
+def limit_replay(episodes, indices, old_task_count, quota, seed):
+    """Select old-task episodes only from the supplied training partition."""
+    if quota is None:
+        return list(indices)
+    if quota < 1:
+        raise ValueError("Replay quota must be positive")
+    rng = np.random.default_rng(seed)
+    retained = {i for i in indices if episodes[i]["label"] >= old_task_count}
+    for label in range(old_task_count):
+        candidates = [i for i in indices if episodes[i]["label"] == label]
+        retained.update(rng.choice(candidates, min(quota, len(candidates)), replace=False).tolist())
+    return [i for i in indices if i in retained]
 
 
 def logits_for(model, x, lengths):
@@ -226,6 +249,9 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("models/gru_task_500"))
     parser.add_argument("--device", choices=DEVICES, default="cpu")
     parser.add_argument("--task-set", choices=("legacy", "top-level"), default="legacy")
+    parser.add_argument("--tasks", nargs="+", help="Ordered subset of top-level tasks for incremental experiments")
+    parser.add_argument("--warm-start", type=Path, help="Previous-stage checkpoint with a matching task-label prefix")
+    parser.add_argument("--replay-episodes", type=int, help="Retained training episodes per old task")
     args = parser.parse_args()
     if args.seq_len < 1 or args.epochs < 1 or args.batch_size < 1 or args.patience < 1:
         parser.error("seq-len, epochs, batch-size, and patience must be positive")
@@ -234,23 +260,57 @@ def main():
     tasks, policy_to_task = TASKS, POLICY_TO_TASK
     if args.task_set == "top-level":
         from scripts.task_roots import TASK_POLICIES
-        tasks = tuple(TASK_POLICIES)
+        tasks = tuple(args.tasks or TASK_POLICIES)
+        if len(set(tasks)) != len(tasks) or any(name not in TASK_POLICIES for name in tasks):
+            parser.error("tasks must be distinct known top-level task names")
         policy_to_task = {name: i for i, name in enumerate(tasks)}
+    elif args.tasks or args.warm_start or args.replay_episodes is not None:
+        parser.error("tasks and warm-start require the top-level task set")
     episodes = load_episodes(args.data_dir, policy_to_task)
-    splits = (load_original_splits(args.original_splits, episodes) if args.original_splits
+    observation_policy = "rotate_right"
+    if args.task_set == "top-level":
+        manifest = json.loads((args.data_dir / "manifest.json").read_text())
+        observation_policy = manifest["observation_policy"]
+        if observation_policy not in ("rotate_right", "common_unlock"):
+            parser.error("Unsupported collection observation policy")
+    splits = (load_original_splits(args.original_splits, episodes, allow_task_subset=bool(args.tasks)) if args.original_splits
               else split_episodes(episodes, args.seed, group_by_seed=args.task_set == "top-level"))
     assert len(set(splits["train"]) & set(splits["val"])) == 0
     assert len(set(splits["train"]) & set(splits["test"])) == 0
     assert len(set(splits["val"]) & set(splits["test"])) == 0
+    full_training_windows = len(WindowDataset(episodes, splits["train"], args.seq_len))
+    previous = torch.load(args.warm_start, map_location="cpu", weights_only=True) if args.warm_start else None
+    old_task_count = len(previous["task_names"]) if previous else 0
+    all_training_indices = set(splits["train"])
+    splits["train"] = limit_replay(episodes, splits["train"], old_task_count,
+                                   args.replay_episodes, args.seed)
+    replay_bytes = sum(episodes[i]["observations"].nbytes for i in splits["train"]
+                       if episodes[i]["label"] < old_task_count)
+    for index in all_training_indices - set(splits["train"]):
+        episodes[index]["observations"] = np.empty((0, 147), dtype=np.float32)
 
     datasets = {name: WindowDataset(episodes, indices, args.seq_len) for name, indices in splits.items()}
     train_loader = DataLoader(datasets["train"], batch_size=args.batch_size,
-                              sampler=balanced_sampler(datasets["train"], episodes, args.seed), collate_fn=collate)
+                              sampler=balanced_sampler(datasets["train"], episodes, args.seed,
+                                                       num_samples=full_training_windows), collate_fn=collate)
     val_loader = DataLoader(datasets["val"], batch_size=args.batch_size, shuffle=False, collate_fn=collate)
     test_loader = DataLoader(datasets["test"], batch_size=args.batch_size, shuffle=False, collate_fn=collate)
-    model = GRUTaskIdentifier(obs_dim=147, hidden_size=64, num_tasks=len(tasks), lr=args.lr).to(device)
+    if args.warm_start:
+        old_names = previous["task_names"]
+        if (not old_names or list(tasks[:len(old_names)]) != old_names
+                or previous["obs_dim"] != 147 or previous["hidden_size"] != 64):
+            parser.error("warm-start task labels and architecture must match the new task prefix")
+        if previous.get("routing", {}).get("observation_policy") != observation_policy:
+            parser.error("warm-start observation policy must match the dataset")
+    model = GRUTaskIdentifier(obs_dim=147, hidden_size=64,
+                              num_tasks=len(previous["task_names"]) if previous else len(tasks), lr=args.lr)
+    if previous:
+        model.load_state_dict(previous["model_state_dict"])
+        model.register_new_task(len(tasks) - 1)
+    model.to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     best_loss, best_state, best_epoch, bad_epochs = float("inf"), None, 0, 0
+    updates = 0
     print(f"Device: {device} | sequence length: {args.seq_len}")
     for name in ("train", "val", "test"):
         print(f"{name}: {len(splits[name])} episodes, {len(datasets[name])} windows")
@@ -264,6 +324,7 @@ def main():
             loss = nn.functional.cross_entropy(logits_for(model, x, lengths), y)
             loss.backward()
             optimizer.step()
+            updates += 1
             loss_sum += loss.item() * len(y)
             seen += len(y)
         val = evaluate(model, val_loader, device, len(tasks))
@@ -286,8 +347,18 @@ def main():
                 "num_tasks": len(tasks), "seq_len": args.seq_len,
                 "policy_names": list(policy_to_task), "task_names": list(tasks),
                 "policy_to_task": policy_to_task, "best_epoch": best_epoch, "seed": args.seed,
-                "routing": {"observation_policy": "rotate_right", "min_observations": 20,
-                            "confirmation_steps": 3} if args.task_set == "top-level" else {}}, model_path)
+                "warm_start_sha256": hashlib.sha256(args.warm_start.read_bytes()).hexdigest() if args.warm_start else None,
+                "observer": manifest.get("observer") if args.task_set == "top-level" else None,
+                "observation_execution_version": manifest.get("observation_execution_version", 1)
+                if args.task_set == "top-level" else None,
+                "training": {"updates": updates, "epochs": epoch, "replay_episodes": args.replay_episodes,
+                             "retained_old_observation_bytes": replay_bytes,
+                             "windows_per_epoch": full_training_windows,
+                             "retained_episodes": len(splits["train"])},
+                "routing": {"observation_policy": observation_policy,
+                            "min_observations": 1 if observation_policy == "common_unlock" else 20,
+                            "confirmation_steps": 1 if observation_policy == "common_unlock" else 3}
+                if args.task_set == "top-level" else {}}, model_path)
     (args.output_dir / f"gru_seq{args.seq_len}_metrics.json").write_text(json.dumps(test, indent=2))
     split_info = {
         name: [{"policy": episodes[i]["policy"], "episode_id": int(episodes[i]["episode_id"]),

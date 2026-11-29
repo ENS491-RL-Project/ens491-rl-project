@@ -87,7 +87,7 @@ def _run_live():
     from src.task_detection.routing import load_router
     from src.training.node_trainer import execution_env_factory
 
-    path = Path(st.text_input("Trained GRU checkpoint", "runs/v2/gru/top_tasks_s42/gru_seq20_best.pt"))
+    path = Path(st.text_input("Trained GRU checkpoint", "runs/v2/gru/plan2_replay_full_s42/stage3/calibrated.pt"))
     env_id = st.selectbox("Environment", ["MiniGrid-Unlock-v0", "MiniGrid-DoorKey-6x6-v0",
                                             "MiniGrid-UnlockPickup-v0"])
     seed = int(st.number_input("Episode seed", min_value=0, value=42))
