@@ -43,11 +43,19 @@ class GRUTaskIdentifier(nn.Module):
         hidden_size: int = 64,
         num_tasks: int = 1,
         lr: float = 1e-3,
+        temperature: float = 1.0,
+        confidence_threshold: Optional[float] = None,
     ) -> None:
         super().__init__()
         self.obs_dim = obs_dim
         self.hidden_size = hidden_size
         self._num_tasks = num_tasks
+        if temperature <= 0:
+            raise ValueError("Temperature must be positive")
+        self.temperature = float(temperature)
+        self.confidence_threshold = self.CONFIDENCE_THRESHOLD if confidence_threshold is None else confidence_threshold
+        if not 0 <= self.confidence_threshold <= 1:
+            raise ValueError("Confidence threshold must be between zero and one")
 
         self.gru = nn.GRU(input_size=obs_dim, hidden_size=hidden_size, batch_first=True)
         self.head = nn.Linear(hidden_size, num_tasks)
@@ -84,10 +92,10 @@ class GRUTaskIdentifier(nn.Module):
         with torch.no_grad():
             _, h_n = self.gru(x)          # h_n: (1, 1, hidden_size)
             logits = self.head(h_n.squeeze())  # (num_tasks,)
-        probs = F.softmax(logits, dim=-1)
+        probs = F.softmax(logits / self.temperature, dim=-1)
         confidence = probs.max().item()
         predicted = probs.argmax().item()
-        task_id: TaskID = predicted if confidence >= self.CONFIDENCE_THRESHOLD else -1
+        task_id: TaskID = predicted if confidence >= self.confidence_threshold else -1
         return GRUOutput(task_id=task_id, confidence=confidence, all_probs=probs.detach())
 
     def register_new_task(self, task_id: TaskID) -> None:

@@ -1,0 +1,8 @@
+{
+  "accepted": false,
+  "strategies": {
+    "shared": false,
+    "per_task": false
+  },
+  "scope": "all three held-out-task folds, four scene variants, three training seeds"
+}

@@ -1,0 +1,13 @@
+{
+  "loss": 0.00012791515256847357,
+  "accuracy": 1.0,
+  "macro_accuracy": 1.0,
+  "per_task_accuracy": [
+    1.0,
+    1.0
+  ],
+  "counts": [
+    75,
+    375
+  ]
+}
