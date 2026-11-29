@@ -85,8 +85,8 @@ def episode(node, prefix, env, seed):
     return {"seed": seed, "prefix_ok": True, **r}
 
 
-def row(node, prefix, hook, seeds):
-    env = execution_env_factory(BLOCKED, hook)()
+def row(node, prefix, hook, seeds, env_id=BLOCKED):
+    env = execution_env_factory(env_id, hook)()
     try:
         eps = [episode(node, prefix, env, s) for s in seeds]
     finally:

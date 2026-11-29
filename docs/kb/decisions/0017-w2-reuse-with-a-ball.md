@@ -40,6 +40,11 @@ H2 / H5 after its handoff are 0.15–0.22 / 0.10–0.17, far under the 0.90 bar;
 [`results.md`](../results.md)). A stricter variant of option 2 (the ball at distance ≥ 2) is untested. Next: option 1,
 `get_key_b`.
 
+Option 1, stage 1 (`get_key_b` only, 2026-11-29): STABLE on 1 of 3 seeds; after the handoff 0.92–0.95 on two seeds
+(handoffs it never trained on included), but Unlock retention 0.74–0.80 and the frozen `open_door` after it
+0.41–0.64, so it does not pass either ([plan and result](../../plans/2026-11-29_get_key_b_plan.md)). Untested:
+a mixture that includes Unlock/DoorKey starts, with `open_door` treated the same (option 3 as new nodes).
+
 ## Affects
 W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in
 `scripts/h7_nodes.py` (a new spec string, not a change to `{0,5} move_blocker`); C2.
