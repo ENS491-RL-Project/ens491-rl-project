@@ -1,0 +1,38 @@
+# 0017 — How W2 reuses the Unlock skills when a ball lies in the room
+
+Status: Proposed
+Date: 2026-11-29   Approved by: —   Source: A5 probes, 2026-11-29 ([oracle](../../plans/2026-11-29_A5_transfer_probe_plan.md), [learned handoff](../../plans/2026-11-29_A5_learned_handoff_plan.md))
+Reviewed by Emir: no
+
+## Problem
+The frozen `get_key` (and so `unlock_door`, `unlock_pickup`) fails once a ball lies in the room:
+0.402 with the ball moved by an oracle, 0.00 after a learned `move_blocker` (0/493, 2/480, 1/483), against
+0.98 with the ball removed. After the learned handoff the ball is in the cell in front of the agent and
+`get_key` picks it up and loops on `pickup`. W2 (T9a vs T9b) cannot start from the nodes as they are.
+Nothing below is decided or implemented.
+
+## Options
+1. **A new `get_key` on the BlockedUnlockPickup start** (a copy node, e.g. `get_key_b`, trained with the
+   learned handoff or the oracle as its reset hook), with `unlock_door_b` and `unlock_pickup_b` above it.
+   Leaves frozen nodes untouched; adds a node per ball-affected skill (C2 cost: nodes per task).
+2. **Change what `move_blocker` leaves**: a new `move_blocker` whose goal also needs the ball out of the
+   agent's front cell or far from it. Reuses every Unlock skill unchanged; a new spec and hash, and it
+   fits only this handoff.
+3. **Retrain the Unlock skills with balls in their reset distribution.** Fixes it at the source but
+   touches nodes that are FROZEN and never retrained (CLAUDE.md); it would be new nodes anyway.
+
+## Evidence
+The experiment that settles it, not an argument:
+- Train option 2 first (cheapest: one primitive, ~4 minutes a seed): `move_blocker_b` with goal
+  `door approach clear ∧ hand empty ∧ ball not in the front cell`, seeds 42–44, same budget and stopping
+  rule as the pilot. Then rerun `scripts/eval_a5_handoff.py` rows H1, H2, H5 on its checkpoints.
+  Option 2 stands if H2 and H5 ≥ 0.90 on all three seeds.
+- If not, train `get_key_b` (option 1) on the same handoff and score H1 and, for retention, `get_key`'s
+  home row (Unlock, 0.98). Whichever option reaches H5 ≥ 0.90 at the lowest total env steps is the
+  cost point for C2.
+- Open: whether the ball's object id or its position in the view makes `get_key` pick it up (one frozen
+  checkpoint, one pilot seed). A swapped-colour ball probe would say; it does not change the options.
+
+## Affects
+W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in
+`scripts/h7_nodes.py` (a new spec string, not a change to `{0,5} move_blocker`); C2.

@@ -42,36 +42,97 @@ from train_solve_doorkey import build_t5  # noqa: E402
 RUNS = REPO / "runs" / "v2"
 
 
+class _InvocationCycle:
+    """Observe a persistent cycle within one primitive invocation, never across handoffs.
+
+    For the deterministic, memoryless policies in this audit, require two complete
+    traversals of the same cycle. A single no-op is only a state repeat.
+    """
+
+    def __init__(self):
+        self.frame = None
+        self.seen = {}
+        self.steps = self.repeat_steps = 0
+        self.period = None
+
+    def observe(self, frame, before, after):
+        if frame is not self.frame:
+            self.frame = frame
+            self.seen = {before: 0}
+            self.steps = self.repeat_steps = 0
+            self.period = None
+        self.steps += 1
+        previous = self.seen.get(after)
+        period = None if previous is None else self.steps - previous
+        self.repeat_steps = (self.repeat_steps + 1 if period == self.period
+                             else 1) if period is not None else 0
+        self.period = period
+        self.seen[after] = self.steps
+
+    def evidence(self, sv):
+        if (self.period is None or self.repeat_steps <= self.period
+                or self.frame.node.goal(sv)):
+            return None
+        return {"node": self.frame.node.id, "period": self.period,
+                "complete_cycles": (self.repeat_steps - 1) // self.period + 1}
+
+
 def episode(node, env, seed) -> dict:
     """One argmax episode as `evaluation.run_episode` runs it, plus what failed."""
     obs, _ = env.reset(seed=seed)
     u = env.unwrapped
     version, sv = 0, build_state_view(env, 0)
     ex = Executor(node)
-    seen, loop_node, acting, ended, steps = {_full_state(u)}, None, None, False, 0
+    state = _full_state(u)
+    seen, acting, ended, steps = {state}, None, False, 0
+    state_repeats, first_repeat_node = 0, None
+    cycle = _InvocationCycle()
     while steps < node.timeout:
         action = ex.act(obs, sv)
         if action is None:
             break
-        acting = ex.stack[-1].node.id
+        frame = ex.stack[-1]
+        acting = frame.node.id
+        before = state
         obs, _, terminated, truncated, _ = env.step(action)
         steps += 1
         version += 1
         sv = build_state_view(env, version)
         ex.observe_reward(0.0)
         state = _full_state(u)
-        if loop_node is None and state in seen:
-            loop_node = acting
+        cycle.observe(frame, before, state)
+        if state in seen:
+            state_repeats += 1
+            if first_repeat_node is None:
+                first_repeat_node = acting
         seen.add(state)
         if terminated or truncated:
             ended = True
             break
     success = bool(node.goal(sv))
+    loop = cycle.evidence(sv) if not success else None
+    root_decisions = sum(e.event == "SELECT" and e.depth == 2 for e in ex.trace)
+    if success:
+        termination_reason = "success"
+    elif ended and steps < node.timeout:
+        termination_reason = "env_ended"
+    elif steps >= node.timeout:
+        termination_reason = "root_timeout"
+    elif ex.finished and not node.is_primitive and root_decisions >= node.max_decisions:
+        termination_reason = "decision_limit"
+    elif ex.finished and not node.is_primitive and not any(c.available(sv) for c in node.children):
+        termination_reason = "no_child_available"
+    else:
+        termination_reason = "executor_timeout"
     label = None
     if not success:
-        label = ("env_ended" if ended and steps < node.timeout
-                 else f"loop:{loop_node}" if loop_node else f"timeout:{acting}")
+        label = (termination_reason if termination_reason in
+                 ("env_ended", "decision_limit", "no_child_available")
+                 else f"loop:{loop['node']}" if loop else f"timeout:{acting}")
     return {"seed": seed, "success": success, "steps": steps, "label": label,
+            "termination_reason": termination_reason,
+            "state_repeats": state_repeats, "first_repeat_node": first_repeat_node,
+            "loop_evidence": loop,
             "selected": ex.selected_children(),
             "child_timeouts": sum(e.event == "CLOSE" and e.outcome == "timeout" and e.depth > 1
                                   for e in ex.trace)}

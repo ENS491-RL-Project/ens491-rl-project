@@ -81,6 +81,8 @@ T9A_MAX_DECISIONS, T9B_MAX_DECISIONS = 12, 8
 H7A_BUDGETS = {
     "drop_held": dict(budget=100_000, eval_every=10_000),
     "pickup_box": dict(budget=1_000_000, eval_every=20_000),
+    # Pilot only (2026-11-29, run with --no-freeze): H-7b has no plan yet, so this is not its budget.
+    "move_blocker": dict(budget=600_000, eval_every=20_000),
 }
 
 
