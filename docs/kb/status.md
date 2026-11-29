@@ -8,6 +8,12 @@ Migrated from `ENS491_Project_State.md` on 2026-11-15; its last full text is in
 
 ## Local unattended follow-up
 
+2026-11-29 development plan executed through its acceptance gates. A mixed-colour/mixed-layout key candidate is STABLE on all three seeds, but independent real-handoff success 0.628–0.878 fails the library gate. Dependent actor/composite and T9/five-seed cost work stays gated. Recognition-observer action counters were fixed and affected GRU/AE data recollected under execution version 2. Full replay plus calibration succeeds on known episode tasks; bounded replay and continuous hidden-source streams miss criteria. AE joint novelty criteria fail. Persistent v2 lifecycle and growth-order pilots solve DoorKey 100/100 in both arms on all three seeds. Automatic novelty growth remains disabled. [Execution report](../plans/2026-11-29_development_execution_report.md).
+
+2026-11-29 sequential robustness follow-up completed. Blue/yellow DoorKey succeeds at 1.00, grey at 0.63 and red at 0.50, with the supplied-root control reproducing those losses. Nearby balls reduce task success to 0.21 / 0.34 / 0.18 across Unlock / DoorKey / UnlockPickup. Conditional GRU identity after successful observation stays 0.905–1.00. Incremental training with accumulated-data replay retains DoorKey identity at 1.00 and Unlock at 0.94–0.95 (initial 0.96). Episode-boundary switching measured. Actor robustness and bounded-data replay are next empirical questions. [Full report](../plans/2026-11-29_GRU_robustness.md).
+
+2026-11-29 upper-task follow-up: user selected recognition of Unlock, DoorKey and UnlockPickup roots. Three common-observer GRUs meet the preset known-task criteria, with online identity accuracy 0.96–1.00 and actual success matching supplied-root controls within 0.01. The observer already solves Unlock. Rotation-only models fail. Live GUI loads the seed-42 observer checkpoint by default. R-3 has a measured known-task implementation. Task switching, novel tasks and continual retraining remain open. [Protocol and results](../plans/2026-11-29_GRU_top_tasks.md).
+
 2026-11-29: trained GRU checkpoint and paired online routing evaluation added. Unlock supplied-root/routed success 1.00/0.16, DoorKey 1.00/0.56, 50 fresh episodes each. R-3 has an executable pilot, with recognition reliability still open. See [pilot](../plans/2026-11-29_GRU_routing_pilot.md). Boundary, lateral dependency and probability tests expanded. W2 remains pending decision 0017.
 
 ## Tracks
@@ -70,17 +76,17 @@ Task definitions are in v2 §12. ⬜ not started · 🔄 in progress · ✅ done
 
 | # | Task | SP | Status |
 |---|---|---|---|
-| R-1 | AE normalization, calibration, ROC-AUC; single vs per-task AE | 5 | ⬜ |
+| R-1 | AE normalization, calibration, ROC-AUC; single vs per-task AE | 5 | 🔄 shared/per-task leave-one-task-out benchmark complete, 2026-11-29; novelty acceptance fails |
 | R-2 | GRU dataset, accuracy vs N, old-task accuracy | 5 | 🔄 2026-11-15 (PR #18) — dataset and accuracy vs N done: 9 tasks, task-episode macro 63 / 83 / 85 / 85 / 85 % at N = 1 / 5 / 10 / 20 / 50 (3 seeds); old-task accuracy not measured |
-| R-3 | Task registry: GRU task id → root node | 3 | ⬜ |
+| R-3 | Task registry: GRU task id → root node | 3 | 🔄 Three upper-task roots routed and evaluated, 2026-11-29; automated task registration remains with G-1 |
 
 ### Track G — Growth (after H-6)
 
 | # | Task | SP | Status |
 |---|---|---|---|
-| G-1 | Lifecycle API: declare → train → stabilize → freeze → register | 5 | ⬜ |
-| G-2 | Composite-first heuristic + ablation | 8 | ⬜ |
-| G-3 | AE-triggered task declaration | 5 | ⬜ |
+| G-1 | Lifecycle API: declare → train → stabilize → freeze → register | 5 | ✅ local implementation, 2026-11-29; persistent root map, recovery/idempotence tests and real DoorKey pilot |
+| G-2 | Composite-first heuristic + ablation | 8 | 🔄 DoorKey growth-order pilot complete; full curriculum remains gated by the robust skill library |
+| G-3 | AE-triggered task declaration | 5 | 🔄 guarded detector/trigger/lifecycle connection implemented; joint AE gate failed, automatic training disabled |
 
 ### Track UI
 
