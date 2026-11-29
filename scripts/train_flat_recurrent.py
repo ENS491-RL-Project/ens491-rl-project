@@ -58,13 +58,13 @@ def evaluate(predict, node, env_id, seeds) -> EvalResult:
     try:
         for seed in seeds:
             obs, _ = env.reset(seed=seed)
-            state, start, steps, reached, truncated = None, np.ones(1, dtype=bool), 0, False, False
-            while not (reached or truncated):
+            state, start, steps, terminated, truncated = None, np.ones(1, dtype=bool), 0, False, False
+            while not (terminated or truncated):
                 action, state = predict(obs, state=state, episode_start=start, deterministic=True)
-                obs, _, reached, truncated, _ = env.step(int(action))
+                obs, _, terminated, truncated, info = env.step(int(action))
                 start = np.zeros(1, dtype=bool)
                 steps += 1
-            outcomes.append(bool(reached))
+            outcomes.append(bool(info["subgoal_reached"]))
             lengths.append(steps)
     finally:
         env.close()

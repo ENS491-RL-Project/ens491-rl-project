@@ -329,7 +329,7 @@ def test_subgoal_env_truncates_at_the_node_timeout():
     sg.reset(seed=0)
     for i in range(5):
         _, r, term, trunc, _ = sg.step(0)   # turn left: never reaches the key
-    assert trunc is True and term is False
+    assert term is True and trunc is False
     assert r == 0.0
 
 

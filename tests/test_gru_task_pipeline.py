@@ -34,6 +34,21 @@ def test_every_policy_maps_to_a_task():
     assert set(POLICY_TO_TASK.values()) == set(range(len(TASKS)))
 
 
+def test_macro_accuracy_counts_tasks_instead_of_source_policies(monkeypatch):
+    import scripts.train_gru_task as training
+    from torch.utils.data import DataLoader
+    model = torch.nn.Linear(1, 1)
+    labels = torch.arange(len(TASKS))
+    logits = torch.eye(len(TASKS)) * 20
+    monkeypatch.setattr(training, "logits_for", lambda model, x, lengths: logits)
+    batch = [(torch.zeros(1, OBS_DIM), int(label)) for label in labels]
+    loader = DataLoader(batch, batch_size=len(TASKS), collate_fn=collate)
+    result = training.evaluate(model, loader, "cpu")
+    assert result["accuracy"] == 1.0
+    assert result["macro_accuracy"] == 1.0
+    assert len(result["per_task_accuracy"]) == len(TASKS)
+
+
 def test_splits_are_disjoint_and_cover_every_task(tmp_path):
     _write_rollouts(tmp_path)
     episodes = load_episodes(tmp_path)

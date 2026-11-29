@@ -63,9 +63,10 @@ def set_seed(seed):
     torch.manual_seed(seed)
 
 
-def load_episodes(data_dir):
+def load_episodes(data_dir, policy_to_task=None):
+    policy_to_task = POLICY_TO_TASK if policy_to_task is None else policy_to_task
     episodes = []
-    for label, policy in enumerate(POLICIES):
+    for policy, label in policy_to_task.items():
         path = data_dir / f"{policy}.npz"
         if not path.exists():
             raise FileNotFoundError(f"Missing PPO dataset: {path}")
@@ -87,7 +88,7 @@ def load_episodes(data_dir):
                 seq = obs[offset:offset + count].copy()
                 assert len(seq) == count and np.all(ids[offset:offset + count] == ep_id)
                 episodes.append({
-                    "policy": policy, "label": POLICY_TO_TASK[policy], "episode_id": ep_id,
+                    "policy": policy, "label": label, "episode_id": ep_id,
                     "seed": int(seeds[ep_id]), "success": bool(successes[ep_id]),
                     "observations": seq,
                 })
@@ -96,10 +97,21 @@ def load_episodes(data_dir):
     return episodes
 
 
-def split_episodes(episodes, seed):
+def split_episodes(episodes, seed, *, group_by_seed=False):
     rng = np.random.default_rng(seed)
     result = {"train": [], "val": [], "test": []}
-    for label in range(len(TASKS)):
+    if group_by_seed:
+        seeds = np.array(sorted({e["seed"] for e in episodes}))
+        if len(seeds) < 7:
+            raise ValueError("Need at least 7 distinct seeds for nonempty splits")
+        rng.shuffle(seeds)
+        train_end = int(0.70 * len(seeds))
+        val_end = train_end + int(0.15 * len(seeds))
+        for name, selected in zip(result, (seeds[:train_end], seeds[train_end:val_end], seeds[val_end:])):
+            selected = set(selected.tolist())
+            result[name] = [i for i, e in enumerate(episodes) if e["seed"] in selected]
+        return result
+    for label in sorted({e["label"] for e in episodes}):
         indices = np.array([i for i, e in enumerate(episodes) if e["label"] == label])
         if len(indices) < 7:
             raise ValueError("Need at least 7 episodes per policy for nonempty splits")
@@ -147,7 +159,7 @@ def balanced_sampler(dataset, episodes, seed):
     # Equal total weight per task; equal episode weight within each task.
     episodes_per_policy = np.bincount(
         [episodes[i]["label"] for i in {ep for ep, _ in dataset.windows}],
-        minlength=len(TASKS),
+        minlength=max(e["label"] for e in episodes) + 1,
     )
     windows_per_episode = {}
     for ep, _ in dataset.windows:
@@ -172,11 +184,12 @@ def logits_for(model, x, lengths):
     return model.head(hidden[-1])
 
 
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, num_tasks=None):
+    num_tasks = len(TASKS) if num_tasks is None else num_tasks
     model.eval()
     total_loss = 0.0
-    correct = np.zeros(len(POLICIES), dtype=np.int64)
-    totals = np.zeros(len(POLICIES), dtype=np.int64)
+    correct = np.zeros(num_tasks, dtype=np.int64)
+    totals = np.zeros(num_tasks, dtype=np.int64)
     with torch.no_grad():
         for x, lengths, y in loader:
             x, y = x.to(device), y.to(device)
@@ -185,7 +198,7 @@ def evaluate(model, loader, device):
             predictions = logits.argmax(dim=1)
             y_np = y.cpu().numpy()
             pred_np = predictions.cpu().numpy()
-            for label in range(len(TASKS)):
+            for label in range(num_tasks):
                 mask = y_np == label
                 totals[label] += int(mask.sum())
                 correct[label] += int((pred_np[mask] == label).sum())
@@ -212,14 +225,20 @@ def main():
     parser.add_argument("--original-splits", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=Path("models/gru_task_500"))
     parser.add_argument("--device", choices=DEVICES, default="cpu")
+    parser.add_argument("--task-set", choices=("legacy", "top-level"), default="legacy")
     args = parser.parse_args()
     if args.seq_len < 1 or args.epochs < 1 or args.batch_size < 1 or args.patience < 1:
         parser.error("seq-len, epochs, batch-size, and patience must be positive")
     set_seed(args.seed)
     device = torch.device(resolve_device(args.device))
-    episodes = load_episodes(args.data_dir)
+    tasks, policy_to_task = TASKS, POLICY_TO_TASK
+    if args.task_set == "top-level":
+        from scripts.task_roots import TASK_POLICIES
+        tasks = tuple(TASK_POLICIES)
+        policy_to_task = {name: i for i, name in enumerate(tasks)}
+    episodes = load_episodes(args.data_dir, policy_to_task)
     splits = (load_original_splits(args.original_splits, episodes) if args.original_splits
-              else split_episodes(episodes, args.seed))
+              else split_episodes(episodes, args.seed, group_by_seed=args.task_set == "top-level"))
     assert len(set(splits["train"]) & set(splits["val"])) == 0
     assert len(set(splits["train"]) & set(splits["test"])) == 0
     assert len(set(splits["val"]) & set(splits["test"])) == 0
@@ -229,7 +248,7 @@ def main():
                               sampler=balanced_sampler(datasets["train"], episodes, args.seed), collate_fn=collate)
     val_loader = DataLoader(datasets["val"], batch_size=args.batch_size, shuffle=False, collate_fn=collate)
     test_loader = DataLoader(datasets["test"], batch_size=args.batch_size, shuffle=False, collate_fn=collate)
-    model = GRUTaskIdentifier(obs_dim=147, hidden_size=64, num_tasks=len(TASKS), lr=args.lr).to(device)
+    model = GRUTaskIdentifier(obs_dim=147, hidden_size=64, num_tasks=len(tasks), lr=args.lr).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     best_loss, best_state, best_epoch, bad_epochs = float("inf"), None, 0, 0
     print(f"Device: {device} | sequence length: {args.seq_len}")
@@ -247,7 +266,7 @@ def main():
             optimizer.step()
             loss_sum += loss.item() * len(y)
             seen += len(y)
-        val = evaluate(model, val_loader, device)
+        val = evaluate(model, val_loader, device, len(tasks))
         print(f"Epoch {epoch:02d} | train_loss={loss_sum/max(1,seen):.4f} | "
               f"val_loss={val['loss']:.4f} | val_acc={val['accuracy']:.3f} | "
               f"val_macro={val['macro_accuracy']:.3f}")
@@ -259,13 +278,17 @@ def main():
                 print("Early stopping")
                 break
     model.load_state_dict(best_state)
-    test = evaluate(model, test_loader, device)
+    test = evaluate(model, test_loader, device, len(tasks))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     model_path = args.output_dir / f"gru_seq{args.seq_len}_best.pt"
     split_path = args.output_dir / f"gru_seq{args.seq_len}_splits.json"
     torch.save({"model_state_dict": best_state, "obs_dim": 147, "hidden_size": 64,
-                "num_tasks": len(TASKS), "seq_len": args.seq_len,
-                "policy_names": list(POLICIES), "task_names": list(TASKS), "policy_to_task": POLICY_TO_TASK, "best_epoch": best_epoch, "seed": args.seed}, model_path)
+                "num_tasks": len(tasks), "seq_len": args.seq_len,
+                "policy_names": list(policy_to_task), "task_names": list(tasks),
+                "policy_to_task": policy_to_task, "best_epoch": best_epoch, "seed": args.seed,
+                "routing": {"observation_policy": "rotate_right", "min_observations": 20,
+                            "confirmation_steps": 3} if args.task_set == "top-level" else {}}, model_path)
+    (args.output_dir / f"gru_seq{args.seq_len}_metrics.json").write_text(json.dumps(test, indent=2))
     split_info = {
         name: [{"policy": episodes[i]["policy"], "episode_id": int(episodes[i]["episode_id"]),
                 "seed": int(episodes[i]["seed"]), "success": bool(episodes[i]["success"])}
@@ -275,7 +298,7 @@ def main():
     split_path.write_text(json.dumps(split_info, indent=2), encoding="utf-8")
     print("\n=== FINAL TEST ===")
     print(f"Best epoch: {best_epoch} | accuracy: {test['accuracy']:.4f} | macro: {test['macro_accuracy']:.4f}")
-    for name, accuracy, count in zip(TASKS, test["per_task_accuracy"], test["counts"]):
+    for name, accuracy, count in zip(tasks, test["per_task_accuracy"], test["counts"]):
         print(f"{name:22s}: accuracy={accuracy:.3f}, windows={count}")
     print(f"Saved model: {model_path}\nSaved splits: {split_path}")
 

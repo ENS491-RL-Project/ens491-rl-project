@@ -10,7 +10,7 @@ Architectural flow display:
 
 Modes:
   Demo mode (default): loads runs/demo_state.pkl as a plain dict of metrics.
-  Live mode (sidebar toggle): imports TaskLifecycleManager and polls get_state().
+  Live mode: routes a MiniGrid episode through a trained GRU and frozen v2 roots.
 """
 
 from __future__ import annotations
@@ -76,52 +76,37 @@ def _load_demo_state() -> dict:
 # Live state (optional)
 # ---------------------------------------------------------------------------
 
-@st.cache_resource
-def _get_tlm():
-    from src.options.task_lifecycle import TaskLifecycleManager
-    return TaskLifecycleManager()
+def _run_live():
+    import sys
+    repo = Path(__file__).resolve().parents[2]
+    for directory in (repo, repo / "scripts"):
+        if str(directory) not in sys.path:
+            sys.path.insert(0, str(directory))
+    from scripts.task_roots import load_task
+    from src.skills.registry import NodeRegistry
+    from src.task_detection.routing import load_router
+    from src.training.node_trainer import execution_env_factory
 
+    path = Path(st.text_input("Trained GRU checkpoint", "runs/v2/gru/top_tasks_s42/gru_seq20_best.pt"))
+    env_id = st.selectbox("Environment", ["MiniGrid-Unlock-v0", "MiniGrid-DoorKey-6x6-v0",
+                                            "MiniGrid-UnlockPickup-v0"])
+    seed = int(st.number_input("Episode seed", min_value=0, value=42))
+    if not path.is_file():
+        st.info("Select a trained checkpoint produced by scripts/train_gru_task.py.")
+        return
+    if st.button("Run episode"):
+        registry = NodeRegistry(repo / "runs/v2")
+        def root_for_name(name):
+            node, temporary_env, _, _ = load_task(name, registry)
+            temporary_env.close()
+            return node
 
-def _live_state_dict(tlm) -> dict:
-    s = tlm.get_state()
-    mc = tlm.meta_controllers.get(1)
-    history = mc.selection_history[-20:] if mc else []
-    active_id = s.active_option.option_id if s.active_option else None
-    active_steps = s.active_option.step_count if s.active_option else 0
-    training_col = (
-        f"{{{s.active_column.n},{s.active_column.m}}}"
-        if s.active_column else None
-    )
-    cols = [
-        {
-            "n": c.n, "m": c.m, "frozen": c.frozen,
-            "lateral_source": (
-                f"{{{c.lateral_source.n},{c.lateral_source.m}}}"
-                if c.lateral_source else None
-            ),
-        }
-        for c in tlm.columns.values()
-    ]
-    return {
-        "ae_error": s.ae_last_error,
-        "ae_threshold": tlm.ae.threshold,
-        "is_novel": s.ae_last_error > tlm.ae.threshold,
-        "gru_task_id": s.current_task_id,
-        "gru_confidence": s.gru_confidence,
-        "gru_all_probs": [],
-        "columns": cols,
-        "meta_controllers": [
-            {"layer": n, "n_options": mc.n_options, "step_count": mc._step_count}
-            for n, mc in tlm.meta_controllers.items()
-        ],
-        "selection_history": history,
-        "active_option_id": active_id,
-        "active_option_steps": active_steps,
-        "last_action": None,
-        "last_reward": None,
-        "is_training": s.is_training,
-        "training_column": training_col,
-    }
+        router = load_router(path, root_for_name)
+        env = execution_env_factory(env_id)()
+        try:
+            st.json(router.run_episode(env, seed))
+        finally:
+            env.close()
 
 
 # ---------------------------------------------------------------------------
@@ -225,22 +210,15 @@ def main() -> None:
     with st.sidebar:
         st.header("Settings")
         live_mode = st.toggle("Live Mode", value=False)
-        if live_mode:
-            refresh_interval = st.slider("Refresh (s)", 1, 10, 2)
         st.divider()
         st.markdown("**Stack**")
         st.markdown("- PyTorch 2.x + SB3\n- MiniGrid / Gymnasium\n- Progressive Networks")
 
     # Load state
     if live_mode:
-        try:
-            tlm = _get_tlm()
-            d = _live_state_dict(tlm)
-        except Exception as e:
-            st.error(f"Live mode error: {e}")
-            d = _load_demo_state()
-    else:
-        d = _load_demo_state()
+        _run_live()
+        return
+    d = _load_demo_state()
 
     # Render panels
     _render_ae(d)
@@ -255,12 +233,6 @@ def main() -> None:
     with right:
         _render_option_history(d)
         _render_current(d)
-
-    # Auto-refresh in live mode
-    if live_mode:
-        time.sleep(refresh_interval)
-        st.rerun()
-
 
 if __name__ == "__main__":
     main()

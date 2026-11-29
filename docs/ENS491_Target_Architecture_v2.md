@@ -285,7 +285,7 @@ Trained with SB3 PPO on a `SubgoalEnv` wrapper around a MiniGrid env:
 - `reset()` applies the node's **initial-condition hook**, derived from `initiation` (e.g. `open_door`
   starts with the key already in hand), and asserts `not goal(s0)` **[A: F7]**.
 - reward = `1 − 0.9 · (steps / timeout)` when `goal(state)` becomes true, else 0 (same shape as MiniGrid's own reward).
-- `terminated` when `goal(state)`, `truncated` at `timeout`.
+- Skill success, exhausted skill budget and base termination set `terminated`. Only an external time limit on a continuing skill sets `truncated`. Read `info["subgoal_reached"]` for success.
 
 **Reward is defined by the node's own goal — never by the env's reward [A: F10].** This rule is shared
 with §5.2 and holds at every level. It is what keeps the hard rule "a parent's SMDP reward and a
@@ -338,12 +338,12 @@ class OptionEnv(gym.Wrapper):
         self.decisions += 1
         reached = node.goal(self.sv)
         R = (1 - 0.9 * self.steps / node.timeout) if reached else 0.0   # own goal only [A: F10]
-        truncated = (trunc or self.steps >= node.timeout
+        terminated = (reached or term or self.steps >= node.timeout
                      or self.decisions >= node.max_decisions            # mandatory [A: F2]
                      or not any(self.action_masks()))                   # [A: F3]
-        info = {"k": k, "child_id": child.id, "child_outcome": ex.last_outcome,
+        info = {"subgoal_reached": reached, "k": k, "child_id": child.id, "child_outcome": ex.last_outcome,
                 "reselections": ex.reselections}                        # [A: F14]
-        return self.obs, R, reached, truncated and not reached, info
+        return self.obs, R, terminated, trunc and not terminated, info
 
     def action_masks(self):                        # consumed by MaskablePPO
         return [c.available(self.sv) for c in node.children]
@@ -356,7 +356,7 @@ class OptionEnv(gym.Wrapper):
   condition — such a node could never learn. It happened to work for `{1,1} unlock_door` only because
   "door open" *is* `MiniGrid-Unlock-v0`'s success condition.
 - **Never an empty mask [A: F3]:** `MaskablePPO` requires at least one valid action. When no child is
-  available the episode ends instead (`terminated` if the node's goal holds, else `truncated`); the
+  available the episode ends instead (`terminated` with success recorded separately); the
   executor closes the frame before any policy call. A mask reaching a policy is asserted to have ≥1 True.
 - **Discounting:** between decisions, PPO's ordinary per-step γ is used instead of the exact γᵏ. This
   is the standard practical approximation; exact γᵏ is a 🧪 refinement. `info["k"]` is logged on

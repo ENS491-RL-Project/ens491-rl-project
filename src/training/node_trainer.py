@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import time
+from types import SimpleNamespace
 from pathlib import Path
 from typing import Callable, Optional, Sequence
 
@@ -251,6 +252,14 @@ def train_primitive(
     dev = resolve_device(device)
     node.status = NodeStatus.TRAINING
 
+    if node.lateral_sources:
+        source, = node.lateral_sources
+        if not source.frozen or source.policy is None:
+            raise ValueError(f"{node.id}: load and freeze the lateral source before training")
+        if lateral_source is None:
+            lateral_source = SimpleNamespace(policy=source.policy.sb3_policy)
+        elif lateral_source.policy is not source.policy.sb3_policy:
+            raise ValueError(f"{node.id}: training lateral differs from the declared source")
     vec = make_training_vec_env(
         node, env_ids, reset_hook, n_envs=n_envs, seed=seed, normalize=normalize
     )
@@ -601,8 +610,15 @@ def load_frozen_primitive(
     device: str = "cpu",
 ) -> SkillNode:
     """Build the policy, load the checkpoint, and verify the spec hash [A: F18]."""
+    lateral = None
+    if node.lateral_sources:
+        source, = node.lateral_sources
+        if not source.frozen:
+            load_frozen_primitive(source, registry, source.env_ids[0], device=device,
+                                  normalize=source.normalize_obs)
+        lateral = SimpleNamespace(policy=source.policy.sb3_policy)
     attach_sb3_primitive_policy(node, env_id, reset_hook,
-                                normalize=normalize, device=device)
+                                normalize=normalize, device=device, lateral_source=lateral)
     registry.load_into(node, require_frozen=True)
     return node
 

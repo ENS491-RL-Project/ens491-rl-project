@@ -80,11 +80,6 @@ class NodeRegistry:
         d = Path(run_dir) if run_dir is not None else self.node_dir(node.id)
         if not overwrite:
             self.ensure_can_save(node, run_dir=d)
-        d.mkdir(parents=True, exist_ok=True)
-
-        if node.policy is not None and hasattr(node.policy, "state_dict"):
-            torch.save(node.policy.state_dict(), d / STATE_DICT_NAME)
-
         meta: dict[str, Any] = {
             "id": node.id,
             "n": node.n,
@@ -98,8 +93,19 @@ class NodeRegistry:
         meta.update(node.meta)
         if extra_meta:
             meta.update(extra_meta)
+        if node.lateral_sources:
+            from src.training.run_store import policy_hash
+            hashes = [policy_hash(s.policy) for s in node.lateral_sources]
+            if None in hashes:
+                raise ValueError(f"{node.id}: missing lateral source weights")
+            meta["lateral_policy_sha256"] = hashes
         if node.children:
             meta[CHILD_HASHES] = _child_hashes(node)   # decision 0016; set last, never stale
+
+        d.mkdir(parents=True, exist_ok=True)
+
+        if node.policy is not None and hasattr(node.policy, "state_dict"):
+            torch.save(node.policy.state_dict(), d / STATE_DICT_NAME)
 
         (d / META_NAME).write_text(json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
         return d
@@ -141,6 +147,13 @@ class NodeRegistry:
 
         # Decision 0016: spec_hash does not cover weights, so a parent also pins its
         # children's. A checkpoint saved before 0016 has no such field and loads as before.
+        if node.lateral_sources:
+            from src.training.run_store import policy_hash
+            pinned_sources = meta.get("lateral_policy_sha256")
+            if pinned_sources is None:
+                raise SpecMismatch(f"{node.id}: legacy lateral checkpoint lacks source weight hashes")
+            if pinned_sources != [policy_hash(s.policy) for s in node.lateral_sources]:
+                raise SpecMismatch(f"{node.id}: lateral source weights differ from checkpoint")
         pinned = meta.get(CHILD_HASHES)
         if pinned is not None and pinned != _child_hashes(node):
             raise SpecMismatch(
