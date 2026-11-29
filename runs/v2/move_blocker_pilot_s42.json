@@ -249,5 +249,7 @@
     "timeouts": 2,
     "reselections": 0
   },
-  "weak_heldout": false
+  "weak_heldout": false,
+  "checkpoint_path": "runs/v2/robust_skills/reset_maker_s42/policy_state_dict.pt",
+  "checkpoint_sha256": "a7be961778d72db6822c5f40f5b5c5392ad386e4efaa88b39d0f87948d1e8034"
 }

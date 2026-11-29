@@ -11,6 +11,7 @@ Output: runs/v2/a5_learned_handoff.json.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -43,11 +44,15 @@ SEEDS = (42, 43, 44)
 
 def load_pilot(seed, name, prefix):
     spec = h7_primitive_specs()[name]
-    run_id = json.loads((RUNS / f"{prefix}_s{seed}.json").read_text())["run_id"]
+    report = json.loads((RUNS / f"{prefix}_s{seed}.json").read_text())
+    run_id = report["run_id"]
     node = build_node(spec)
     attach_sb3_primitive_policy(node, BLOCKED, spec["hook"])
     # The archive holds weights only (no meta.json), so load them directly, as registry.load_into does.
-    state = torch.load(TRAINING / run_id / "policy_state_dict.pt",
+    checkpoint = REPO / report.get("checkpoint_path", TRAINING / run_id / "policy_state_dict.pt")
+    if report.get("checkpoint_sha256") and hashlib.sha256(checkpoint.read_bytes()).hexdigest() != report["checkpoint_sha256"]:
+        raise ValueError("Reset-maker checkpoint checksum mismatch")
+    state = torch.load(checkpoint,
                        map_location="cpu", weights_only=True)
     node.policy.load_state_dict(state)
     return node, spec
