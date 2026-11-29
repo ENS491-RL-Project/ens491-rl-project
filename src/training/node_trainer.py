@@ -75,7 +75,8 @@ def subgoal_env_factory(
     monitor: bool = True,
 ) -> Callable[[], gym.Env]:
     def _make() -> gym.Env:
-        env = gym.make(env_id)
+        from src.envs.accounting import InteractionCounter
+        env = InteractionCounter(gym.make(env_id))
         env = SubgoalEnv(env, node, reset_hook)
         env = apply_obs_pipeline(env, normalize=normalize)
         if monitor:
@@ -146,6 +147,8 @@ def pooled_eval_fn(
 
     def _eval() -> EvalResult:
         successes, lengths, outcomes, timeouts = 0, [], [], 0
+        interactions = []
+        evaluation_times = []
         for k, env_id in enumerate(env_ids):
             seeds = [base + k * 1000 + i for i in range(per_env)]
             res = evaluate_node(
@@ -159,6 +162,8 @@ def pooled_eval_fn(
             lengths.extend(res.lengths)
             outcomes.extend(res.per_episode)
             timeouts += res.timeouts
+            interactions.append(res.physical_env_steps)
+            evaluation_times.append(res.wall_seconds)
         n = len(outcomes)
         return EvalResult(
             n_episodes=n,
@@ -168,6 +173,8 @@ def pooled_eval_fn(
             per_episode=outcomes,
             lengths=lengths,
             timeouts=timeouts,
+            physical_env_steps=sum(interactions) if all(v is not None for v in interactions) else None,
+            wall_seconds=sum(evaluation_times) if all(v is not None for v in evaluation_times) else None,
         )
 
     return _eval
@@ -205,6 +212,15 @@ PPO_DEFAULTS = dict(
     clip_range=0.2,
     ent_coef=0.01,
 )
+
+
+def bounded_rollout_budget(budget, *, composite=False, n_envs=8):
+    """Round down to a complete rollout so a capped experiment cannot overshoot."""
+    rollout = (COMPOSITE_N_STEPS if composite else PPO_DEFAULTS["n_steps"]) * n_envs
+    bounded = int(budget) // rollout * rollout
+    if bounded < rollout:
+        raise ValueError("Budget must cover at least one complete PPO rollout")
+    return bounded
 
 
 # [H-7 A.6] meta.json carries `weak_heldout: true` when the held-out Wilson
@@ -293,6 +309,7 @@ def train_primitive(
     model.learn(total_timesteps=total_timesteps, callback=callback, progress_bar=False)
     wall = time.perf_counter() - t0
     steps_done = model.num_timesteps
+    interactions = sum(vec.env_method("get_physical_env_steps"))
     vec.close()
 
     report = {
@@ -309,6 +326,9 @@ def train_primitive(
         "ppo": ppo_kwargs,
         "budget": total_timesteps,
         "steps_trained": steps_done,
+        "physical_training_env_steps": interactions,
+        "evaluation_env_steps": (sum(r.physical_env_steps for r in criterion.history)
+                                  if all(r.physical_env_steps is not None for r in criterion.history) else None),
         "policy_updates": callback.train_calls,
         "policy_updates_semantics": "completed_train_calls",
         "wall_seconds": round(wall, 1),
@@ -439,7 +459,8 @@ def execution_env_factory(
     from src.envs.option_env import ResetHookEnv
 
     def _make() -> gym.Env:
-        env = gym.make(env_id)
+        from src.envs.accounting import InteractionCounter
+        env = InteractionCounter(gym.make(env_id))
         env = ResetHookEnv(env, reset_hook)
         return apply_obs_pipeline(env, normalize=normalize)
 
@@ -526,6 +547,7 @@ def train_composite(
     # is a whole child execution, so decisions say nothing about env-step cost --
     # and env steps are the unit a flat baseline is measured in.
     env_steps_own = int(sum(vec.env_method("get_total_env_steps")))
+    interactions = sum(vec.env_method("get_physical_env_steps"))
     vec.close()
 
     report = {
@@ -549,6 +571,9 @@ def train_composite(
         "decisions_trained": decisions,
         # [H-6 A.4] The three fields v2 §11 now requires of every composite.
         "env_steps_own": env_steps_own,
+        "physical_training_env_steps": interactions,
+        "evaluation_env_steps": (sum(r.physical_env_steps for r in criterion.history)
+                                  if all(r.physical_env_steps is not None for r in criterion.history) else None),
         "env_steps_per_decision": (
             round(env_steps_own / decisions, 2) if decisions else None
         ),

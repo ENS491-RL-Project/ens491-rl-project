@@ -30,6 +30,7 @@ from src.envs.subgoal_env import NO_HOOK, ResetHook, UnsuitableLayout
 from src.skills.executor import DETERMINISTIC, Executor
 from src.skills.node import SkillNode
 from src.skills.state import build_state_view
+from src.envs.accounting import InteractionCounter
 
 MAX_RESET_TRIES = 50
 
@@ -231,7 +232,7 @@ def make_option_env(
     """`gym.make -> ResetHookEnv -> obs pipeline -> OptionEnv -> Monitor`."""
     from stable_baselines3.common.monitor import Monitor
 
-    env = gym.make(env_id)
+    env = InteractionCounter(gym.make(env_id))
     env = ResetHookEnv(env, reset_hook)
     env = apply_obs_pipeline(env, normalize=normalize)
     env = OptionEnv(env, node, gamma=gamma, execution_mode=execution_mode,
