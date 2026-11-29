@@ -53,6 +53,7 @@ from src.skills.predicates import (  # noqa: E402
     door_approach_clear,
     door_locked,
     door_open,
+    front_not,
 )
 from src.training.node_trainer import (  # noqa: E402
     load_frozen_composite,
@@ -83,6 +84,8 @@ H7A_BUDGETS = {
     "pickup_box": dict(budget=1_000_000, eval_every=20_000),
     # Pilot only (2026-11-29, run with --no-freeze): H-7b has no plan yet, so this is not its budget.
     "move_blocker": dict(budget=600_000, eval_every=20_000),
+    # Decision 0017 option 2, run with --no-freeze (docs/plans/2026-11-29_move_blocker_b_plan.md).
+    "move_blocker_b": dict(budget=600_000, eval_every=20_000),
 }
 
 
@@ -122,6 +125,17 @@ def h7_primitive_specs():
         "move_blocker": dict(
             node_id="{0,5} move_blocker", m=5,
             goal=all_of(door_approach_clear(), carrying_nothing()),
+            initiation=door_approach_blocked(),
+            timeout=PRIMITIVE_TIMEOUT,
+            env_ids=[BLOCKED],
+            hook=compose(randomize_carrying(0.5, "key"),
+                         randomize_agent_pose(anchor=None)),
+        ),
+        # [0017 option 2, Proposed] move_blocker with one more conjunct: the ball is not in the
+        # front cell, where the learned move_blocker leaves it and get_key picks it up.
+        "move_blocker_b": dict(
+            node_id="{0,10} move_blocker_b", m=10,
+            goal=all_of(door_approach_clear(), carrying_nothing(), front_not("ball")),
             initiation=door_approach_blocked(),
             timeout=PRIMITIVE_TIMEOUT,
             env_ids=[BLOCKED],

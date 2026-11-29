@@ -33,6 +33,13 @@ The experiment that settles it, not an argument:
 - Open: whether the ball's object id or its position in the view makes `get_key` pick it up (one frozen
   checkpoint, one pilot seed). A swapped-colour ball probe would say; it does not change the options.
 
+## Result so far (2026-11-29, status stays Proposed)
+Option 2 as specified ("ball not in the front cell") was run: `move_blocker_b` STABLE on 3 of 3 seeds, but
+H2 / H5 after its handoff are 0.15–0.22 / 0.10–0.17, far under the 0.90 bar; `get_key` rises from ≈ 0.00 to
+0.16–0.25 and `drop_held` / `pickup_box` also lose ground ([plan and result](../../plans/2026-11-29_move_blocker_b_plan.md),
+[`results.md`](../results.md)). A stricter variant of option 2 (the ball at distance ≥ 2) is untested. Next: option 1,
+`get_key_b`.
+
 ## Affects
 W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in
 `scripts/h7_nodes.py` (a new spec string, not a change to `{0,5} move_blocker`); C2.

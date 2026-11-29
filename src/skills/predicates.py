@@ -41,6 +41,11 @@ def carrying_nothing() -> Predicate:
     return Predicate("carrying:none", lambda sv: sv.carrying_type is None)
 
 
+def front_not(type_: str) -> Predicate:
+    """The cell the agent faces holds no `type_` (0017 `move_blocker_b`: the ball is not in front)."""
+    return Predicate(f"front:not:{type_}", lambda sv: sv.front_type != type_)
+
+
 def carrying_anything() -> Predicate:
     """
     The agent holds some object (T6b `drop_held`'s initiation, H-7 amendment 1).

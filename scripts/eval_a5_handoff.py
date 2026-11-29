@@ -38,18 +38,16 @@ from train_primitives import build_node  # noqa: E402
 RUNS = REPO / "runs" / "v2"
 TRAINING = REPO / "runs" / "training"
 SEED_BASE, N = 82000, 500
-# pilot seed -> archived run (runs/training/<run_id>); recorded in runs/v2/move_blocker_pilot_s*.json
-PILOT_RUNS = {42: "20261128T231527-3330cd839c4a4bd182e811ade3df0c35",
-              43: "20261128T231527-e2b3c082cb1d4313807c262d2be4dba5",
-              44: "20261128T231527-3c922e243ea345b5b3db57267411513f"}
+SEEDS = (42, 43, 44)
 
 
-def load_pilot(seed):
-    spec = h7_primitive_specs()["move_blocker"]
+def load_pilot(seed, name, prefix):
+    spec = h7_primitive_specs()[name]
+    run_id = json.loads((RUNS / f"{prefix}_s{seed}.json").read_text())["run_id"]
     node = build_node(spec)
     attach_sb3_primitive_policy(node, BLOCKED, spec["hook"])
     # The archive holds weights only (no meta.json), so load them directly, as registry.load_into does.
-    state = torch.load(TRAINING / PILOT_RUNS[seed] / "policy_state_dict.pt",
+    state = torch.load(TRAINING / run_id / "policy_state_dict.pt",
                        map_location="cpu", weights_only=True)
     node.policy.load_state_dict(state)
     return node, spec
@@ -80,17 +78,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--torch-threads", type=int, default=2)
+    ap.add_argument("--spec", default="move_blocker", help="key in h7_primitive_specs()")
+    ap.add_argument("--prefix", default="move_blocker_pilot", help="runs/v2/<prefix>_s<seed>.json holds the run id")
+    ap.add_argument("--out", default="a5_learned_handoff.json")
     args = ap.parse_args()
     set_torch_threads(args.torch_threads)
 
     prims, unlock_door, drop_held, pickup_box, unlock_pickup = load_unlock_pickup(NodeRegistry(RUNS), verbose=False)
     get_key = prims["get_key"]
     seeds = range(SEED_BASE, SEED_BASE + (10 if args.smoke else N))
-    out = {"env": BLOCKED, "seeds": [seeds.start, seeds.stop - 1], "mode": "argmax", "pilots": {}}
+    out = {"env": BLOCKED, "seeds": [seeds.start, seeds.stop - 1], "mode": "argmax", "spec": args.spec, "pilots": {}}
 
-    for ps in PILOT_RUNS:
-        mb, spec = load_pilot(ps)
-        recorded = json.loads((RUNS / f"move_blocker_pilot_s{ps}.json").read_text())["heldout"]["successes"]
+    for ps in SEEDS:
+        mb, spec = load_pilot(ps, args.spec, args.prefix)
+        recorded = json.loads((RUNS / f"{args.prefix}_s{ps}.json").read_text())["heldout"]["successes"]
         got = pooled_eval_fn(mb, spec_env := [BLOCKED], spec["hook"], n_episodes=50,
                              seed_base=heldout_seeds(1)[0])().successes
         if got != recorded:
@@ -116,7 +117,7 @@ def main() -> int:
         out["pilots"][ps] = block
 
     if not args.smoke:
-        path = RUNS / "a5_learned_handoff.json"
+        path = RUNS / args.out
         path.write_text(json.dumps(out, indent=1), encoding="utf-8")
         print(f"\nwrote {path.relative_to(REPO)}")
     return 0

@@ -1,0 +1,801 @@
+{
+ "env": "MiniGrid-BlockedUnlockPickup-v0",
+ "seeds": [
+  82000,
+  82499
+ ],
+ "mode": "argmax",
+ "spec": "move_blocker_b",
+ "pilots": {
+  "42": {
+   "H0": {
+    "node": "{0,10} move_blocker_b",
+    "prefix": [],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 479,
+    "success_rate": 0.958,
+    "wilson": [
+     0.9366,
+     0.9724
+    ],
+    "steps_on_success": {
+     "mean": 10.0,
+     "median": 9
+    },
+    "failures": {
+     "loop:{0,10} move_blocker_b": 21
+    },
+    "example_seeds": {
+     "loop:{0,10} move_blocker_b": [
+      82050,
+      82054,
+      82085,
+      82142,
+      82145
+     ]
+    },
+    "prefix_failures": {},
+    "unconditional_rate": 0.958
+   },
+   "H1": {
+    "node": "{0,1} get_key",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 479,
+    "successes": 81,
+    "success_rate": 0.1691,
+    "wilson": [
+     0.1382,
+     0.2053
+    ],
+    "steps_on_success": {
+     "mean": 3.9,
+     "median": 4
+    },
+    "failures": {
+     "loop:{0,1} get_key": 398
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 21
+    },
+    "unconditional_rate": 0.162
+   },
+   "H2": {
+    "node": "{1,1} unlock_door",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 479,
+    "successes": 77,
+    "success_rate": 0.1608,
+    "wilson": [
+     0.1306,
+     0.1963
+    ],
+    "steps_on_success": {
+     "mean": 9.4,
+     "median": 8
+    },
+    "failures": {
+     "loop:{0,1} get_key": 398,
+     "loop:{0,2} open_door": 4
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ],
+     "loop:{0,2} open_door": [
+      82057,
+      82096,
+      82219,
+      82379
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 21
+    },
+    "unconditional_rate": 0.154
+   },
+   "H3": {
+    "node": "{0,9} drop_held",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 77,
+    "successes": 59,
+    "success_rate": 0.7662,
+    "wilson": [
+     0.6605,
+     0.8467
+    ],
+    "steps_on_success": {
+     "mean": 2,
+     "median": 2
+    },
+    "failures": {
+     "loop:{0,9} drop_held": 18
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      82000,
+      82012,
+      82024,
+      82025,
+      82101
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 402,
+     "{0,10} move_blocker_b": 21
+    },
+    "unconditional_rate": 0.118
+   },
+   "H4": {
+    "node": "{0,4} pickup_box",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door",
+     "{0,9} drop_held"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 59,
+    "successes": 51,
+    "success_rate": 0.8644,
+    "wilson": [
+     0.7546,
+     0.9297
+    ],
+    "steps_on_success": {
+     "mean": 6.8,
+     "median": 7
+    },
+    "failures": {
+     "loop:{0,4} pickup_box": 8
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      82005,
+      82027,
+      82038,
+      82128,
+      82159
+     ]
+    },
+    "prefix_failures": {
+     "{0,9} drop_held": 18,
+     "{1,1} unlock_door": 402,
+     "{0,10} move_blocker_b": 21
+    },
+    "unconditional_rate": 0.102
+   },
+   "H5": {
+    "node": "{2,2} unlock_pickup",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 479,
+    "successes": 51,
+    "success_rate": 0.1065,
+    "wilson": [
+     0.0819,
+     0.1373
+    ],
+    "steps_on_success": {
+     "mean": 18.5,
+     "median": 17
+    },
+    "failures": {
+     "loop:{0,1} get_key": 398,
+     "loop:{0,9} drop_held": 18,
+     "loop:{0,4} pickup_box": 8,
+     "loop:{0,2} open_door": 4
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      82000,
+      82012,
+      82024,
+      82025,
+      82101
+     ],
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ],
+     "loop:{0,4} pickup_box": [
+      82005,
+      82027,
+      82038,
+      82128,
+      82159
+     ],
+     "loop:{0,2} open_door": [
+      82057,
+      82096,
+      82219,
+      82379
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 21
+    },
+    "unconditional_rate": 0.102
+   },
+   "H6": {
+    "key": {
+     "n": 233,
+     "successes": 212,
+     "success_rate": 0.9099,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 21
+     }
+    },
+    "empty": {
+     "n": 267,
+     "successes": 261,
+     "success_rate": 0.9775,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 6
+     }
+    }
+   }
+  },
+  "43": {
+   "H0": {
+    "node": "{0,10} move_blocker_b",
+    "prefix": [],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 463,
+    "success_rate": 0.926,
+    "wilson": [
+     0.8997,
+     0.9458
+    ],
+    "steps_on_success": {
+     "mean": 8.9,
+     "median": 9
+    },
+    "failures": {
+     "loop:{0,10} move_blocker_b": 37
+    },
+    "example_seeds": {
+     "loop:{0,10} move_blocker_b": [
+      82049,
+      82053,
+      82084,
+      82086,
+      82087
+     ]
+    },
+    "prefix_failures": {},
+    "unconditional_rate": 0.926
+   },
+   "H1": {
+    "node": "{0,1} get_key",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 463,
+    "successes": 127,
+    "success_rate": 0.2743,
+    "wilson": [
+     0.2356,
+     0.3167
+    ],
+    "steps_on_success": {
+     "mean": 4.0,
+     "median": 3
+    },
+    "failures": {
+     "loop:{0,1} get_key": 336
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82000,
+      82001,
+      82002,
+      82003,
+      82004
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 37
+    },
+    "unconditional_rate": 0.254
+   },
+   "H2": {
+    "node": "{1,1} unlock_door",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 463,
+    "successes": 108,
+    "success_rate": 0.2333,
+    "wilson": [
+     0.197,
+     0.2739
+    ],
+    "steps_on_success": {
+     "mean": 8.8,
+     "median": 9.0
+    },
+    "failures": {
+     "loop:{0,1} get_key": 336,
+     "loop:{0,2} open_door": 19
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82000,
+      82001,
+      82002,
+      82003,
+      82004
+     ],
+     "loop:{0,2} open_door": [
+      82035,
+      82057,
+      82077,
+      82096,
+      82133
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 37
+    },
+    "unconditional_rate": 0.216
+   },
+   "H3": {
+    "node": "{0,9} drop_held",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 108,
+    "successes": 94,
+    "success_rate": 0.8704,
+    "wilson": [
+     0.7941,
+     0.9212
+    ],
+    "steps_on_success": {
+     "mean": 2,
+     "median": 2.0
+    },
+    "failures": {
+     "loop:{0,9} drop_held": 14
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      82012,
+      82025,
+      82112,
+      82126,
+      82160
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 355,
+     "{0,10} move_blocker_b": 37
+    },
+    "unconditional_rate": 0.188
+   },
+   "H4": {
+    "node": "{0,4} pickup_box",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door",
+     "{0,9} drop_held"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 94,
+    "successes": 85,
+    "success_rate": 0.9043,
+    "wilson": [
+     0.828,
+     0.9488
+    ],
+    "steps_on_success": {
+     "mean": 6.7,
+     "median": 7
+    },
+    "failures": {
+     "loop:{0,4} pickup_box": 9
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      82011,
+      82038,
+      82159,
+      82193,
+      82232
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 355,
+     "{0,9} drop_held": 14,
+     "{0,10} move_blocker_b": 37
+    },
+    "unconditional_rate": 0.17
+   },
+   "H5": {
+    "node": "{2,2} unlock_pickup",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 463,
+    "successes": 85,
+    "success_rate": 0.1836,
+    "wilson": [
+     0.151,
+     0.2214
+    ],
+    "steps_on_success": {
+     "mean": 17.6,
+     "median": 17
+    },
+    "failures": {
+     "loop:{0,1} get_key": 336,
+     "loop:{0,2} open_door": 19,
+     "loop:{0,9} drop_held": 14,
+     "loop:{0,4} pickup_box": 9
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82000,
+      82001,
+      82002,
+      82003,
+      82004
+     ],
+     "loop:{0,4} pickup_box": [
+      82011,
+      82038,
+      82159,
+      82193,
+      82232
+     ],
+     "loop:{0,9} drop_held": [
+      82012,
+      82025,
+      82112,
+      82126,
+      82160
+     ],
+     "loop:{0,2} open_door": [
+      82035,
+      82057,
+      82077,
+      82096,
+      82133
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 37
+    },
+    "unconditional_rate": 0.17
+   },
+   "H6": {
+    "key": {
+     "n": 233,
+     "successes": 212,
+     "success_rate": 0.9099,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 21
+     }
+    },
+    "empty": {
+     "n": 267,
+     "successes": 257,
+     "success_rate": 0.9625,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 10
+     }
+    }
+   }
+  },
+  "44": {
+   "H0": {
+    "node": "{0,10} move_blocker_b",
+    "prefix": [],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 465,
+    "success_rate": 0.93,
+    "wilson": [
+     0.9042,
+     0.9492
+    ],
+    "steps_on_success": {
+     "mean": 9.3,
+     "median": 9
+    },
+    "failures": {
+     "loop:{0,10} move_blocker_b": 35
+    },
+    "example_seeds": {
+     "loop:{0,10} move_blocker_b": [
+      82007,
+      82033,
+      82053,
+      82054,
+      82078
+     ]
+    },
+    "prefix_failures": {},
+    "unconditional_rate": 0.93
+   },
+   "H1": {
+    "node": "{0,1} get_key",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 465,
+    "successes": 103,
+    "success_rate": 0.2215,
+    "wilson": [
+     0.1861,
+     0.2614
+    ],
+    "steps_on_success": {
+     "mean": 4.3,
+     "median": 3
+    },
+    "failures": {
+     "loop:{0,1} get_key": 362
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 35
+    },
+    "unconditional_rate": 0.206
+   },
+   "H2": {
+    "node": "{1,1} unlock_door",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 465,
+    "successes": 77,
+    "success_rate": 0.1656,
+    "wilson": [
+     0.1346,
+     0.2021
+    ],
+    "steps_on_success": {
+     "mean": 8.7,
+     "median": 7
+    },
+    "failures": {
+     "loop:{0,1} get_key": 362,
+     "loop:{0,2} open_door": 26
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ],
+     "loop:{0,2} open_door": [
+      82016,
+      82076,
+      82077,
+      82119,
+      82133
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 35
+    },
+    "unconditional_rate": 0.154
+   },
+   "H3": {
+    "node": "{0,9} drop_held",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 77,
+    "successes": 65,
+    "success_rate": 0.8442,
+    "wilson": [
+     0.7471,
+     0.9085
+    ],
+    "steps_on_success": {
+     "mean": 2,
+     "median": 2
+    },
+    "failures": {
+     "loop:{0,9} drop_held": 12
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      82000,
+      82012,
+      82025,
+      82112,
+      82163
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 388,
+     "{0,10} move_blocker_b": 35
+    },
+    "unconditional_rate": 0.13
+   },
+   "H4": {
+    "node": "{0,4} pickup_box",
+    "prefix": [
+     "{0,10} move_blocker_b",
+     "{1,1} unlock_door",
+     "{0,9} drop_held"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 65,
+    "successes": 58,
+    "success_rate": 0.8923,
+    "wilson": [
+     0.794,
+     0.9468
+    ],
+    "steps_on_success": {
+     "mean": 6.9,
+     "median": 7.0
+    },
+    "failures": {
+     "loop:{0,4} pickup_box": 7
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      82005,
+      82038,
+      82128,
+      82159,
+      82186
+     ]
+    },
+    "prefix_failures": {
+     "{0,9} drop_held": 12,
+     "{1,1} unlock_door": 388,
+     "{0,10} move_blocker_b": 35
+    },
+    "unconditional_rate": 0.116
+   },
+   "H5": {
+    "node": "{2,2} unlock_pickup",
+    "prefix": [
+     "{0,10} move_blocker_b"
+    ],
+    "hook": "none",
+    "episodes": 500,
+    "prefix_successes": 465,
+    "successes": 58,
+    "success_rate": 0.1247,
+    "wilson": [
+     0.0977,
+     0.1579
+    ],
+    "steps_on_success": {
+     "mean": 17.7,
+     "median": 17.0
+    },
+    "failures": {
+     "loop:{0,1} get_key": 362,
+     "loop:{0,2} open_door": 26,
+     "loop:{0,9} drop_held": 12,
+     "loop:{0,4} pickup_box": 7
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      82000,
+      82012,
+      82025,
+      82112,
+      82163
+     ],
+     "loop:{0,1} get_key": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82006
+     ],
+     "loop:{0,4} pickup_box": [
+      82005,
+      82038,
+      82128,
+      82159,
+      82186
+     ],
+     "loop:{0,2} open_door": [
+      82016,
+      82076,
+      82077,
+      82119,
+      82133
+     ]
+    },
+    "prefix_failures": {
+     "{0,10} move_blocker_b": 35
+    },
+    "unconditional_rate": 0.116
+   },
+   "H6": {
+    "key": {
+     "n": 233,
+     "successes": 222,
+     "success_rate": 0.9528,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 11
+     }
+    },
+    "empty": {
+     "n": 267,
+     "successes": 258,
+     "success_rate": 0.9663,
+     "failures": {
+      "loop:{0,10} move_blocker_b": 9
+     }
+    }
+   }
+  }
+ }
+}
