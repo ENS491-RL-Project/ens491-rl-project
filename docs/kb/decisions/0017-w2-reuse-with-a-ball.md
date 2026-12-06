@@ -52,6 +52,11 @@ candidate `get_key_robust` (option 3, key only) keeps the home task (Unlock 0.90
 after the handoff ([report](../../plans/2026-11-29_development_execution_report.md) §1). Remaining: option 3 as a
 ball-aware Unlock library (key, door, drop, and the selectors above them), costed as new nodes for C2.
 
+Scope decision (user, 2026-12-07): W2 is closed as a negative result for the existing library; option 3 as a
+ball-aware library is not built. No candidate reached H2 / H5 ≥ 0.90 on all three maker seeds (best H5 0.32 over 500,
+0.34 given a successful maker). Full table with sources: [W2 close-out](../../plans/2026-12-08_W2_closeout.md).
+The Status line is unchanged; Emir confirms or reopens.
+
 ## Affects
 W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in
 `scripts/h7_nodes.py` (a new spec string, not a change to `{0,5} move_blocker`); C2.
