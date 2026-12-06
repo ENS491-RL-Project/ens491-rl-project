@@ -1,0 +1,114 @@
+{
+  "seed_base": 211000,
+  "episodes": 100,
+  "rows": [
+    {
+      "seed": 42,
+      "task": "unlock",
+      "supplied": 0.98,
+      "paired": 0.98,
+      "interleaved": 0.98,
+      "paired_identity": 0.97,
+      "interleaved_identity": 0.97,
+      "matched_task_results": 100,
+      "observer_solved": 0.98,
+      "checkpoint_sha256": "b9bdcc7b6a10a5ba9f21e4d1cc562eea570a4fc619808b4b74e5a0965853d397"
+    },
+    {
+      "seed": 42,
+      "task": "doorkey",
+      "supplied": 1.0,
+      "paired": 1.0,
+      "interleaved": 1.0,
+      "paired_identity": 1.0,
+      "interleaved_identity": 1.0,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "b9bdcc7b6a10a5ba9f21e4d1cc562eea570a4fc619808b4b74e5a0965853d397"
+    },
+    {
+      "seed": 42,
+      "task": "unlockpickup",
+      "supplied": 0.98,
+      "paired": 0.98,
+      "interleaved": 0.98,
+      "paired_identity": 1.0,
+      "interleaved_identity": 1.0,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "b9bdcc7b6a10a5ba9f21e4d1cc562eea570a4fc619808b4b74e5a0965853d397"
+    },
+    {
+      "seed": 43,
+      "task": "unlock",
+      "supplied": 0.98,
+      "paired": 0.98,
+      "interleaved": 0.98,
+      "paired_identity": 0.97,
+      "interleaved_identity": 0.97,
+      "matched_task_results": 100,
+      "observer_solved": 0.98,
+      "checkpoint_sha256": "d02b03b5a7e40cbe4aa4abe001daac62f5704b85f7306dae3e9597769a90ddd7"
+    },
+    {
+      "seed": 43,
+      "task": "doorkey",
+      "supplied": 1.0,
+      "paired": 1.0,
+      "interleaved": 1.0,
+      "paired_identity": 1.0,
+      "interleaved_identity": 1.0,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "d02b03b5a7e40cbe4aa4abe001daac62f5704b85f7306dae3e9597769a90ddd7"
+    },
+    {
+      "seed": 43,
+      "task": "unlockpickup",
+      "supplied": 0.98,
+      "paired": 0.98,
+      "interleaved": 0.98,
+      "paired_identity": 1.0,
+      "interleaved_identity": 1.0,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "d02b03b5a7e40cbe4aa4abe001daac62f5704b85f7306dae3e9597769a90ddd7"
+    },
+    {
+      "seed": 44,
+      "task": "unlock",
+      "supplied": 0.98,
+      "paired": 0.98,
+      "interleaved": 0.98,
+      "paired_identity": 0.97,
+      "interleaved_identity": 0.97,
+      "matched_task_results": 100,
+      "observer_solved": 0.98,
+      "checkpoint_sha256": "d14fb4e5742f939170084201f05d163f0e3746a6bb40749bf0feb1ddaaa391d9"
+    },
+    {
+      "seed": 44,
+      "task": "doorkey",
+      "supplied": 1.0,
+      "paired": 1.0,
+      "interleaved": 1.0,
+      "paired_identity": 1.0,
+      "interleaved_identity": 1.0,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "d14fb4e5742f939170084201f05d163f0e3746a6bb40749bf0feb1ddaaa391d9"
+    },
+    {
+      "seed": 44,
+      "task": "unlockpickup",
+      "supplied": 0.98,
+      "paired": 0.97,
+      "interleaved": 0.97,
+      "paired_identity": 0.99,
+      "interleaved_identity": 0.99,
+      "matched_task_results": 100,
+      "observer_solved": 0.0,
+      "checkpoint_sha256": "d14fb4e5742f939170084201f05d163f0e3746a6bb40749bf0feb1ddaaa391d9"
+    }
+  ]
+}

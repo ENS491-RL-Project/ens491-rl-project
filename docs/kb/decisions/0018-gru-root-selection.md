@@ -37,6 +37,14 @@ Reviewed by Emir: no
 - Settles it: W8 run with episode-start routing in the loop (correct root supplied vs routed, after
   each new task). Accept if routed success is within 0.05 of supplied on every old task.
 
+## Result so far
+
+On the archived W8 development episodes, the paired supplied-root versus GRU gap was
+zero percentage points in all nine old-task rows across training seeds 42–44. Fresh
+calibrated stage-3 checks likewise matched the supplied-root rates on both old tasks.
+The common observer solves 98% of Unlock episodes before root selection, so task success
+there can mask classification errors. See the [W8 development report](../../plans/2026-12-08_W8_summary.md).
+
 ## Affects
 `src/task_detection/routing.py`, `src/task_detection/streaming.py`, `scripts/eval_task_routing.py`,
 `scripts/eval_gru_stream.py`, `src/gui/app.py`; v2 §6.2; [open-questions](../open-questions.md) row
