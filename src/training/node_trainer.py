@@ -254,9 +254,13 @@ def train_primitive(
     ppo_overrides: Optional[dict] = None,
     criterion: Optional[StabilityCriterion] = None,
     verbose: int = 0,
+    init_policy_state: Optional[dict] = None,
 ) -> dict:
     """
     Train one primitive node to STABLE (or to the budget). Returns a report.
+
+    `init_policy_state` starts the policy from given weights (sequential
+    fine-tuning baseline, W4(b)); the optimizer is always fresh.
 
     `criterion` overrides the default stopping rule. CLAUDE.md: the thresholds
     are experiment parameters, recorded in each run's meta.json -- so a node on a
@@ -290,6 +294,8 @@ def train_primitive(
         verbose=0,
         **ppo_kwargs,
     )
+    if init_policy_state is not None:
+        model.policy.load_state_dict(init_policy_state)
     node.policy = PrimitivePolicyAdapter(model.policy)
     track_model(model)
 
@@ -324,6 +330,7 @@ def train_primitive(
         "n_envs": n_envs,
         "eval_every": eval_every,
         "ppo": ppo_kwargs,
+        "init_from_policy_state": init_policy_state is not None,
         "budget": total_timesteps,
         "steps_trained": steps_done,
         "physical_training_env_steps": interactions,
