@@ -1,0 +1,162 @@
+[
+  {
+    "seed": 42,
+    "task": "unlock",
+    "run_id": "20261206T220132-9470e4b7c34c40b2a263f946bfd38f7a",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "5abb8574ef186fc00ceef14cd06ceb2c5ee09d78b1bedf2bc02212578e661e9a"
+  },
+  {
+    "seed": 42,
+    "task": "doorkey",
+    "run_id": "20261206T220600-e473ab013b0649edb6004c120cb42ccf",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "e0de2ecead8bccf595e6f04ca713328010e7b1d6bbe411966c48d728ea987fb2"
+  },
+  {
+    "seed": 42,
+    "task": "unlockpickup",
+    "run_id": "20261206T220712-8218fe6185f54113b646fd26051673d4",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "b5d05a4ab4750d7c7f0db475645debc7635c71e38db5f00f708a056a75f62433"
+  },
+  {
+    "seed": 42,
+    "task": "blocked",
+    "run_id": "20261206T222718-9afac4f917f04d478fa46fd21de6565b",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "b06b0e1247d6209880354153e3a648010c4edbf1fe6193757fe7fd4d15f8ef12"
+  },
+  {
+    "seed": 43,
+    "task": "unlock",
+    "run_id": "20261206T220132-40f815b3dbe04e95844f1f8f82f3d1dd",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "fc2c88b52968185476224fc4da315afd5142a6726f3bee513067b6c5fbb4fbc3"
+  },
+  {
+    "seed": 43,
+    "task": "doorkey",
+    "run_id": "20261206T220625-eeaa8ea7039e418e9f72f1adc9b7e448",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "6f89d38d9dc6d5f71c9e54dbc5e2ae836ce2e2365528a0dba5061d97b58e1fae"
+  },
+  {
+    "seed": 43,
+    "task": "unlockpickup",
+    "run_id": "20261206T221657-545b24c2d87e48deba2ed15b73c3407c",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "9e91f23106cc1a8888cb7be911ac0b4ec457db222dc3c2aeae6e74abc22b03eb"
+  },
+  {
+    "seed": 43,
+    "task": "blocked",
+    "run_id": "20261206T223631-32ffe0f84a30476d80056200c21b699f",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "5f5a80fe15a05e5de94cee24f5a39a45f3171324e3fca3f1b29d6aa426fc0c60"
+  },
+  {
+    "seed": 44,
+    "task": "unlock",
+    "run_id": "20261206T220132-92b4e60e07684dd9a51ccbd61e9daba7",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "5843cbd5101a5f4e27c216b298aee2179951f1132456f24b29b9bc6e9403a23e"
+  },
+  {
+    "seed": 44,
+    "task": "doorkey",
+    "run_id": "20261206T220559-e3d20f28c81e40a0a811b9bde37c8d28",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "d815c8e5a7fe4aba4313a9596d405eeb06f15b37e03df23c71382ccf47903b3f"
+  },
+  {
+    "seed": 44,
+    "task": "unlockpickup",
+    "run_id": "20261206T220713-828b3266f10a448ba4fbde74844b5ad9",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "0d963d37a123a43d86e81229ca85d7a15e9102354e8a8471c766387c20aaac0b"
+  },
+  {
+    "seed": 44,
+    "task": "blocked",
+    "run_id": "20261206T222723-aa994a9f2a6241faab86aedfb86f1c4f",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "6a8781dc8a5eab9d2183db4f93d2e2c8acbebc8f1629d173a6a1e750abdf17d0"
+  },
+  {
+    "seed": 45,
+    "task": "unlock",
+    "run_id": "20261206T220132-5c05fa8b01a34fac8a95437080ce5eb4",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "f97d1ef9f89bc128233b7d07268008233a326af21db22e214b3f5689a1b3ab27"
+  },
+  {
+    "seed": 45,
+    "task": "doorkey",
+    "run_id": "20261206T220643-1bd4329b24314419b07272bafb14267c",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "08a14a9a40831400a67841b3eaf5f6ad9712e9a34e6bb4c92123d1af9da8895e"
+  },
+  {
+    "seed": 45,
+    "task": "unlockpickup",
+    "run_id": "20261206T221011-e175f97e77334916a7a7127a1516af8b",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "068dff6ada1839f6e4c9ab72141fb5c75fb718e6ad1df59c45ef08f9c6dedd62"
+  },
+  {
+    "seed": 45,
+    "task": "blocked",
+    "run_id": "20261206T223013-a137584f46f048deacf1540ea40d1d7a",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "a5bbeb40181f96dfffde17b17a0a72196dd08a0aaab9f50f398284ec8639dcd6"
+  },
+  {
+    "seed": 46,
+    "task": "unlock",
+    "run_id": "20261206T225047-6a3c50dc3fc1496e8a35b580ff643937",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "a140423d2bb7837a2ba26d940d1b358b2ad3def5b3d1cfb279fe7d957d8a5e9a"
+  },
+  {
+    "seed": 46,
+    "task": "doorkey",
+    "run_id": "20261206T225431-855a16a7564b4cfc82ca5de7897a204a",
+    "attempt_count": 1,
+    "state": "stable",
+    "archive_sha256": "ce17719bdfe21e482b575532f94bb6bc00274b16bb3b78868418f3d5e0522e4a"
+  },
+  {
+    "seed": 46,
+    "task": "unlockpickup",
+    "run_id": "20261206T225551-05e9ea2740844e9bab70de7aa3373ea4",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "acd24fafb3ee05a53caff82f9e54e987aebea52899b9dd171b1427dda8142a44"
+  },
+  {
+    "seed": 46,
+    "task": "blocked",
+    "run_id": "20261206T231303-56aa29469b584a638d2554709f0dde25",
+    "attempt_count": 1,
+    "state": "budget_exhausted",
+    "archive_sha256": "0258dcb1155ab9fa7591ca3404b773ebb0a4fc4e7346ec228b09bb3469f95ea6"
+  }
+]
