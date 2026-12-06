@@ -12,7 +12,7 @@ NUM_EPISODES = 100
 MAX_GAP = 5
 
 
-def summarize(runs: Path) -> dict:
+def summarize(runs: Path, reports: Path | None = None) -> dict:
     rows = []
     root_records = {}
     common_seeds = None
@@ -20,7 +20,8 @@ def summarize(runs: Path) -> dict:
     for seed in TRAINING_SEEDS:
         for stage in range(1, len(TASKS) + 1):
             directory = runs / "gru" / f"plan2_replay_full_s{seed}" / f"stage{stage}"
-            source = directory / "online.json"
+            source = (directory / "online.json" if reports is None
+                      else reports / f"s{seed}_stage{stage}.json")
             report = json.loads(source.read_text())
             digest = hashlib.sha256((directory / "gru_seq20_best.pt").read_bytes()).hexdigest()
             if report["checkpoint_sha256"] != digest:
@@ -73,7 +74,8 @@ def summarize(runs: Path) -> dict:
                 ))
     old = [row for row in rows if row["old_task"]]
     return dict(
-        scope="archived development episodes; episode-start routing",
+        scope=("archived development episodes; episode-start routing" if reports is None
+               else "paired development episodes; episode-start routing"),
         evaluation_seeds=common_seeds, max_gap_pp=MAX_GAP, bootstrap_samples=2000,
         passed_old_task_rows=sum(row["meets_old_task_gate"] for row in old),
         total_old_task_rows=len(old), worst_old_task_gap_pp=max(row["gap_pp"] for row in old),
@@ -84,9 +86,11 @@ def summarize(runs: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs/v2"))
+    parser.add_argument("--reports", type=Path,
+                        help="Use s<seed>_stage<stage>.json reports outside the checkpoint directories")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = summarize(args.runs)
+    result = summarize(args.runs, args.reports)
     with args.output.open("x") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")
