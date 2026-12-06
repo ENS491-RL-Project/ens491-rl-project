@@ -1,0 +1,105 @@
+{
+  "stage": 2,
+  "task": "doorkey",
+  "seed": 44,
+  "budget": 1500000,
+  "steps_trained": 100000,
+  "stable": true,
+  "physical_training_env_steps": 100000,
+  "evaluation_env_steps": 1694,
+  "policy_updates": 48,
+  "wall_seconds": 34.8,
+  "init_from_policy_state": true,
+  "criterion": {
+    "min_success_rate": 0.9,
+    "min_wilson_lower": 0.8,
+    "n_consecutive": 2,
+    "streak": 2,
+    "is_stable": true,
+    "history": [
+      {
+        "n_episodes": 50,
+        "successes": 50,
+        "success_rate": 1.0,
+        "wilson_lower": 0.9287,
+        "wilson_upper": 1.0,
+        "mean_length": 13.72,
+        "seed_base": 10000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 686,
+        "wall_seconds": 0.283332
+      },
+      {
+        "n_episodes": 50,
+        "successes": 49,
+        "success_rate": 0.98,
+        "wilson_lower": 0.895,
+        "wilson_upper": 0.9965,
+        "mean_length": 20.16,
+        "seed_base": 10000,
+        "timeouts": 1,
+        "reselections": 0,
+        "physical_env_steps": 1008,
+        "wall_seconds": 0.404657
+      }
+    ]
+  },
+  "matrix": {
+    "unlock": {
+      "n_episodes": 100,
+      "successes": 75,
+      "success_rate": 0.75,
+      "wilson_lower": 0.657,
+      "wilson_upper": 0.8245,
+      "mean_length": 71.29,
+      "seed_base": 210000,
+      "timeouts": 25,
+      "reselections": 0,
+      "physical_env_steps": 7129,
+      "wall_seconds": 3.019591
+    },
+    "doorkey": {
+      "n_episodes": 100,
+      "successes": 96,
+      "success_rate": 0.96,
+      "wilson_lower": 0.9016,
+      "wilson_upper": 0.9843,
+      "mean_length": 27.64,
+      "seed_base": 210000,
+      "timeouts": 4,
+      "reselections": 0,
+      "physical_env_steps": 2764,
+      "wall_seconds": 1.190695
+    },
+    "unlockpickup": {
+      "n_episodes": 100,
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_lower": 0.0,
+      "wilson_upper": 0.037,
+      "mean_length": 288.0,
+      "seed_base": 210000,
+      "timeouts": 100,
+      "reselections": 0,
+      "physical_env_steps": 28800,
+      "wall_seconds": 12.496216
+    },
+    "blocked": {
+      "n_episodes": 100,
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_lower": 0.0,
+      "wilson_upper": 0.037,
+      "mean_length": 576.0,
+      "seed_base": 210000,
+      "timeouts": 100,
+      "reselections": 0,
+      "physical_env_steps": 57600,
+      "wall_seconds": 22.561338
+    }
+  },
+  "matrix_seed_base": 210000,
+  "matrix_episodes": 100,
+  "matrix_wall_seconds": 39.3
+}

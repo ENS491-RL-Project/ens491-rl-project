@@ -22,5 +22,32 @@ Does a single flat PPO that learns the curriculum in order forget the earlier ta
 4. Forgetting: a task counts as forgotten if it was STABLE at its own stage and later falls by ≥ 0.20 from that stage's score. Expected on Unlock or DoorKey after the UnlockPickup stage in ≥ 3/5 seeds.
 - Limit: forgetting can only show on Unlock and DoorKey, because flat never learns tasks 3–4.
 
-## Result
-(pending)
+## Result (2026-12-07, all five seeds finished)
+
+Source: `runs/v2/w4b_sequential_s{42..46}.json` (stage reports, 4x4 matrices, run ids), weights and stage files in
+`runs/v2/baselines/w4b_s{seed}/`, logs `runs/v2/w4b_sequential_s*.log`. Matrix cells are 100 deterministic episodes,
+seeds 210000-210099. Wall times (~2,600 steps/s) are not comparable with the older flat runs.
+
+Score of the policy after each stage (unlock / doorkey / unlockpickup / blocked); STABLE per stage in brackets:
+
+| Seed | after Unlock | after DoorKey | after UnlockPickup | after Blocked |
+|---|---|---|---|---|
+| 42 | .88 / 0 / 0 / 0 (S, 400k) | .82 / 1.00 / 0 / 0 (S, 100k) | 0 / 0 / 0 / 0 (-) | 0 / 0 / 0 / 0 (-) |
+| 43 | .96 / 0 / 0 / 0 (S, 450k) | .22 / .68 / 0 / 0 (- , 1.5M) | .91 / 0 / .81 / 0 (-) | .56 / 0 / .64 / .74 (-) |
+| 44 | .96 / 0 / 0 / 0 (S, 400k) | .75 / .96 / 0 / 0 (S, 100k) | 0 / 0 / 0 / 0 (-) | 0 / 0 / 0 / 0 (-) |
+| 45 | .98 / 0 / 0 / 0 (S, 500k) | .45 / .99 / 0 / 0 (S, 400k) | 0 / 0 / 0 / 0 (-) | 0 / 0 / 0 / 0 (-) |
+| 46 | 1.00 / 0 / 0 / 0 (S, 500k) | .86 / .96 / 0 / 0 (S, 150k) | 0 / 0 / 0 / 0 (-) | 0 / 0 / 0 / 0 (-) |
+
+Predictions against outcome:
+1. Unlock STABLE on 5/5: **held** (400-500k steps).
+2. DoorKey STABLE on 5/5 and in fewer own steps than the from-scratch median: **not held**. STABLE on 4/5 (100k, 100k, 150k, 400k; from scratch 300-450k, older flags); seed 43 did not stabilise in 1.5M (0.68).
+3. UnlockPickup and Blocked 0/5 STABLE: **held literally** (0/5 STABLE), **not in spirit**: seed 43 reached 0.81 on UnlockPickup and 0.74 on Blocked (stopping evaluations up to 0.90 and 0.84, never two consecutive at the §5.3 bar). Every earlier flat run scored 0 on both. One seed of five; its DoorKey stage had not stabilised, so its hand-over policy differed.
+4. Forgetting >= 0.20 after the UnlockPickup stage on 3/5 seeds: **held (4/5)**: seeds 42, 44, 45, 46 fall to 0.0 on Unlock and DoorKey. Seed 43 does not (Unlock .91).
+Also: the drop already occurs at the DoorKey stage on 3/5 seeds (Unlock -0.21 s44, -0.53 s45, -0.74 s43; -0.06 s42, -0.14 s46).
+
+Reading, with limits:
+- A single flat network does not retain the curriculum: on 4/5 seeds it ends with all four tasks at 0.0, on the fifth with Unlock .56, DoorKey 0.
+- On the four collapsing seeds the UnlockPickup and Blocked stages never saw a success (every stopping evaluation 0.0), so the policy drifted for 3M steps without reward. The matrix shows collapse, not a measured mechanism; "overwritten by the new task" and "drifted with no signal" are not separated here.
+- Unlock and DoorKey forgetting is measured on all 5 seeds; "forgot" for tasks 3-4 is not defined (they are not learned).
+- Own learning steps, own stages only: 6.50M (s42), 7.95M (s43), 6.50M (s44), 6.90M (s45), 6.65M (s46).
+- Trained under `a6e62b6` flags (0020, Proposed); the old flat runs (s42-44) predate them.
