@@ -25,7 +25,7 @@ Does a single flat PPO that learns the curriculum in order forget the earlier ta
 ## Result (2026-12-07, all five seeds finished)
 
 Source: `runs/v2/w4b_sequential_s{42..46}.json` (stage reports, 4x4 matrices, run ids), weights and stage files in
-`runs/v2/baselines/w4b_s{seed}/`, logs `runs/v2/w4b_sequential_s*.log`. Matrix cells are 100 deterministic episodes,
+`runs/v2/baselines/w4b_s{seed}/`, local logs `runs/v2/w4b_sequential_s*.log` (git-ignored; every number above is also in the JSONs). Matrix cells are 100 deterministic episodes,
 seeds 210000-210099. Wall times (~2,600 steps/s) are not comparable with the older flat runs.
 
 Score of the policy after each stage (unlock / doorkey / unlockpickup / blocked); STABLE per stage in brackets:
