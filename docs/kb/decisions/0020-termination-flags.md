@@ -26,5 +26,15 @@ Reviewed by Emir: no
 - 48-episode pools: either accept as a recorded deviation or allocate the remainder; decide before any
   4-env node is frozen.
 
+## Result so far
+
+Historical `get_key` reference: 180,000 steps, 50/50 held-out. Under the current flags
+all three fresh candidates reached STABLE in 140,000/160,000/160,000 steps.
+Held-out results were 44/50, 50/50, and 50/50. The six failures were all in Unlock
+for training seed 42. The overnight pilot missed its advance criterion of at least
+48/50 on every seed despite passing the median-step criterion. This uses one historical
+reference and leaves the separate 48-episode pool question open.
+[Plan and results](../../plans/2026-12-08_0020_get_key_retrain_plan.md)
+
 ## Affects
 `src/envs/subgoal_env.py`, `src/envs/option_env.py`, v2 §5.1 / §6 (🔒 area), `src/training/node_trainer.py`.
