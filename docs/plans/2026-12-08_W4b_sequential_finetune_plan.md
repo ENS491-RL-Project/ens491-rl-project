@@ -1,6 +1,6 @@
 # W4(b) — one flat PPO fine-tuned through the curriculum (plan)
 
-Written 2026-12-08 01:05, minutes after the five runs started and before any result existed. Roadmap W4(b),
+Written 2026-12-07 01:05 (machine clock), minutes after the five runs started and before any result existed. Roadmap W4(b),
 feeds W8 (forgetting curve beside the hierarchy's matrix) and B3.
 
 ## Question

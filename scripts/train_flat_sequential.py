@@ -98,7 +98,12 @@ def main() -> int:
         done = out_dir / f"stage{k}_{task}.json"
         weights = out_dir / f"stage{k}_{task}.pt"
         if done.exists() and weights.exists():
-            stages.append(json.loads(done.read_text()))
+            prev = json.loads(done.read_text())
+            want = 8_000 if args.smoke else TASKS[task]["ppo"][0]
+            if prev["seed"] != args.seed or prev["budget"] != want:   # e.g. a smoke dir reused
+                raise SystemExit(f"{done}: seed/budget {prev['seed']}/{prev['budget']} "
+                                 f"differ from this run's {args.seed}/{want}")
+            stages.append(prev)
             state = torch.load(weights, weights_only=True)
             print(f"stage {k} {task}: loaded from {done.name}", flush=True)
             continue
@@ -123,6 +128,7 @@ def main() -> int:
                  "evaluation_env_steps": report["evaluation_env_steps"],
                  "policy_updates": report["policy_updates"], "wall_seconds": report["wall_seconds"],
                  "init_from_policy_state": report["init_from_policy_state"],
+                 "run_id": report.get("run_id"),   # run_dir is an absolute path: not machine-neutral
                  "criterion": report["criterion"], "matrix": matrix,
                  "matrix_seed_base": MATRIX_SEED_BASE, "matrix_episodes": n_eval_matrix,
                  "matrix_wall_seconds": round(time.perf_counter() - t0, 1)}
