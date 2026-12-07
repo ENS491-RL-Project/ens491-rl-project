@@ -1,0 +1,435 @@
+{
+ "env": "MiniGrid-BlockedUnlockPickup-v0",
+ "seeds": [
+  81000,
+  81499
+ ],
+ "mode": "argmax",
+ "rows": {
+  "R1": {
+   "moved": {
+    "node": "{0,1} get_key",
+    "prefix": [],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 201,
+    "success_rate": 0.402,
+    "wilson": [
+     0.3599,
+     0.4456
+    ],
+    "steps_on_success": {
+     "mean": 5.3,
+     "median": 5
+    },
+    "failures": {
+     "loop:{0,1} get_key": 299
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      81000,
+      81003,
+      81004,
+      81006,
+      81007
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "removed": {
+    "node": "{0,1} get_key",
+    "prefix": [],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 491,
+    "success_rate": 0.982,
+    "wilson": [
+     0.9661,
+     0.9905
+    ],
+    "steps_on_success": {
+     "mean": 7.4,
+     "median": 7
+    },
+    "failures": {
+     "loop:{0,1} get_key": 9
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      81065,
+      81085,
+      81112,
+      81140,
+      81152
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "ball_effect": 0.58
+  },
+  "R2": {
+   "moved": {
+    "node": "{0,2} open_door",
+    "prefix": [
+     "{0,1} get_key"
+    ],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 201,
+    "successes": 160,
+    "success_rate": 0.796,
+    "wilson": [
+     0.735,
+     0.8459
+    ],
+    "steps_on_success": {
+     "mean": 7.1,
+     "median": 7.0
+    },
+    "failures": {
+     "loop:{0,2} open_door": 41
+    },
+    "example_seeds": {
+     "loop:{0,2} open_door": [
+      81035,
+      81047,
+      81052,
+      81061,
+      81093
+     ]
+    },
+    "prefix_failures": {
+     "{0,1} get_key": 299
+    }
+   },
+   "removed": {
+    "node": "{0,2} open_door",
+    "prefix": [
+     "{0,1} get_key"
+    ],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 491,
+    "successes": 491,
+    "success_rate": 1.0,
+    "wilson": [
+     0.9922,
+     1.0
+    ],
+    "steps_on_success": {
+     "mean": 7.7,
+     "median": 7
+    },
+    "failures": {},
+    "example_seeds": {},
+    "prefix_failures": {
+     "{0,1} get_key": 9
+    }
+   },
+   "ball_effect": 0.204
+  },
+  "R3": {
+   "moved": {
+    "node": "{1,1} unlock_door",
+    "prefix": [],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 160,
+    "success_rate": 0.32,
+    "wilson": [
+     0.2806,
+     0.3621
+    ],
+    "steps_on_success": {
+     "mean": 12.5,
+     "median": 13.0
+    },
+    "failures": {
+     "loop:{0,1} get_key": 299,
+     "loop:{0,2} open_door": 41
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      81000,
+      81003,
+      81004,
+      81006,
+      81007
+     ],
+     "loop:{0,2} open_door": [
+      81035,
+      81047,
+      81052,
+      81061,
+      81093
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "removed": {
+    "node": "{1,1} unlock_door",
+    "prefix": [],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 491,
+    "success_rate": 0.982,
+    "wilson": [
+     0.9661,
+     0.9905
+    ],
+    "steps_on_success": {
+     "mean": 15.1,
+     "median": 15
+    },
+    "failures": {
+     "loop:{0,1} get_key": 9
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      81065,
+      81085,
+      81112,
+      81140,
+      81152
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "ball_effect": 0.662
+  },
+  "R4": {
+   "moved": {
+    "node": "{0,9} drop_held",
+    "prefix": [
+     "{1,1} unlock_door"
+    ],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 160,
+    "successes": 153,
+    "success_rate": 0.9563,
+    "wilson": [
+     0.9125,
+     0.9786
+    ],
+    "steps_on_success": {
+     "mean": 2,
+     "median": 2
+    },
+    "failures": {
+     "loop:{0,9} drop_held": 7
+    },
+    "example_seeds": {
+     "loop:{0,9} drop_held": [
+      81044,
+      81045,
+      81245,
+      81266,
+      81323
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 340
+    }
+   },
+   "removed": {
+    "node": "{0,9} drop_held",
+    "prefix": [
+     "{1,1} unlock_door"
+    ],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 491,
+    "successes": 491,
+    "success_rate": 1.0,
+    "wilson": [
+     0.9922,
+     1.0
+    ],
+    "steps_on_success": {
+     "mean": 2,
+     "median": 2
+    },
+    "failures": {},
+    "example_seeds": {},
+    "prefix_failures": {
+     "{1,1} unlock_door": 9
+    }
+   },
+   "ball_effect": 0.0437
+  },
+  "R5": {
+   "moved": {
+    "node": "{0,4} pickup_box",
+    "prefix": [
+     "{1,1} unlock_door",
+     "{0,9} drop_held"
+    ],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 153,
+    "successes": 132,
+    "success_rate": 0.8627,
+    "wilson": [
+     0.7993,
+     0.9084
+    ],
+    "steps_on_success": {
+     "mean": 6.9,
+     "median": 7.0
+    },
+    "failures": {
+     "loop:{0,4} pickup_box": 21
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      81025,
+      81026,
+      81028,
+      81064,
+      81090
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 340,
+     "{0,9} drop_held": 7
+    }
+   },
+   "removed": {
+    "node": "{0,4} pickup_box",
+    "prefix": [
+     "{1,1} unlock_door",
+     "{0,9} drop_held"
+    ],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 491,
+    "successes": 483,
+    "success_rate": 0.9837,
+    "wilson": [
+     0.9682,
+     0.9917
+    ],
+    "steps_on_success": {
+     "mean": 6.5,
+     "median": 6
+    },
+    "failures": {
+     "loop:{0,4} pickup_box": 8
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      81006,
+      81092,
+      81118,
+      81134,
+      81196
+     ]
+    },
+    "prefix_failures": {
+     "{1,1} unlock_door": 9
+    }
+   },
+   "ball_effect": 0.121
+  },
+  "R6": {
+   "moved": {
+    "node": "{2,2} unlock_pickup",
+    "prefix": [],
+    "hook": "relocate_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 132,
+    "success_rate": 0.264,
+    "wilson": [
+     0.2273,
+     0.3043
+    ],
+    "steps_on_success": {
+     "mean": 21.5,
+     "median": 22.0
+    },
+    "failures": {
+     "loop:{0,1} get_key": 299,
+     "loop:{0,2} open_door": 41,
+     "loop:{0,4} pickup_box": 21,
+     "loop:{0,9} drop_held": 7
+    },
+    "example_seeds": {
+     "loop:{0,1} get_key": [
+      81000,
+      81003,
+      81004,
+      81006,
+      81007
+     ],
+     "loop:{0,4} pickup_box": [
+      81025,
+      81026,
+      81028,
+      81064,
+      81090
+     ],
+     "loop:{0,2} open_door": [
+      81035,
+      81047,
+      81052,
+      81061,
+      81093
+     ],
+     "loop:{0,9} drop_held": [
+      81044,
+      81045,
+      81245,
+      81266,
+      81323
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "removed": {
+    "node": "{2,2} unlock_pickup",
+    "prefix": [],
+    "hook": "relocate_blocker+clear_blocker",
+    "episodes": 500,
+    "prefix_successes": 500,
+    "successes": 483,
+    "success_rate": 0.966,
+    "wilson": [
+     0.9462,
+     0.9787
+    ],
+    "steps_on_success": {
+     "mean": 23.7,
+     "median": 24
+    },
+    "failures": {
+     "loop:{0,1} get_key": 9,
+     "loop:{0,4} pickup_box": 8
+    },
+    "example_seeds": {
+     "loop:{0,4} pickup_box": [
+      81006,
+      81092,
+      81118,
+      81134,
+      81196
+     ],
+     "loop:{0,1} get_key": [
+      81065,
+      81085,
+      81112,
+      81140,
+      81152
+     ]
+    },
+    "prefix_failures": {}
+   },
+   "ball_effect": 0.702
+  }
+ }
+}

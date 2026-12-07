@@ -61,6 +61,33 @@ def test_action_space_is_the_child_count():
     assert env.action_space.n == 2
 
 
+@pytest.mark.parametrize("case,bootstrap,rewarded", [
+    ("decision_limit", False, False),
+    ("no_children", False, False),
+    ("external_limit", True, False),
+    ("last_step_success", False, True),
+])
+def test_sb3_composite_boundary_bootstrap(case, bootstrap, rewarded):
+    child_goal = _at(1) if case == "no_children" else NEVER
+    child = primitive("child", child_goal, timeout=1, action=0)
+    goal = _at(1) if case == "last_step_success" else NEVER
+    node = SkillNode("parent", children=[child], goal=goal,
+                     timeout=1 if rewarded else 10,
+                     max_decisions=1 if case == "decision_limit" else 5)
+    external = 1 if case == "external_limit" else 20
+    from src.envs.obs import apply_obs_pipeline
+    vec = DummyVecEnv([lambda: apply_obs_pipeline(
+        OptionEnv(gym.make(UNLOCK, max_episode_steps=external), node))])
+    try:
+        vec.reset()
+        _, rewards, dones, infos = vec.step([0])
+        assert dones[0]
+        assert infos[0]["TimeLimit.truncated"] == bootstrap
+        assert bool(rewards[0] > 0) == rewarded
+    finally:
+        vec.close()
+
+
 def test_rejects_a_primitive_node():
     p = primitive("{0,1} x", NEVER)
     with pytest.raises(ValueError, match="composite"):
@@ -193,7 +220,7 @@ def test_satisfied_child_is_masked_out():
 # Bounds -- [A: F2, F7]
 # ---------------------------------------------------------------------------
 
-def test_max_decisions_truncates():
+def test_max_decisions_terminates():
     node = unlock_door_node(max_decisions=3)
     env = make_option_env(node, UNLOCK, seed=0)
     env.reset(seed=0)
@@ -204,7 +231,7 @@ def test_max_decisions_truncates():
         if term or trunc:
             break
     assert decisions <= 3
-    assert trunc is True and term is False
+    assert term is True and trunc is False
 
 
 def test_timeout_truncates():
@@ -235,7 +262,7 @@ def test_parent_timeout_interrupts_a_running_child():
     assert info["option_steps"] == 30 and not trunc
     _, reward, term, trunc, info = env.step(0)
     assert info["option_steps"] == 45     # 30 + 15, not 30 + 30
-    assert trunc and not term and reward == 0.0
+    assert term and not trunc and reward == 0.0
 
 
 def test_strict_mask_reaches_nested_composites():
@@ -341,7 +368,7 @@ def test_option_env_matches_the_executor(build, strict, expected):
         _, _, term, trunc, info = env.step(env.action_masks().index(True))
         if term or trunc:
             break
-    trained = (term, info["option_steps"])
+    trained = (info["subgoal_reached"], info["option_steps"])
 
     node = build()
     eval_log = _log_acts(node)

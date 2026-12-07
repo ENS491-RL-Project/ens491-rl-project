@@ -82,7 +82,7 @@ def main():
                 done = terminated or truncated
 
                 # SubgoalEnv uses the node's goal to determine success.
-                if terminated:
+                if info["subgoal_reached"]:
                     success = True
 
                 if steps >= node.timeout:
