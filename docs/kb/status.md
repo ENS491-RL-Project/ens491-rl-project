@@ -8,7 +8,7 @@ Migrated from `ENS491_Project_State.md` on 2026-11-15; its last full text is in
 
 ## Local unattended follow-up
 
-2026-12-07 W4(b) completed all 20 flat PPO stages. Unlock/DoorKey stabilized on 5/5 and 4/5 seeds. Neither later task stabilized. Seed 43 scored 81/100 on UnlockPickup and 74/100 on Blocked at their respective stages. Four seeds forgot at least one previously stable task by the UnlockPickup stage. The five-seed flat cost ledger is complete. Matched hierarchy amortization is still open. [W4(b)](../plans/2026-12-08_W4b_sequential_finetune_plan.md) · [B3](../plans/2026-12-08_B3_cost_audit.md).
+2026-12-07 W4(b) completed all 20 flat PPO stages. Unlock/DoorKey stabilized on 5/5 and 4/5 seeds. Neither later task stabilized. Seed 43 scored 81/100 on UnlockPickup and 74/100 on Blocked at their respective stages. Four seeds forgot at least one previously stable task by the UnlockPickup stage. The five-seed flat cost ledger is complete. Matched hierarchy amortization is still open. A follow-up probe (4 seeds, two learning rates) reproduced the collapse to 0.00 on old tasks when the new task gives no reward: [probe](../plans/2026-12-08_W4b_collapse_probe_plan.md). [W4(b)](../plans/2026-12-08_W4b_sequential_finetune_plan.md) · [B3](../plans/2026-12-08_B3_cost_audit.md).
 
 2026-12-07 W8 development evaluation passes all nine old-task comparisons within the five-point criterion. The worst gap is zero points. Stage-3 calibrated replication on fresh development seeds confirms the result for the two old tasks. [W8 report](../plans/2026-12-08_W8_summary.md).
 

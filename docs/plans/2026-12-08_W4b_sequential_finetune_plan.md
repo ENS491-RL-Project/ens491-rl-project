@@ -51,3 +51,5 @@ Reading, with limits:
 - Unlock and DoorKey forgetting is measured on all 5 seeds; "forgot" for tasks 3-4 is not defined (they are not learned).
 - Own learning steps, own stages only: 6.50M (s42), 7.95M (s43), 6.50M (s44), 6.90M (s45), 6.65M (s46).
 - Trained under `a6e62b6` flags (0020, Proposed); the old flat runs (s42-44) predate them.
+
+Follow-up: [collapse probe](2026-12-08_W4b_collapse_probe_plan.md) reproduced the collapse in 4/4 seeds and found it is not prevented by a 10x lower learning rate (3 of 4 seeds).
