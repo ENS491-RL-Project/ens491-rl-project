@@ -42,7 +42,7 @@ from src.training.node_trainer import (  # noqa: E402
 from train_flat_baseline import TASKS, build_flat_ppo  # noqa: E402
 
 ORDER = ("unlock", "doorkey", "unlockpickup", "blocked")
-MATRIX_SEED_BASE = 210_000   # unused elsewhere (docs/plans/2026-12-08_overnight_coord.md)
+MATRIX_SEED_BASE = 210_000   # W4(b) layouts in runs/v2/overnight_development_seeds.json
 MATRIX_EPISODES = 100
 FORGET_DROP = 0.20           # pre-registered: a fall of >= 0.20 from the score right after learning
 
