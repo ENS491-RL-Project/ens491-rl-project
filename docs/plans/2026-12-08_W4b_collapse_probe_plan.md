@@ -28,3 +28,24 @@ the second.
 ## Limits
 Four seeds, one new rollout stream each, one alternative learning rate. Development seeds only. Not a statement about
 other optimizers or replay.
+
+## Result
+Source: `runs/v2/baselines/w4b_probe/s{seed}_lr{lr}.json` (8 runs, 1M steps each, none STABLE). Scores after the
+UnlockPickup stage, 100 episodes each; DoorKey before the stage was 1.00 / 0.96 / 0.99 / 0.96 for seeds 42 / 44 / 45 / 46.
+
+| Start seed | lr 3e-4: Unlock / DoorKey / UP | lr 3e-5: Unlock / DoorKey / UP |
+|---|---|---|
+| 42 | 0.00 / 0.00 / 0.00 | 0.00 / 0.00 / 0.00 |
+| 44 | 0.00 / 0.00 / 0.00 | 0.01 / 0.00 / 0.00 |
+| 45 | 0.00 / 0.00 / 0.00 | 0.02 / 0.00 / 0.00 |
+| 46 | 0.00 / 0.00 / 0.00 | 0.22 / 0.60 / 0.00 |
+
+- P1 (C0 reproduces, >= 3/4 DoorKey < 0.20): held, 4/4. The collapse does not depend on the rollout stream.
+- P2 (C1 keeps DoorKey >= 0.80 in >= 3/4): failed, 0/4. Ten times smaller step size slows the loss only in one seed (46, DoorKey 0.60).
+- P3 (UnlockPickup < 0.10 everywhere): held.
+
+Reading: with no reward on the new task, continued PPO from the DoorKey weights destroys the old skills within 1M
+steps, and a 10x lower learning rate does not prevent it in 3 of 4 seeds. This is collapse under an unrewarded
+task, repeatable; seed 43's survival in W4(b) came from the new task giving reward (0.81 UnlockPickup), not from a
+property of the optimizer. Not separated: the cause inside the update (entropy bonus, value-head drift, advantage
+noise). Limits as above: 4 seeds, one extra learning rate, development seeds.
