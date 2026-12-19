@@ -20,7 +20,7 @@ p("These results have clear limits. Subgoals and the structure of the hierarchy 
   "hand. The skills retain by construction, and the recogniser keeps data of old tasks (replay). "
   "All tasks come from one family in small rooms; larger rooms and a ball in the room break the "
   "skills. Every known task starts with the same opening skill, on which recognition relies; tasks without a "
-  "common start would need another observer. The flat comparison, scored deterministically "
+  "common start would need another opening. The flat comparison, scored deterministically "
   "only, shows plain PPO collapsing while it trains on a task it does not "
   "get reward from; it is not a tuned continual-learning baseline. Every number in this draft "
   "comes from development layouts; the reserved final test set will be run once, for the Final "

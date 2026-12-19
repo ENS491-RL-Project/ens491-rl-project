@@ -25,11 +25,11 @@ tab("Table A1. Design decisions and their status on 19 December 2026.",
         ["0011", "Box-picking skill: half of training starts from the parent's hand-over states", "Accepted"],
         ["0012", "Number reserved; not written", "—"],
         ["0013", "Lateral test: source is the frozen door-opening skill, with an untrained control", "Accepted"],
-        ["0014", "A skill that never met the acceptance rule may be frozen on a test fixed in advance, for one named parent", "Accepted"],
+        ["0014", "A skill that never met the acceptance rule may be frozen on a separate test, written before the skill is used, for one named parent", "Accepted"],
         ["0015", "Final test set: reserved layouts, opened once per finished system", "Accepted"],
-        ["0016", "A parent records its children's weight fingerprints; a mismatch on loading is an error", "Accepted"],
+        ["0016", "A parent skill records which exact version of each child it was trained with; loading another version is an error", "Accepted"],
         ["0017", "Reusing the skills with a ball in the room", "Closed: no option passed"],
-        ["0018", "Recogniser labels are the top-level tasks; shared opening; decision at episode start", "Accepted"],
+        ["0018", "Recogniser labels are the top-level tasks; shared opening; one decision per episode, after the opening", "Accepted"],
         ["0019", "Autoencoder threshold fixed in advance; automatic triggering off", "Accepted"],
         ["0020", "During training, reaching the goal and running out of time both end an episode; success is recorded separately", "Accepted"],
         ["0021", "Scope reduced to a working, demonstrable system", "Accepted"],
@@ -104,6 +104,19 @@ tab("Table B4. DoorKey skill in larger rooms (50 episodes each, layouts 212000�
     ], [1.6, 1.8, 1.8, 1.8, 1.8])
 # [S1, S2]
 
+p("Table B5 gives the test under which the box-picking skill was admitted, with the scores of the "
+  "run we kept. Of the 500 layouts of the hand-over row, the parent reached the hand-over state in "
+  "488.")
+tab("Table B5. Box-picking skill: the exception test and its scores.",
+    ["Start states", "Actions", "Required", "Score", "Kind of figure"],
+    [
+        ["Own training starts", "sampled", "at least 90 %", "459/500", "used to choose the run"],
+        ["Hand-over from the parent", "sampled", "at least 90 %", "488/488", "used to choose the run"],
+        ["Hand-over from the parent", "deterministic", "Wilson lower bound at least 95 %", "485/488", "used to choose the run"],
+        ["Own training starts", "deterministic", "—", "41/50", "held-out layouts"],
+    ], [2.4, 1.5, 2.4, 1.2, 2.2])
+# [U9, X16, X30]
+
 # ------------------------------------------------------------------------------------
 h2("C. Cost Arithmetic and Compute")
 p("Costs are environment steps of training; evaluation episodes are counted on neither side "
@@ -118,7 +131,7 @@ tab("Table C1. Training cost in environment steps.",
         ["  plus the reused door-unlocking skill (411,817)", "about 2.79 million"],
         ["UnlockPickup, flat PPO per run (0/50, censored)", "> 3,000,320"],
         ["  ratio flat / hierarchy, lower bound", "≥ 1.26"],
-        ["Unlock and DoorKey together: hierarchy as frozen; and as measured again later, with the two composites re-trained on 3 seeds with smaller update batches (Section 4.9 quotes the range spanning both)", "773,955; 561,756–570,536"],
+        ["Unlock and DoorKey together: hierarchy as frozen; and as measured again later, with the two composites re-trained on 3 seeds with updates of 64 instead of 256 steps (Section 4.9 quotes the range spanning both)", "773,955; 561,756–570,536"],
         ["Unlock and DoorKey together: flat PPO", "650,000–900,000"],
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],

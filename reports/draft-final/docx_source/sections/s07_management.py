@@ -76,7 +76,7 @@ tab("Table 7. What was planned and what was done.",
     ], [4.2, 2.0, 3.8])
 
 h2("7.5 What We Learned")
-p("Three practices helped most. Writing each experiment's pass criterion down before running it "
+p("Three practices helped most. Writing a pass criterion down before running an experiment "
   "kept us from reading results to fit our hopes, and let a negative result end a line of work "
   "quickly. Where we changed a rule after a failure, as for the box-picking skill, the change was "
   "written down before it was used and is reported as such. Keeping a table that traces every reported number to its result file made each report "

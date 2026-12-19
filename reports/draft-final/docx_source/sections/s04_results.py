@@ -33,14 +33,15 @@ p("The door-unlocking skill was learned once, on the Unlock task, and then runs 
   "to the goal square; in UnlockPickup it is chosen by the UnlockPickup skill, which adds skills "
   "that drop the key (the agent can carry only one object) and pick up the box (Figure 2b), the "
   "drop skill and the box-picking skill. The DoorKey hierarchy is three levels deep "
-  "and succeeded in 50 of 50 held-out episodes (deterministic) on each of three training seeds.")
+  "and succeeded in 50 of 50 held-out episodes (deterministic) with each of three separately "
+  "trained selectors.")
 # [U10, U12]
 
 p("On UnlockPickup the hierarchy succeeded in 49 of 50 held-out episodes, where flat PPO "
   "succeeded in none (both deterministic). Flat PPO, the conventional alternative, is one network "
   "trained with PPO directly on the task's reward (Section 3.5). It was stopped at its budget of "
   "3,000,320 environment steps on each of three training seeds without passing the acceptance "
-  "rule, so its 0 of 50 is censored: its true cost is unknown and at least that budget. A flat "
+  "rule, so its training cost is censored: the true cost is unknown and at least that budget. A flat "
   "network with memory (a recurrent policy) also scored 0 of 50 on three seeds after the same "
   "budget. Flat PPO can do better after other tasks: in the sequence of Section 4.2, one of five "
   "flat networks reached 81 of 100 on UnlockPickup, though it lost DoorKey. The "
@@ -51,21 +52,15 @@ p("On UnlockPickup the hierarchy succeeded in 49 of 50 held-out episodes, where 
   "a deterministic policy can repeat the same action in a loop, and we did not measure flat PPO "
   "with sampled actions.")
 
-p("Two further qualifications change how the 49 of 50 should be read. First, the three training "
-  "seeds of the UnlockPickup skill produced selectors (a composite's learned policy) that act "
-  "identically on every test episode, so they are one result, not three. Second, the box-picking "
-  "skill never passed the acceptance rule in training and was admitted under an exception that "
-  "we wrote down after it had failed the rule and before using it. The written test asked, on 500 "
-  "layouts, for at least 90 % success with sampled actions both from its own start states and from "
-  "the states in which its parent hands over control, and for a Wilson lower bound of at least "
-  "95 % from the hand-over states with deterministic actions. We trained the skill ten times; six "
-  "runs met the test, and we kept the first of them (with sampled actions: 459 of 500 from its own "
-  "start states, 488 of 488 from the hand-over states). With deterministic actions, from the "
-  "hand-over states it succeeded in "
-  "485 of 488 episodes on the 500 layouts used to choose "
-  "it (in 12 of them the parent never reached that state). This is a selection figure, not an "
-  "independent score. Started from its own training start states instead, it succeeds in 41 of "
-  "50 held-out episodes.")
+p("The 49 of 50 is in effect one result, and it includes one skill that did not pass our "
+  "acceptance rule. The three training seeds of the UnlockPickup skill produced selectors that "
+  "act identically on every test episode, so they count once. The box-picking skill failed the "
+  "acceptance rule and was admitted under an exception, a test we wrote down after that failure "
+  "and before using it. We trained the skill ten times; six runs met the test, and we kept the "
+  "first. From the states in which its parent hands over control it then succeeded in 485 of 488 "
+  "episodes, but on the same layouts that were used to choose it, so this is a selection figure "
+  "and not an independent score. From its own training start states it succeeds in 41 of 50 "
+  "held-out episodes. Table B5 gives the test and the scores.")
 # [U1, U2, U17, U7, U9]
 
 p("The learned choice of the next skill matters under the default mask. Under this mask a skill "
@@ -120,7 +115,8 @@ h2("4.2 Adding Tasks Does Not Break the Earlier Ones End to End")
 p("Adding tasks does not break the earlier ones end to end. After each task was added, our "
   "system and flat PPO were tested on the same 100 layouts per task (deterministic; Figure 3). "
   "Our system, recognition included, succeeded in 98 of 100 Unlock episodes and 100 of 100 "
-  "DoorKey episodes at every stage, on all three training seeds. This is less surprising than it "
+  "DoorKey episodes at every stage, with each of three separately trained recognisers. The frozen "
+  "skills are the same in all three; each flat PPO seed is a fully separate run. This is less surprising than it "
   "may look. The skills cannot forget by construction, because they are frozen. Of the two old "
   "tasks, Unlock is finished by the opening skill before recognition in 98 of 100 episodes, and "
   "DoorKey is easy to recognise (Section 4.3). The comparison with flat PPO, below, is what makes "
@@ -136,9 +132,11 @@ fig("retention", 6.3,
     "Figure 3. Retention after each task is added, on the same 100 layouts per task. Our system "
     "(solid) stays at 98 (Unlock) and 100 (DoorKey); flat PPO trained on the same sequence "
     "(dashed) ends at 0 on both tasks in two of three seeds. Our skills are frozen, so they cannot "
-    "change; all scores deterministic.")
+    "change; the three seeds of our system share them and differ only in the recogniser. All scores "
+    "are deterministic.")
 
-p("One flat PPO network trained on the same sequence lost its earlier tasks. In two of three "
+p("One flat PPO network trained on the same sequence lost one or both of its earlier tasks in "
+  "every run. In two of three "
   "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third "
   "seed kept Unlock (91 of 100) and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
   "its budget of 1.5 million steps without passing the acceptance rule. "
@@ -153,7 +151,7 @@ p("Table 5 gives the full matrix behind Figure 3, together with the run in which
   "UnlockPickup stage, in which this seed, unlike the others, found reward (81 of 100 on "
   "UnlockPickup).")
 tab("Table 5. Retention: successes per 100 common layouts (210000–210099), training seeds "
-    "42 / 43 / 44, deterministic.",
+    "42 / 43 / 44 (our system: recogniser only; flat PPO: whole network), deterministic.",
     ["After stage", "Task", "Supplied top-level skill", "Our system (recognised)", "Flat PPO"],
     [
         ["1 Unlock", "Unlock", "98 / 98 / 98", "98 / 98 / 98", "88 / 96 / 96"],
@@ -169,8 +167,8 @@ p("In four of the five flat seeds, the loss is a collapse while the network trai
   "gives it no reward. After 3,000,320 steps on UnlockPickup these four scored 0 of 100 on it, "
   "and 0 on both old tasks. We repeated this stage for one million steps from the accepted DoorKey "
   "weights of the same four seeds, scored on the same 100 layouts. DoorKey fell to 0 of 100 in all "
-  "four. With a learning rate ten times smaller it still fell below 80 of 100 in all four; the best "
-  "kept 60.")
+  "four. With a learning rate ten times smaller it still lost DoorKey in all four; the best kept "
+  "60 of 100, the others 0.")
 
 p("The fifth seed, 43, shows that plain PPO also loses old tasks while it is learning. It did find "
   "reward on UnlockPickup and reached 81 of 100 there, still below the acceptance rule, but its "
@@ -190,9 +188,9 @@ p("The recogniser identifies which known task is running in 96 to 100 % of episo
   "correct top-level skill in 96 to 99 of 100 Unlock episodes, 100 of 100 DoorKey episodes and 97 "
   "to 100 of 100 UnlockPickup episodes across three training seeds, on the layouts of Figure 3. "
   "On Unlock and DoorKey the resulting task success equalled that obtained when the correct "
-  "skill is given; on UnlockPickup it was 98, 98 and 94 of 100 against 98 (Table 5): in the last "
-  "seed, three losses were wrong choices, and in the fourth the right skill failed from where "
-  "the opening had left the agent. Its choice "
+  "skill is given; on UnlockPickup it was 98, 98 and 94 of 100 against 98 (Table 5). Of the "
+  "four extra failures behind that 94, three were wrong choices; in one the right skill failed "
+  "from where the opening had left the agent. Its choice "
   "matters for DoorKey and UnlockPickup. In Unlock the decision is still counted, but it comes "
   "after the task is done; and DoorKey can be recognised even without the opening (below), so "
   "the hard case is telling UnlockPickup from Unlock.")
@@ -212,7 +210,8 @@ p("Without the shared opening, Unlock and UnlockPickup cannot be told apart from
   "observations. In a scripted control in which the agent only turned in place at the start of an episode, the recogniser "
   "identified Unlock in 0 to 41 % and UnlockPickup in 3 to 21 % of episodes (range over three "
   "training seeds, 100 episodes per "
-  "task; DoorKey stayed at 100 %), because some starts of the two tasks look identical from where the agent stands.")
+  "task; DoorKey stayed at 100 %), because some starts of the two tasks look identical from where the agent stands. "
+  "The recogniser in this control was trained on the same kind of turning episodes.")
 # [K5, X8]
 
 p("Recognition is decided once per episode. Detecting a change of task in the middle of an "
@@ -289,8 +288,8 @@ p("Our attempts to repair this did not succeed. We trained a skill that moves th
   "skill that leave the ball further from the agent, and two key-fetching skills trained with a "
   "ball present. The bar fixed in advance was that the frozen skills succeed in 90 % of the "
   "episodes that follow the ball-moving skill. None of the four attempts reached it; the best "
-  "UnlockPickup result was 162 of 500. Flat PPO also scored 0 of 50 on this task after 3,000,320 "
-  "steps. A repair would need ball-aware versions of several skills, which we did not build.")
+  "UnlockPickup result was 162 of 500 on that second set. Flat PPO also scored 0 of 50 held-out episodes on this task, on each of three training "
+  "seeds, after 3,000,320 steps. A repair would need ball-aware versions of several skills, which we did not build.")
 # [B1, X9, B3, B4]
 
 p("The same skills succeed far less often in bigger rooms. We ran the frozen DoorKey skill, with "
@@ -357,8 +356,7 @@ p("Relative to related work, the contribution is the combination, measured in on
 
 # ------------------------------------------------------------------------------------
 h2("4.9 Cost, Carbon Footprint and Economic Feasibility")
-p("Reusing skills lowers the training cost of a new task only where the library already holds "
-  "most of it. We measure cost in environment steps of training. On UnlockPickup the new skills "
+p("Reuse has not yet made training clearly cheaper overall. We measure cost in environment steps of training. On UnlockPickup the new skills "
   "cost about 2.38 million steps per run, counting the failed runs to be expected for the "
   "box-picking skill (2.79 million with the reused door-unlocking skill), "
   "while flat PPO spent 3.0 million steps per run without passing the acceptance rule. Flat PPO "
@@ -376,7 +374,7 @@ p("Energy was not measured, so the carbon footprint is an estimate. We use the s
   "training runs with a recorded duration add up to about 36 process-hours (hours of one running "
   "training process each) on "
   "laptop CPUs, a lower bound, since several runs often shared one machine and recogniser "
-  "training and evaluation runs are not counted. At an assumed average draw of 90 W per process "
+  "training and evaluation runs are not counted. At 90 W per process "
   "this is about 3.3 kWh, or about 1.3 kg of carbon-dioxide equivalent (CO₂e), a lower bound. The "
   "Proposal had estimated 1.5–4.5 kWh for one full training run on a GPU; our figure covers all "
   "recorded runs on CPUs. The course template asks for the footprint per functional "

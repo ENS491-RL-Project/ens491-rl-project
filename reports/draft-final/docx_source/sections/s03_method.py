@@ -40,7 +40,8 @@ p("A skill is accepted when it passes a fixed test, and then frozen. After each 
   "update apart. Its quoted score comes from 50 different layouts, the held-out layouts. A "
   "frozen skill's weights never change again, but it can still be run, alone or as the child of "
   "a later skill. Freezing is what protects old skills: a frozen skill cannot forget, because "
-  "nothing updates it.")
+  "nothing updates it. One skill, for picking up the box, was frozen under an exception to this "
+  "rule (Section 4.1).")
 # [M1, M2, M3]
 
 p("Unless stated otherwise, every success rate in this report is measured in deterministic "
@@ -112,10 +113,12 @@ p("The tasks were added in the order Unlock, DoorKey, UnlockPickup. For each tas
 # [X5]
 
 p("Two kinds of seed appear in the results. A training seed fixes the random start of one "
-  "training run; \"three training seeds\" means three independent runs. A layout seed fixes one "
+  "training run. For a composite skill it changes only the selector, and for our whole system "
+  "only the recogniser, because the frozen skills below are shared; for flat PPO it changes the "
+  "whole network. A layout seed fixes one "
   "generated layout. Every layout is generated from a numbered seed, and each kind of test uses its own range of "
-  "seeds: stopping and held-out layouts (50 each) for each skill; fresh layouts (100 or 500) for "
-  "tests whose pass rule was fixed in advance; and, for the retention test, one common set of "
+  "seeds: stopping and held-out layouts (50 each) for each skill; fresh layouts (50 to 500) for "
+  "further tests; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
   "for the Final Report. Together these are the development layouts and the final test set. "
@@ -124,8 +127,10 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
     ["Setting", "Primitives", "Composites"],
     [
         ["Parallel environments", "8", "8"],
-        ["Steps per update per environment", "256", "64"],
-        ["Batch size; epochs per update", "256; 4", "64; 4"],
+        ["Steps per update per environment", "256", "256 (door-unlocking, DoorKey); 64 (UnlockPickup and later runs)"],
+        ["Batch size; epochs per update", "256; 4", "256 or 64, as above; 4"],
+        ["Time limit, environment steps", "30 (drop), 60 (door-opening), 120 (others)", "240 (door-unlocking), 360 (DoorKey), 288 (UnlockPickup)"],
+        ["Choices allowed per run", "—", "8"],
         ["Learning rate; discount factor; generalised advantage estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
         ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
         ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (Stable-Baselines3 default)"],

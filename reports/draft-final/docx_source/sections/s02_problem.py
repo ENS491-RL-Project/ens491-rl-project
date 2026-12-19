@@ -39,7 +39,7 @@ p("These properties are usually evaluated one at a time: retention on a sequence
 
 p("This project combines the three requirements: a library of frozen skills that grows task by "
   "task, higher skills that reuse lower ones and become reusable themselves, and a recogniser "
-  "that identifies the running task from observations alone. The recogniser is a gated recurrent "
+  "that identifies the running task from what the agent observes, without being told. The recogniser is a gated recurrent "
   "unit (GRU) [10], a neural network that reads a sequence of observations; detecting new tasks "
   "by how unfamiliar the observations look, with an autoencoder, follows [8, 9].")
 
