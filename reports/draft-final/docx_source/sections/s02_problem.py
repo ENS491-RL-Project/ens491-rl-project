@@ -72,7 +72,7 @@ tab("Table 1. The Proposal's objectives, with their intended results, and their 
         ["Continual acquisition without interference: one Progressive-Network column per task",
          "Frozen skills; the Progressive-Network lateral connection tested as an option"],
         ["Task detection without labels: an autoencoder flags new tasks, a GRU identifies known ones",
-         "The GRU picks the top-level skill; the autoencoder is shown but triggers nothing"],
+         "The GRU picks the top-level skill; the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo"],
         ["Hierarchical reuse: earlier skills used as options by a meta-controller",
          "Higher skills choose among frozen lower skills (three levels so far)"],
         ["Planning over options, that is, working out a sequence of skills before acting (stretch goal)", "Not attempted"],
