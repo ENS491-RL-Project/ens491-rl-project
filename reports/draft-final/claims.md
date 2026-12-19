@@ -211,6 +211,8 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X7 | MiniGrid view: 7×7 cells × 3 values (object, colour, state) = 147; actions: turn left/right, forward, pick up, drop, toggle (done unused) | CLAUDE.md "Observations"; MiniGrid docs [1] | §3.1 |
 | X8 | GRU-free baseline of start: rotation-only recogniser identified Unlock 0.41 / 0.01 / 0.00 and UnlockPickup 0.03 / 0.04 / 0.21; 13 groups of identical start views with conflicting Unlock/UnlockPickup labels | `GRU_top_tasks.md` "Second experiment"; `gru_top_tasks_summary.json` → `arms.rotation` | §4.3 |
 | X9 | move_blocker succeeds 0.92–0.99 on its own task (3 seeds) | W2 closeout "Finding" | §4.6 |
+| X11 | composite network: `MaskablePPO("MlpPolicy")` with no `net_arch`, i.e. the sb3-contrib default two hidden layers of 64 | `src/training/node_trainer.py` line 529 | Appendix C |
+| X12 | box-picking skill: 3 specifications tried, none met the acceptance rule in training | PR-II ledger P1, P2, B1 (`met_0004: false`) | §7.3 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)

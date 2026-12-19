@@ -22,7 +22,7 @@ p("Freedom to use: all software we build on is open source under permissive lice
   "(Section 2.2), and we found no blocker to using or publishing our code. No patent search was "
   "carried out, since this is research and not a product.")
 
-p("The environmental impact is small, about 1.3 kg CO₂e by our estimate (Section 4.8). The "
+p("The environmental impact is small, about 1.3 kg CO₂e by our estimate (Section 4.9). The "
   "contribution to circularity is reuse: a skill is trained once and then used, unchanged, by "
   "every later task that needs it, instead of being retrained.")
 # [E4]

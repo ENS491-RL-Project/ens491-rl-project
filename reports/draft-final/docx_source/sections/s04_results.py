@@ -235,7 +235,28 @@ fig("viewer", 5.2,
     "(unlock door, then open door) and the recogniser already gives DoorKey 100 %.")
 
 # ------------------------------------------------------------------------------------
-h2("4.8 Cost, Carbon Footprint and Economic Feasibility")
+h2("4.8 How the Results Differ From the Plan and From Related Work")
+p("The results differ from the Proposal's plan in three ways. Retention comes from freezing whole "
+  "skills, not from Progressive-Network columns; the lateral connection, the Proposal's means of "
+  "transfer between columns, was tested and dropped (Section 4.4). Recognition needs an action, "
+  "the shared opening, before it can decide; the Proposal planned to identify tasks from "
+  "observation sequences alone. And the library does not grow by itself: every skill and its "
+  "children are declared by hand, whereas the Proposal aimed at an agent that detects a new task "
+  "and adds skills for it. The first two differences came from measurements, the third from the "
+  "reduction of scope.")
+
+p("Relative to related work, the contribution is the combination, measured in one running "
+  "system. Progressive Networks [7], CompoNet [14] and the Hierarchical Orchestra of Policies [15] "
+  "freeze earlier policies and reuse them for new tasks, but their reusable units are the "
+  "policies of whole earlier tasks; option methods [11, 16] compose skills, but within one task. "
+  "In our library a composition is itself a frozen skill that a later task can choose: DoorKey and "
+  "UnlockPickup both choose the door-unlocking skill, a composite, exactly as they choose a "
+  "primitive. Retention and recognition are measured with this library in the loop, on the same "
+  "layouts as a flat baseline. The evidence covers one task family and a structure declared by "
+  "hand, so we present it as a working example, not as a general method.")
+
+# ------------------------------------------------------------------------------------
+h2("4.9 Cost, Carbon Footprint and Economic Feasibility")
 p("Reusing skills lowers the training cost of a new task only where the library already holds "
   "most of it. We measure cost in environment steps of training. On UnlockPickup the new skills "
   "cost about 2.38 million steps per run (2.79 million counting the reused door-unlocking skill), "
