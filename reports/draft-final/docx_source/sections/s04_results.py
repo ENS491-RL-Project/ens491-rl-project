@@ -14,7 +14,7 @@ tab("Table 3. The Proposal's objectives and how far they were met.",
     [
         ["Continual learning without interference (Progressive Networks)",
          "Frozen skills; the Progressive-Network lateral connection (Section 2.1) was tested",
-         "Retention shown for the whole system (4.2); the lateral connection gave no measurable benefit (4.4)"],
+         "Adding tasks did not break the earlier ones end to end, with skills that are frozen by construction; flat PPO lost them (4.2). The lateral connection gave no measurable benefit (4.4)"],
         ["Task detection without labels (autoencoder and GRU)",
          "The GRU picks the top-level skill; the autoencoder is shown only",
          "GRU correct in 96–100 % of episodes on the known tasks, after a shared opening (4.3); autoencoder partial, failed its pre-set criterion (4.5)"],
@@ -114,21 +114,20 @@ p("Once its parts exist, a new task can be added in seconds; the parts themselve
 # [G1, G2, G3, G5]
 
 # ------------------------------------------------------------------------------------
-h2("4.2 Old Tasks Keep Their Success Rate When a Task Is Added")
-p("After three tasks were added one after another, the full system kept every earlier task at its "
-  "earlier success rate. After each task was added, both systems were tested on the same 100 "
-  "layouts per task (deterministic; Figure 3). Our system, recognition included, succeeded in 98 "
-  "of 100 Unlock episodes and 100 of 100 DoorKey episodes at every stage, on all three training "
-  "seeds; between stages only the recogniser changes, because it is retrained after each new "
-  "task. On every one of the nine old-task comparisons its success equalled that of a run in "
-  "which the correct top-level skill is given directly: no episode succeeded in one run and "
-  "failed in the other. Two facts limit what this shows. The "
-  "skills are frozen, so they cannot forget by construction; what is measured is whether the "
-  "whole system, recognition included, still runs them correctly. And in Unlock the shared "
-  "opening already finishes the task in 98 of 100 episodes before the recogniser decides, so "
-  "Unlock success does not depend on the recogniser's choice; DoorKey success does, but DoorKey is "
-  "easy to recognise (Section 4.3). On the old tasks this is therefore a weak test of the "
-  "recogniser; the substantive contrast is with flat PPO.")
+h2("4.2 Adding Tasks Does Not Break the Earlier Ones End to End")
+p("Adding tasks does not break the earlier ones end to end. After each task was added, our "
+  "system and flat PPO were tested on the same 100 layouts per task (deterministic; Figure 3). "
+  "Our system, recognition included, succeeded in 98 of 100 Unlock episodes and 100 of 100 "
+  "DoorKey episodes at every stage, on all three training seeds. This is less surprising than it "
+  "may look. The skills cannot forget by construction, because they are frozen. Of the two old "
+  "tasks, Unlock is finished by the opening skill before recognition in 98 of 100 episodes, and "
+  "DoorKey is easy to recognise (Section 4.3). The comparison with flat PPO, below, is what makes "
+  "the result informative.")
+
+p("Retraining the recogniser after each new task cost the old tasks nothing. The recogniser is "
+  "the only part that changes between stages, so we compared every old-task result with a run in "
+  "which the correct top-level skill is given directly. In all nine comparisons the two agreed "
+  "on every episode.")
 # [T1, T2, T4, T15, T16, T17]
 
 fig("retention", 6.3,

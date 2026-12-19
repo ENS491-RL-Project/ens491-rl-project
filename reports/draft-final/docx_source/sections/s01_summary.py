@@ -14,10 +14,9 @@ p("Three findings stand. Frozen skills are reused unchanged: the UnlockPickup hi
   "on an earlier door-unlocking skill, succeeded in 49 of 50 held-out episodes, where a single "
   "network trained on the task's reward succeeded in none within its budget; the comparison "
   "favours our hand-written subgoals, the 49 is in effect one run, and one skill was admitted "
-  "under a documented exception. After three tasks were added, the system still performed every "
-  "earlier task at its earlier rate; the skills are frozen, so this tests only the recogniser, "
-  "an easy test on these tasks, while a single network trained on the same sequence collapsed "
-  "(flat PPO was scored with deterministic actions only). "
+  "under a documented exception. Adding tasks does not break the earlier ones end to end: the "
+  "skills are frozen and the two old tasks easy to recognise, but a single network trained on "
+  "the same sequence collapsed (both scored with deterministic actions). "
   "The recogniser identified the task in 96–100 % of episodes, but only after a shared opening "
   "that, in the simplest task, already completes it.")
 p("A Progressive-Network connection gave no measurable speed-up; an autoencoder flagged only "

@@ -138,7 +138,7 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
 
 # ------------------------------------------------------------------------------------
 h2("3.6 Simplifying Assumptions")
-p("The system rests on seven simplifying assumptions, each chosen to fit a working system into "
+p("The system rests on eight simplifying assumptions, each chosen to fit a working system into "
   "the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
@@ -158,4 +158,7 @@ b("**A6. One task family.** All tasks come from MiniGrid's key-door-box family a
 b("**A7. Replay in the recogniser only.** The recogniser is retrained with stored data of earlier "
   "tasks; the skills use none. The Proposal excluded replay-based methods, so this is a deviation "
   "from it.")
-# [brief A1-A7; decisions 0021, 0018, 0019, 0022]
+b("**A8. One shared opening.** Every known task starts with the same opening skill, the "
+  "door-unlocking skill. The recogniser needs it to tell Unlock from UnlockPickup (Section 4.3); a task that "
+  "does not start this way would need another opening.")
+# [brief A1-A7; A8 added by Emir 2026-12-19; decisions 0021, 0018, 0019, 0022]
