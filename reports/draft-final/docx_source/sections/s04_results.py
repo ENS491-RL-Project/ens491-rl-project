@@ -7,14 +7,14 @@ p("Within the reduced scope set in December (Section 2.1), the system runs end t
   "rest of this section gives the three findings (reuse, retention, recognition), then what we "
   "tested and dropped, what worked only in part, and where the system stops, then the demo and "
   "the cost. Every success rate below comes from development layouts and, unless marked otherwise, from deterministic execution "
-  "(Section 3.5); none comes from the reserved final test set, which is still unopened.")
+  "(Sections 3.1 and 3.5); none comes from the reserved final test set, which is still unopened.")
 
 tab("Table 3. The Proposal's objectives and how far they were met.",
     ["Proposal objective", "Final form", "Outcome"],
     [
         ["Continual learning without interference (Progressive Networks)",
          "Frozen skills; the Progressive-Network lateral connection (Section 2.1) was tested",
-         "Adding tasks did not break the earlier ones end to end, with skills that are frozen by construction; flat PPO lost them (4.2). The lateral connection gave no measurable benefit (4.4)"],
+         "Adding tasks did not break the earlier ones end to end, with skills that are frozen by construction; flat PPO lost one or both in every run (4.2). The lateral connection gave no measurable benefit (4.4)"],
         ["Task detection without labels (autoencoder and GRU)",
          "The GRU picks the top-level skill; the autoencoder is shown only",
          "GRU correct in 96–100 % of episodes on the known tasks, after a shared opening (4.3); autoencoder partial, failed its pre-set criterion (4.5)"],
@@ -31,8 +31,8 @@ h2("4.1 Frozen Skills Are Reused Unchanged in New Tasks")
 p("The door-unlocking skill was learned once, on the Unlock task, and then runs unchanged inside "
   "two harder tasks. In DoorKey it is chosen by the DoorKey skill, which adds a skill that walks "
   "to the goal square; in UnlockPickup it is chosen by the UnlockPickup skill, which adds skills "
-  "that drop the key (the agent can carry only one object) and pick up the box (Figure 2b), the "
-  "drop skill and the box-picking skill. The DoorKey hierarchy is three levels deep "
+  "for dropping the key (the agent can carry only one object) and for picking up the box "
+  "(Figure 2b). The DoorKey hierarchy is three levels deep "
   "and succeeded in 50 of 50 held-out episodes (deterministic) with each of three separately "
   "trained selectors.")
 # [U10, U12]
@@ -48,7 +48,7 @@ p("On UnlockPickup the hierarchy succeeded in 49 of 50 held-out episodes, where 
   "comparison is not like for like: our skills are rewarded for subgoals we wrote and combined in "
   "a structure we declared, while flat PPO receives only the task's own reward, which it gets "
   "only on success; we did not separate how much of the gap comes from reuse and how much from "
-  "those written subgoals. Flat PPO was also scored only deterministically, like everything else here; "
+  "those written subgoals. Flat PPO was also scored only with deterministic actions; "
   "a deterministic policy can repeat the same action in a loop, and we did not measure flat PPO "
   "with sampled actions.")
 
@@ -137,8 +137,8 @@ fig("retention", 6.3,
 
 p("One flat PPO network trained on the same sequence lost one or both of its earlier tasks in "
   "every run. In two of three "
-  "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third "
-  "seed kept Unlock (91 of 100) and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
+  "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third, "
+  "seed 43, kept Unlock (91 of 100) and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
   "its budget of 1.5 million steps without passing the acceptance rule. "
   "Two further flat training seeds, 45 and 46, also ended at 0 of 100 on both earlier tasks; the "
   "hierarchy and the recogniser were trained on seeds 42 to 44 only.")
@@ -167,10 +167,10 @@ p("In four of the five flat seeds, the loss is a collapse while the network trai
   "gives it no reward. After 3,000,320 steps on UnlockPickup these four scored 0 of 100 on it, "
   "and 0 on both old tasks. We repeated this stage for one million steps from the accepted DoorKey "
   "weights of the same four seeds, scored on the same 100 layouts. DoorKey fell to 0 of 100 in all "
-  "four. With a learning rate ten times smaller it still lost DoorKey in all four; the best kept "
+  "four. With a learning rate ten times smaller DoorKey still fell in all four; the best kept "
   "60 of 100, the others 0.")
 
-p("The fifth seed, 43, shows that plain PPO also loses old tasks while it is learning. It did find "
+p("The remaining seed, 43, shows that plain PPO also loses old tasks while it is learning. It did find "
   "reward on UnlockPickup and reached 81 of 100 there, still below the acceptance rule, but its "
   "DoorKey score fell from 68 to 0. Earlier, its Unlock score had fallen from 96 to 22 while it "
   "trained on DoorKey.")
@@ -244,7 +244,7 @@ p("The difference is not significant, and a reduction of a quarter would probabl
 # [P2, P3]
 
 # ------------------------------------------------------------------------------------
-h2("4.5 Partial Result: the Autoencoder Flags Only Tasks That Look New")
+h2("4.5 Partial Result: the Autoencoder Flags What Looks New, Not Every New Task")
 p("The autoencoder recognises a task as new when it looks new, but not when its scenes are part "
   "of known tasks. An autoencoder [8, 9] is a network trained to reproduce its input; a high "
   "reconstruction error, here averaged over an episode to give one score, suggests observations unlike the training data. We trained it on two "
@@ -336,7 +336,7 @@ h2("4.8 How the Results Differ From the Plan and From Related Work")
 p("The results differ from the Proposal's plan in three ways. Retention comes from freezing whole "
   "skills, not from Progressive-Network columns; the lateral connection, the Proposal's means of "
   "transfer between columns, was tested and dropped (Section 4.4). Recognition needs an action, "
-  "the shared opening, before it can decide; the Proposal planned to identify tasks from "
+  "the shared opening, before it can tell Unlock from UnlockPickup; the Proposal planned to identify tasks from "
   "observation sequences alone. And the library does not grow by itself: every skill and its "
   "children are declared by hand, whereas the Proposal aimed at an agent that detects a new task "
   "and adds skills for it. The first difference began with the October redesign (Section 7.2), and "
@@ -373,9 +373,9 @@ p("Energy was not measured, so the carbon footprint is an estimate. We use the s
   "figures as our previous progress report, 90 W per running process and 0.4 kg CO₂ per kWh. The "
   "training runs with a recorded duration add up to about 36 process-hours (hours of one running "
   "training process each) on "
-  "laptop CPUs, a lower bound, since several runs often shared one machine and recogniser "
-  "training and evaluation runs are not counted. At 90 W per process "
-  "this is about 3.3 kWh, or about 1.3 kg of carbon-dioxide equivalent (CO₂e), a lower bound. The "
+  "laptop CPUs. Recogniser training and evaluation runs are not counted, which makes the estimate "
+  "too low; several processes often shared one machine, so 90 W for each makes it too high. At 90 W per process "
+  "this is about 3.3 kWh, or about 1.3 kg of carbon-dioxide equivalent (CO₂e), a rough figure. The "
   "Proposal had estimated 1.5–4.5 kWh for one full training run on a GPU; our figure covers all "
   "recorded runs on CPUs. The course template asks for the footprint per functional "
   "unit, the unit of service being compared; ours is adding one task to the library. The DoorKey "

@@ -55,7 +55,7 @@ h2("7.4 The December Re-Scope")
 p("At the supervisor meeting of 1 December 2026 the scope was reduced to a working, demonstrable "
   "system. The supervisor judged that no time was left to solve open research problems, such as "
   "discovering subgoals or growing the library automatically, and asked for a demonstration "
-  "instead. These problems, together with the reuse test on BlockedUnlockPickup, moved to future "
+  "instead. These problems, together with repairing the reuse that had failed on BlockedUnlockPickup, moved to future "
   "work. The remaining weeks went to the retention test against flat PPO, recognition inside the "
   "running system, and the viewer. Table 7 compares the plan with the outcome.")
 # [R6]

@@ -21,8 +21,8 @@ p("These results have clear limits. Subgoals and the structure of the hierarchy 
   "All tasks come from one family in small rooms; larger rooms and a ball in the room break the "
   "skills. Every known task starts with the same opening skill, on which recognition relies; tasks without a "
   "common start would need another opening. The flat comparison, scored deterministically "
-  "only, shows plain PPO collapsing while it trains on a task it does not "
-  "get reward from; it is not a tuned continual-learning baseline. Every number in this draft "
+  "only, shows plain PPO losing old tasks, in four of five runs while it trains on a task that "
+  "gives it no reward; it is not a tuned continual-learning baseline. Every number in this draft "
   "comes from development layouts; the reserved final test set will be run once, for the Final "
   "Report.")
 
@@ -33,6 +33,7 @@ b("recognise a change of task in the middle of an episode;")
 b("compare against a fair continual-learning baseline, such as weight penalties [5], replay [6] "
   "or a method that recombines frozen policies [14], on the same task sequence;")
 b("make the skills robust to new objects and larger rooms;")
+b("plan over skills, the Proposal's stretch goal;")
 b("run the reserved final test once, for the Final Report.")
 
 p("For real-world use the main gain would come from reuse: the cost of a new task falls when most "

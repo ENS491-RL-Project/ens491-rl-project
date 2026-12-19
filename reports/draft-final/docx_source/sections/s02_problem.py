@@ -93,7 +93,8 @@ p("The main constraints were compute and time. All training ran on the team memb
 p("Economic, environmental and health-safety constraints are minor for a software project that "
   "runs only in simulation; the one resource used is electricity for computation, estimated in "
   "Section 4.9. No engineering standard or code applies beyond the licences of the software we "
-  "use. MiniGrid and Streamlit are under the Apache 2.0 licence, Gymnasium, Stable-Baselines3 "
+  "use. MiniGrid and Streamlit (used for an earlier interface prototype) are under the Apache 2.0 "
+  "licence, Gymnasium (the standard environment interface), Stable-Baselines3 "
   "[23] and its extension sb3-contrib under the MIT licence, and PyTorch under a BSD licence; all "
   "allow "
   "research use and the publication of our code.")

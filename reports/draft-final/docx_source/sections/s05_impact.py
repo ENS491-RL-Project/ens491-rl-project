@@ -10,8 +10,8 @@ p("The scientific contribution is a working, end-to-end measured example of a li
 
 p("Technologically, the system shows that a skill library of this kind runs on ordinary laptop "
   "CPUs: each skill is a small network, and adding a task whose parts already exist took seconds "
-  "of training once those parts were trained (Section 4.1). The recorded-run viewer makes every decision of the agent "
-  "inspectable, which matters for any system whose behaviour must be explained.")
+  "of training once those parts were trained (Section 4.1). The recorded-run viewer shows which skill the agent chose at "
+  "each step and what the recogniser believed, which matters for any system whose behaviour must be explained.")
 
 p("We claim no direct socio-economic or commercial impact: the result is a research prototype in "
   "a simulated grid world. In the longer term, agents that keep and reuse skills could lower the "
@@ -22,7 +22,7 @@ p("Freedom to use: all software we build on is open source under permissive lice
   "(Section 2.2), and we found no blocker to using or publishing our code. No patent search was "
   "carried out, since this is research and not a product.")
 
-p("The environmental impact is small, about 1.3 kg CO₂e by our lower-bound estimate (Section 4.9). The "
+p("The environmental impact is small, about 1.3 kg CO₂e by our rough estimate (Section 4.9). The "
   "contribution to circularity is reuse: a skill is trained once and then used, unchanged, by "
   "every later task that needs it, instead of being retrained.")
 # [E4]

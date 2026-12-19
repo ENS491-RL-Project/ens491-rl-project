@@ -136,7 +136,7 @@ tab("Table C1. Training cost in environment steps.",
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],
         ["New single skill on the whole DoorKey task", "300,000–480,000"],
-        ["Sequential flat PPO, cumulative over stages, all 5 training seeds of the retention test (42–46; interquartile mean, the mean of the middle half): Unlock; DoorKey; UnlockPickup",
+        ["Sequential flat PPO, cumulative over stages and including all evaluation episodes, so not comparable with the rows above, all 5 training seeds of the retention test (42–46; interquartile mean, the mean of the middle half): Unlock; DoorKey; UnlockPickup",
          "644,467; > 1,018,764; > 4,597,484"],
     ], [7.0, 3.0])
 # [C1-C5, G1, G3, C4]
@@ -146,7 +146,7 @@ tab("Table C2. Recorded training time and the energy estimate (energy not measur
     [
         ["Training runs up to Progress Report II", "25.8 process-hours"],
         ["Training runs since (sequential flat PPO, the DoorKey test of Section 4.1, the ball experiments, the recurrent flat PPO, a trial retraining of the key-fetching skill that changed no frozen skill)", "10.5 process-hours"],
-        ["Total recorded (lower bound)", "about 36.3 process-hours"],
+        ["Total recorded (recogniser training and evaluation runs not counted)", "about 36.3 process-hours"],
         ["Energy at an assumed 90 W per process", "about 3.3 kWh"],
         ["Emissions at 0.4 kg CO₂ per kWh", "about 1.3 kg CO₂e"],
         ["Proposal's estimate per full run", "10–30 GPU-hours, 1.5–4.5 kWh"],
@@ -167,7 +167,7 @@ tab(None, ["Term", "Meaning in this report"], [
     ["Environment step; episode", "One action in the environment; one attempt at a task, ending at its goal or its time limit."],
     ["Flat PPO", "The baseline: one PPO network trained directly on a task's reward, with the same input and network size."],
     ["Frozen", "A skill whose weights never change again; it can still be run by later skills."],
-    ["Held-out, stopping and fresh layouts", "Stopping layouts (50) decide acceptance; held-out layouts (50) give a skill's quoted score; fresh layouts (100 or 500) are used for tests fixed in advance."],
+    ["Held-out, stopping and fresh layouts", "Stopping layouts (50) decide acceptance; held-out layouts (50) give a skill's quoted score; fresh layouts (50 to 500) are used for further tests."],
     ["Lateral connection", "In Progressive Networks, a learned link through which a new network reads the hidden layers of an earlier, frozen one."],
     ["Mask (goal-only; strict)", "The set of children a composite may choose at a moment. Goal-only (default): any child whose goal is not reached. Strict (control): also its start condition must hold."],
     ["Option", "A temporally extended action: a skill with its own start and end conditions, chosen by a higher-level policy."],
