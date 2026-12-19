@@ -81,6 +81,30 @@ def _panel(ax, x, y, text):
     ax.text(x, y, text, fontsize=9.5, weight="bold", ha="left", va="bottom")
 
 
+
+# ----------------------------------------------------------------------------- Fig. 0 (tasks)
+def fig0_tasks(out: Path) -> None:
+    """First frame of four recorded episodes in ``demo/viewer/data.js`` (layout 210000)."""
+    import base64
+    import io
+    from PIL import Image
+    raw = (ROOT / "demo" / "viewer" / "data.js").read_text(encoding="utf-8")
+    demo = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    eps = {(e["arm"], e["task"], e.get("env_id")): e for e in demo["episodes"] if e["seed"] == 210000}
+    picks = [("Unlock", eps[("hierarchy", "unlock", None)]),
+             ("DoorKey", eps[("hierarchy", "doorkey", None)]),
+             ("UnlockPickup", eps[("hierarchy", "unlockpickup", None)]),
+             ("BlockedUnlockPickup", eps[("supplied", "unlockpickup", "MiniGrid-BlockedUnlockPickup-v0")])]
+    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 1.55),
+                             gridspec_kw={"width_ratios": [264 / 144, 1, 264 / 144, 264 / 144]})
+    for ax, (title, ep) in zip(axes, picks):
+        im = Image.open(io.BytesIO(base64.b64decode(ep["r"][0]["f"]))).convert("RGB")
+        ax.imshow(im, interpolation="nearest")
+        ax.set_title(title, fontsize=9)
+        ax.axis("off")
+    fig.tight_layout(w_pad=0.6)
+    _save(fig, out, "fig0_tasks")
+
 # ----------------------------------------------------------------------------- Fig. 1
 PLAIN = {
     "get_key": "pick up key", "open_door": "open door", "go_to_goal": "go to goal",
@@ -241,6 +265,7 @@ def main() -> None:
     ap.add_argument("--viewer-shot")
     a = ap.parse_args()
     out = Path(a.out)
+    fig0_tasks(out)
     fig1_system(out)
     fig2_retention(out)
     if a.viewer_shot:

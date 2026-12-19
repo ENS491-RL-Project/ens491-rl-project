@@ -5,17 +5,18 @@ p("Reinforcement learning agents are usually trained for one task at a time. Whe
   "in sequence they tend to forget earlier ones or relearn them, and they rarely reuse what they "
   "learned as building blocks. This project built an agent that keeps a growing library of "
   "skills, composes them, and recognises which task it faces without being told.")
-p("In MiniGrid's key-door-box tasks, each skill is trained once to reach its own subgoal and is "
+p("In MiniGrid's key-door-box tasks, each skill is trained once to reach a subgoal we wrote and is "
   "frozen when it passes a fixed acceptance test. Higher skills learn which frozen lower skill to "
-  "run next, to any depth. A recurrent network watches the start of each episode, identifies "
-  "which of three known tasks is running, and starts that task's top-level skill. A recorded-run "
-  "viewer shows every step.")
+  "run next, with no fixed limit on depth (three levels in our tasks). A recurrent network "
+  "watches the start of each episode, identifies which of three known tasks is running, and "
+  "starts that task's top-level skill. A recorded-run viewer shows every step.")
 p("Three findings stand. First, frozen skills are reused unchanged: the UnlockPickup hierarchy, "
-  "built on a door-unlocking skill learned earlier, succeeded in 49 of 50 test episodes, where a "
-  "conventional single network succeeded in none within its training budget. Second, after three "
-  "tasks were added in sequence, the full system kept every earlier task at its earlier success "
-  "rate, while a single network trained on the same sequence lost DoorKey in all three seeds and "
-  "Unlock in two. Third, the recogniser identified the known task in 96–100 % of episodes, but "
+  "built on a door-unlocking skill learned earlier, succeeded in 49 of 50 held-out episodes, where "
+  "a single network trained only on the task's reward succeeded in none within its budget; the "
+  "49 rests on one skill admitted under a documented exception. Second, after three tasks were "
+  "added in sequence the full system kept every earlier task at its earlier success rate (the "
+  "skills by construction), while a single network trained on the same sequence collapsed on its "
+  "earlier tasks. Third, the recogniser identified the known task in 96–100 % of episodes, but "
   "only after a shared opening that, in the simplest task, already completes it.")
 p("A Progressive-Network connection gave no measurable speed-up and was dropped; an autoencoder "
   "flagged only tasks that look new. Subgoals and structure are declared by hand, the recogniser "

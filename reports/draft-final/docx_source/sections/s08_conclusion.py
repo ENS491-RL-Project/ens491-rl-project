@@ -4,11 +4,13 @@ h1("CONCLUSION AND FUTURE WORK")
 p("We built a library of frozen skills for MiniGrid's key-door-box tasks, in which higher skills "
   "choose among frozen lower skills and a recogniser selects which top-level skill to run. Three "
   "findings stand. Frozen skills are reused unchanged in new tasks: on UnlockPickup the hierarchy "
-  "succeeded in 49 of 50 held-out episodes, against 0 of 50 for flat PPO stopped at its budget, "
-  "and the learned choice of the next skill beats random choice among the available skills. "
+  "succeeded in 49 of 50 held-out episodes, against 0 of 50 for flat PPO stopped at its budget; "
+  "the hierarchy had hand-written subgoals and structure, the three runs behind the 49 act "
+  "identically, and one of its skills was admitted under an exception. The learned choice of the next skill beats random choice among the available skills. "
   "After three tasks were added in sequence, the full system kept every earlier task at its "
-  "earlier success rate, while one flat PPO network trained on the same sequence lost DoorKey in "
-  "all three seeds and Unlock in two. The recogniser identified the known task in 96 to 100 % of "
+  "earlier success rate (the skills by construction, the recogniser as measured), while one flat "
+  "PPO network, trained on the same sequence, lost DoorKey in all three seeds and Unlock in two "
+  "while training on a task that gave it no reward. The recogniser identified the known task in 96 to 100 % of "
   "episodes, after a shared opening.")
 # [U1, U2, U3, U4, T1, T2, T5, T6, K2]
 

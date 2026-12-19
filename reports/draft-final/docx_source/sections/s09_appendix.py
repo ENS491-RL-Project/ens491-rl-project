@@ -1,10 +1,9 @@
 # Section 9: appendix. Claims rows in brackets (comments only).
 
 h1("APPENDIX")
-p("The appendix holds the design decisions, detailed result tables, training settings, the cost "
-  "arithmetic and a glossary. Every number in the report is traced to its result file in a claims "
-  "table kept with the report source in the project repository (`reports/draft-final/claims.md`, "
-  "read at commit `bb240b9`).")
+p("The appendix holds the design decisions, detailed result tables, the cost arithmetic and a "
+  "glossary. Every number in the report is traced to its result file in a claims "
+  "table kept with the report source in the project repository.")
 
 # ------------------------------------------------------------------------------------
 h2("A. Design Decisions")
@@ -41,13 +40,14 @@ tab("Table A1. Design decisions and their status on 19 December 2026.",
 # ------------------------------------------------------------------------------------
 h2("B. Detailed Results")
 p("Table B1 lists the eleven frozen skills with their held-out scores. Eight of them form the "
-  "hierarchies of Figure 1; the other three were built for a task in which the agent must choose "
-  "the key whose colour matches the door, whose selector did not pass the acceptance rule. Two "
+  "hierarchies of Figure 2; the other three were built for the colour-matching task of Section "
+  "4.6, whose selector did not pass the acceptance rule. Before this report all eleven were "
+  "re-scored, to check that the frozen weights still reproduce their recorded scores. Two "
   "scores are below 90 %. The blue-key skill passed the acceptance rule on its stopping layouts "
   "but scores 43 of 50 on the held-out layouts, which are different layouts. The box-picking "
   "skill never passed the rule and was admitted under decision 0014 (Section 4.1).")
 tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 20000–20049), "
-    "re-scored in the latest regression check; the ten with an earlier recorded score were unchanged.",
+    "re-scored before this report; the ten with an earlier recorded score were unchanged.",
     ["Skill", "Level", "Held-out", "Used in"],
     [
         ["pick up key (`get_key`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
@@ -55,34 +55,18 @@ tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 2
         ["go to goal (`go_to_goal`)", "0", "46/50", "DoorKey"],
         ["drop object (`drop_held`)", "0", "50/50", "UnlockPickup"],
         ["pick up box (`pickup_box`)", "0", "41/50", "UnlockPickup (exception)"],
-        ["pick up yellow key (`get_key_yellow`)", "0", "47/50", "key-colour choice task"],
-        ["pick up blue key (`get_key_blue`)", "0", "43/50", "key-colour choice task"],
-        ["open door, two-key room (`open_door_tk`)", "0", "47/50", "key-colour choice task"],
+        ["pick up yellow key (`get_key_yellow`)", "0", "47/50", "colour-matching task"],
+        ["pick up blue key (`get_key_blue`)", "0", "43/50", "colour-matching task"],
+        ["open door, two-key room (`open_door_tk`)", "0", "47/50", "colour-matching task"],
         ["unlock door (`unlock_door`)", "1", "49/50", "Unlock (top level), DoorKey, UnlockPickup"],
         ["DoorKey skill (`solve_doorkey`)", "2", "50/50", "DoorKey (top level)"],
         ["UnlockPickup skill (`unlock_pickup`)", "2", "49/50", "UnlockPickup (top level)"],
     ], [3.8, 0.8, 1.2, 3.6])
 # [U15, U16, U14]
 
-p("Table B2 gives the full retention matrix of Figure 2, with the run in which the correct "
-  "top-level skill is supplied instead of recognised. Two further flat seeds (45 and 46) scored "
-  "0 of 100 on both Unlock and DoorKey after their UnlockPickup stage.")
-tab("Table B2. Retention: successes per 100 common layouts (210000–210099), training seeds "
-    "42 / 43 / 44, deterministic.",
-    ["After stage", "Task", "Supplied top-level skill", "Our system (recognised)", "Flat PPO"],
-    [
-        ["1 Unlock", "Unlock", "98 / 98 / 98", "98 / 98 / 98", "88 / 96 / 96"],
-        ["2 DoorKey", "Unlock", "98 / 98 / 98", "98 / 98 / 98", "82 / 22 / 75"],
-        ["2 DoorKey", "DoorKey", "100 / 100 / 100", "100 / 100 / 100", "100 / 68 / 96"],
-        ["3 UnlockPickup", "Unlock", "98 / 98 / 98", "98 / 98 / 98", "0 / 91 / 0"],
-        ["3 UnlockPickup", "DoorKey", "100 / 100 / 100", "100 / 100 / 100", "0 / 0 / 0"],
-        ["3 UnlockPickup", "UnlockPickup", "98 / 98 / 98", "98 / 98 / 94", "0 / 81 / 0"],
-    ], [1.8, 1.6, 2.2, 2.2, 1.8])
-# [T1-T7, T10]
-
-p("Table B3 gives the recogniser's choices after all three tasks were added. A wrong choice runs "
+p("Table B2 gives the recogniser's choices after all three tasks were added. A wrong choice runs "
   "another task's top-level skill; \"none\" means no task reached the confidence threshold.")
-tab("Table B3. Recogniser after three tasks, per 100 episodes (layouts 210000–210099), seeds "
+tab("Table B2. Recogniser after three tasks, per 100 episodes (layouts 210000–210099), seeds "
     "42 / 43 / 44.",
     ["Task", "Correct", "Wrong", "None", "Mean steps to decision"],
     [
@@ -92,10 +76,10 @@ tab("Table B3. Recogniser after three tasks, per 100 episodes (layouts 210000–
     ], [1.8, 2.0, 1.6, 1.4, 2.6])
 # [K2, X2; w8_w4b_common_map.json stage-3 rows: wrong_root, unknown]
 
-p("Table B4 gives the autoencoder's results on the original scenes. The false-alarm rate is the "
+p("Table B3 gives the autoencoder's results on the original scenes. The false-alarm rate is the "
   "share of known-task episodes flagged as new; the recall is the share of new-task episodes "
   "flagged.")
-tab("Table B4. Autoencoder novelty by held-out task (original scenes, three seeds, 100 episodes per "
+tab("Table B3. Autoencoder novelty by held-out task (original scenes, three seeds, 100 episodes per "
     "task).",
     ["Held-out task", "AUC, shared", "AUC, one per task", "Recall", "False alarms"],
     [
@@ -105,8 +89,8 @@ tab("Table B4. Autoencoder novelty by held-out task (original scenes, three seed
     ], [2.0, 1.8, 2.0, 1.6, 1.8])
 # [N1-N3; ae_plan_s*/report.json rows, variant original]
 
-p("Table B5 shows which skill was running when the DoorKey hierarchy failed in larger rooms.")
-tab("Table B5. DoorKey skill in larger rooms (50 episodes each, layouts 212000–212049, top-level "
+p("Table B4 shows which skill was running when the DoorKey hierarchy failed in larger rooms.")
+tab("Table B4. DoorKey skill in larger rooms (50 episodes each, layouts 212000–212049, top-level "
     "skill supplied, deterministic): failures by the skill active at the end.",
     ["Room", "Successes", "go to goal", "pick up key", "open door"],
     [
@@ -117,47 +101,34 @@ tab("Table B5. DoorKey skill in larger rooms (50 episodes each, layouts 212000�
 # [S1, S2]
 
 # ------------------------------------------------------------------------------------
-h2("C. Training Settings")
-tab("Table C1. Training settings (PPO for primitives, masked PPO for composites, GRU recogniser).",
-    ["Setting", "Primitives", "Composites"],
-    [
-        ["Parallel environments", "8", "8"],
-        ["Steps per update per environment", "256", "64"],
-        ["Batch size; epochs per update", "256; 4", "64; 4"],
-        ["Learning rate; discount; GAE λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
-        ["Clip range; entropy coefficient", "0.2; 0.01", "0.2; 0.01"],
-        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (library default)"],
-        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6", ""],
-    ], [3.6, 3.0, 3.0])
-# [X4, M11, K10]
-
-# ------------------------------------------------------------------------------------
-h2("D. Cost Arithmetic and Compute")
+h2("C. Cost Arithmetic and Compute")
 p("Costs are environment steps of training; evaluation episodes are counted on neither side "
-  "unless stated. The UnlockPickup recipe multiplies the box-picking skill's cost by 10/6 because "
-  "6 of 10 training runs met the rule used to choose one.")
-tab("Table D1. Training cost in environment steps.",
+  "unless stated. The UnlockPickup cost multiplies the box-picking skill's cost by 10/6: only 6 "
+  "of 10 training runs met the rule used to choose one, so building one usable skill is expected "
+  "to take 10/6 runs. The reused door-unlocking skill cost 411,817 steps including its two "
+  "children; adding the go-to-goal skill gives the 611,817 of the four skills reused for DoorKey.")
+tab("Table C1. Training cost in environment steps.",
     ["Item", "Environment steps"],
     [
         ["UnlockPickup, new skills: drop 30,000 + box (1,001,472 + 372,063) × 10/6 + selector 55,412–60,205", "2,374,637–2,379,430"],
         ["  plus the reused door-unlocking skill (411,817)", "about 2.79 million"],
         ["UnlockPickup, flat PPO per run (0/50, censored)", "> 3,000,320"],
         ["  ratio flat / hierarchy, lower bound", "≥ 1.26"],
-        ["Unlock and DoorKey together: hierarchy (re-measured; as built)", "561,756–570,536; 773,955"],
+        ["Unlock and DoorKey together: hierarchy as frozen; with the composites re-trained in smaller update batches (3 seeds)", "773,955; 561,756–570,536"],
         ["Unlock and DoorKey together: flat PPO", "650,000–900,000"],
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],
         ["New single skill on the whole DoorKey task", "300,000–480,000"],
-        ["Sequential flat PPO, cumulative (5 seeds, middle-half mean): Unlock; DoorKey; UnlockPickup",
+        ["Sequential flat PPO, cumulative over stages (interquartile mean over 5 training seeds): Unlock; DoorKey; UnlockPickup",
          "644,467; > 1,018,764; > 4,597,484"],
     ], [7.0, 3.0])
 # [C1-C5, G1, G3, C4]
 
-tab("Table D2. Recorded training time and the energy estimate (energy not measured).",
+tab("Table C2. Recorded training time and the energy estimate (energy not measured).",
     ["Item", "Value"],
     [
         ["Training runs up to Progress Report II", "25.8 process-hours"],
-        ["Training runs since (sequential flat PPO, growth test, ball experiments, recurrent flat PPO, key-skill retraining)", "10.5 process-hours"],
+        ["Training runs since (sequential flat PPO, the DoorKey test of Section 4.1, the ball experiments, the recurrent flat PPO, a retraining of the key-fetching skill)", "10.5 process-hours"],
         ["Total recorded (lower bound)", "about 36.3 process-hours"],
         ["Energy at an assumed 90 W per process", "about 3.3 kWh"],
         ["Emissions at 0.4 kg CO₂ per kWh", "about 1.3 kg CO₂e"],
@@ -166,7 +137,7 @@ tab("Table D2. Recorded training time and the energy estimate (energy not measur
 # [E1-E4, E6]
 
 # ------------------------------------------------------------------------------------
-h2("E. Glossary")
+h2("D. Glossary")
 tab(None, ["Term", "Meaning in this report"], [
     ["Acceptance rule", "A skill is accepted when it succeeds in at least 90 % of 50 stopping layouts, with a Wilson 95 % lower bound of at least 80 % (46 of 50), in two evaluations in a row."],
     ["Available skill", "Under the default (goal-only) mask, a child skill whose goal has not been reached yet."],

@@ -4,7 +4,7 @@ h1("PROBLEM STATEMENT")
 p("An agent that meets tasks one after another should keep what it has learned, reuse it as "
   "building blocks for harder tasks, and know which task it faces without being told. Standard "
   "reinforcement learning (RL) agents are trained for one task at a time; when the task changes "
-  "they tend to lose earlier knowledge or relearn it from scratch [2, 3].")
+  "they tend to lose earlier knowledge or relearn it from scratch [3].")
 
 p("Continual RL protects old knowledge but does not compose it. Its methods limit forgetting by "
   "penalising changes to weights that mattered for earlier tasks [5], by replaying stored "
@@ -17,24 +17,45 @@ p("Hierarchical RL composes skills, usually inside one task. An option [11] is a
   "policy [4]; methods such as option-critic [16] learn options, but within a fixed task and with "
   "a fixed number of them. Recent work comes closer to our aim: CompoNet [14] and the "
   "Hierarchical Orchestra of Policies [15] freeze earlier policies and combine them for new "
-  "tasks, and CHiRP [13] invents options for continual planning. A library in which compositions "
-  "are themselves children of later skills was not found in our search.")
+  "tasks, and Nayyar and Srivastava [13] invent options for continual planning. In the literature "
+  "we reviewed for the Proposal and this report, we did not find a library in which compositions "
+  "are themselves children of later skills.")
+
+p("Recognising the task without a label has mostly been studied as novelty detection. An "
+  "autoencoder trained on the known tasks flags a new one when it reconstructs the new "
+  "observations badly [8, 9]. A library of skills needs a second answer as well: which known task "
+  "is running, so that the right top-level skill is started. An error there runs the wrong skill, "
+  "however well the skills themselves are kept.")
+
+p("These properties are usually evaluated one at a time: retention on a sequence of tasks, or "
+  "reuse of skills within one task. An agent that grows a skill library must show them together, "
+  "with the task inferred rather than given, because each depends on the others; the results in "
+  "Section 4 are measured that way.")
 
 p("This project combines the three requirements: a library of frozen skills that grows task by "
   "task, higher skills that reuse lower ones and become reusable themselves, and a recogniser "
-  "that identifies the running task from observations alone [8, 9].")
+  "that identifies the running task from observations alone. The recogniser is a gated recurrent "
+  "unit (GRU) [10], a neural network that reads a sequence of observations; detecting new tasks "
+  "by how unfamiliar the observations look, with an autoencoder, follows [8, 9].")
 
 p("We study this in MiniGrid [1], a set of small grid-world tasks in which the agent sees a 7×7 "
-  "patch in front of it. Its key-door-box tasks share sub-tasks, so reuse can be measured. In "
+  "patch in front of it. Its key-door-box tasks share sub-tasks, so reuse can be measured (Figure 1). In "
   "Unlock the agent must pick up a key and open a locked door; in DoorKey it must then walk to a "
   "goal square; in UnlockPickup it must open the door and pick up a box in the next room; in "
   "BlockedUnlockPickup a ball blocks the door and must be moved first. The first three are the "
   "known tasks of the final system; the fourth is used to find where reuse stops.")
 
+fig("tasks", 6.3,
+    "Figure 1. The four tasks at the start of one episode. The agent is the red triangle and the "
+    "lighter cells are what it can see; keys, doors, the green goal square, boxes and the blue "
+    "ball are drawn in their colours.")
+
 # ------------------------------------------------------------------------------------
 h2("2.1 Objectives/Tasks")
 p("The Proposal set five objectives, plus a sixth, evaluation on a MiniGrid task sequence, which "
-  "is the method of Section 4. At the supervisor meeting of 1 December 2026 the scope was reduced "
+  "is the method of Section 4. Two terms in Table 1 need a word: a lateral connection is a learned "
+  "link through which a new network reads the hidden layers of an earlier, frozen one, and a "
+  "meta-controller is a policy whose actions are choices among skills. At the supervisor meeting of 1 December 2026 the scope was reduced "
   "to a working, demonstrable system, because no time remained to solve open research problems "
   "such as discovering subgoals automatically. Table 1 maps each objective onto that final form; "
   "Section 4 opens with how far each was met.")
@@ -57,8 +78,9 @@ tab("Table 1. The Proposal's objectives, with their intended results, and their 
 h2("2.2 Realistic Constraints")
 p("The main constraints were compute and time. All training ran on the team members' laptop "
   "CPUs, without a GPU; the networks are small (two hidden layers of 64 units), too small to "
-  "gain much from one. The project had one semester and a team of five; reducing the scope in "
-  "December was the response to the time constraint. There was no budget, so all software is "
+  "gain much from one. The project ran over two course semesters with a team of five, and the "
+  "implementation reported here had one semester; reducing the scope in December was the "
+  "response to the time constraint. There was no budget, so all software is "
   "open source.")
 # [R5, M6]
 

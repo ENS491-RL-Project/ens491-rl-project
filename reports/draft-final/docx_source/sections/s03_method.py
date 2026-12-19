@@ -2,13 +2,13 @@
 
 h1("METHODOLOGY")
 p("The system has two layers: a library of skills that act in the environment, and a recogniser "
-  "that decides which task is running and so which top-level skill to start (Figure 1). This "
+  "that decides which task is running and so which top-level skill to start (Figure 2). This "
   "section defines the terms the results use: skill, acceptance rule, freezing, mask, the stack "
   "of active skills, the shared opening and the layout sets. It ends with the simplifying "
   "assumptions the system rests on.")
 
 fig("system", 6.3,
-    "Figure 1. The system. (a) At the start of an episode a shared skill runs while the recogniser "
+    "Figure 2. The system. (a) At the start of an episode a shared skill runs while the recogniser "
     "reads the observations; (b) the frozen skills of the three known tasks; (c) the stack of "
     "active skills at one moment of a DoorKey episode.")
 
@@ -18,7 +18,8 @@ p("A skill is a small neural-network policy together with three conditions: a st
   "(where it may begin), a goal (the condition that ends it successfully) and a time limit in "
   "environment steps. A primitive skill chooses MiniGrid actions directly: turn left or right, "
   "move forward, pick up, drop, or toggle (open a door). A composite skill instead chooses which "
-  "existing skill to run next; those skills are its children. An episode is one attempt at a "
+  "existing skill to run next; those skills are its children, and the composite's learned policy "
+  "is called its selector. An episode is one attempt at a "
   "task on a randomly generated layout; it ends when the task's goal is reached or its time "
   "limit runs out. Every policy sees only the agent's partial view, a 7×7 patch of cells with "
   "three values each (object, colour and state), normalised to 147 numbers; it is never told "
@@ -54,7 +55,7 @@ p("A composite skill makes one decision per child run: it picks a child, the chi
   "own goal is reached or its time limit runs out, and then the composite picks again. Each such "
   "decision is one step of the composite's training, which uses masked PPO [22], PPO restricted "
   "to the choices allowed at that moment. Any earlier frozen skill, at any level, can be a child, "
-  "and one skill may have several parents: the door-unlocking skill has two (Figure 1b). A "
+  "and one skill may have several parents: the door-unlocking skill has two (Figure 2b). A "
   "primitive is at level 0, and a composite is one level above its highest child.")
 # [M7, U10]
 
@@ -70,7 +71,7 @@ p("A mask decides which children are allowed at a given moment. Under the defaul
 # ------------------------------------------------------------------------------------
 h2("3.3 One Stack of Active Skills Runs a Hierarchy of Any Depth")
 p("At run time the active skills form a stack: the top-level skill, the child it chose, that "
-  "child's own choice, and so on down to the primitive that acts (Figure 1c). At every "
+  "child's own choice, and so on down to the primitive that acts (Figure 2c). At every "
   "environment step the goals and time limits are checked from the top down; a finished skill "
   "and everything below it are removed, and selection descends again until a primitive is on top. "
   "A chosen child therefore keeps control until its goal is reached, its time limit runs out, or "
@@ -83,8 +84,8 @@ h2("3.4 A Recogniser Selects the Top-Level Skill")
 p("The agent is not told which task it faces. At the start of every episode the same frozen "
   "skill, the door-unlocking skill, runs on every task; we call this the shared opening (Figure "
   "1a). Meanwhile a recogniser, a GRU network [10] that reads the last 20 observations, assigns a "
-  "probability to each of the three known tasks. As soon as one probability exceeds a confidence "
-  "threshold of 0.6, that task's top-level skill takes over: the door-unlocking skill for Unlock, "
+  "probability to each of the three known tasks. When the opening has finished and one "
+  "probability exceeds a confidence threshold of 0.6, that task's top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3).")
 # [K4, K10, R3, X8]
@@ -106,19 +107,35 @@ p("The tasks were added in the order Unlock, DoorKey, UnlockPickup. For each tas
   "its step budget.")
 # [X5]
 
-p("Every layout is generated from a numbered seed, and each kind of test uses its own range of "
+p("Two kinds of seed appear in the results. A training seed fixes the random start of one "
+  "training run; \"three training seeds\" means three independent runs. A layout seed fixes one "
+  "generated layout. Every layout is generated from a numbered seed, and each kind of test uses its own range of "
   "seeds: stopping and held-out layouts (50 each) for each skill; fresh layouts (100 or 500) for "
   "tests whose pass rule was fixed in advance; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
   "for the Final Report. Together these are the development layouts and the final test set. "
-  "Training settings are listed in Appendix C.")
+  "Table 2 lists the training settings.")
+tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, GRU recogniser).",
+    ["Setting", "Primitives", "Composites"],
+    [
+        ["Parallel environments", "8", "8"],
+        ["Steps per update per environment", "256", "64"],
+        ["Batch size; epochs per update", "256; 4", "64; 4"],
+        ["Learning rate; discount factor; advantage-estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
+        ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
+        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (library default)"],
+        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6", ""],
+    ], [3.6, 3.0, 3.0])
+# [X4, M11, K10]
+
+
 # [M3, X10, decision 0015]
 
 # ------------------------------------------------------------------------------------
 h2("3.6 Simplifying Assumptions")
 p("The system rests on seven simplifying assumptions, each chosen to fit a working system into "
-  "one semester:")
+  "the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
   "eigenoptions [17], skill chaining [18], DIAYN [19]); we take it as given.")

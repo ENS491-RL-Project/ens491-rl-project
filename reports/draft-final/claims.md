@@ -1,7 +1,7 @@
 # Draft Final Report: claims table
 
 Every number the report uses, one row each. A number with no row does not enter the report.
-The **Sentence** column is filled in during Phase 3 (drafting), with the section it appears in.
+The **Sentence** column gives the planned section; the drafted text carries the row IDs as comments after each paragraph in `docx_source/sections/*.py`.
 
 **Cut-off:** `main` @ `bb240b9` (2026-12-19, after PR 44). Every number below was re-read from its
 source file on 2026-12-19; rows carried over from `reports/progress2/claims.md` keep their old ID in
@@ -213,6 +213,17 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X9 | move_blocker succeeds 0.92–0.99 on its own task (3 seeds) | W2 closeout "Finding" | §4.6 |
 | X11 | composite network: `MaskablePPO("MlpPolicy")` with no `net_arch`, i.e. the sb3-contrib default two hidden layers of 64 | `src/training/node_trainer.py` line 529 | Appendix C |
 | X12 | box-picking skill: 3 specifications tried, none met the acceptance rule in training | PR-II ledger P1, P2, B1 (`met_0004: false`) | §7.3 |
+| X13 | colour-matching selector (`unlock_matching`): not accepted; held-out 39 / 40 / 40 of 50 (0.78 / 0.80 / 0.80), A | [C2] PR-II ledger; `unlock_matching_s*.json` → `heldout` | §4.6 |
+| X14 | in-episode switching test: task changed every 120 steps; stable accuracy 0.474 / 0.523 / 0.565 | `runs/v2/gru/plan2_replay_full_s*/stream_v2.json` → `segment_steps`, `stable_accuracy` | §4.3 |
+| X15 | turn-in-place recogniser: 100 episodes per task (layouts 97000–97099), 3 training seeds | `gru_top_tasks_s42.json` → `episodes_per_task`, `seed_base`; GRU_top_tasks plan | §4.3 |
+| X16 | box skill hand-over: 485/488 A on 53000–53499 (500 layouts, 488 valid: in 12 the hand-over was never reached) | [N2, P4] PR-II ledger | §4.1 |
+| X17 | flat sequential DoorKey stage budget 1.5M (seed 43 stopped at 1,501,184) | X5, T8 | §4.2 |
+| X18 | recurrent flat PPO on UnlockPickup: 3,000,320 steps, held-out 0/50 on 3 seeds | `docs/plans/2026-11-16_W4a_summary.md` table | §4.1 |
+| X19 | ball-moving skill in the hand-over test: 493 / 480 / 483 of 500; best UnlockPickup after any hand-over 162 / 500 | W2 closeout table and "Acceptance bar" | §4.6 |
+| X20 | timeline: PR-I 24 May 2026; redesign 1–2 Oct; spec 1 and 2 of box skill fail Oct (H-7, H-7a, 2026-10-02); 15 Nov W1a/spec 3/W1b-1/W7/PR-II; 29 Nov GRU top tasks, AE, A5 ball probes, growth pilot; 1 Dec meeting; 7–8 Dec W4(b), W8, B3, collapse probe; 19 Dec viewer, scaling probe; Final 3 Jan 2027 | status.md roadmap and dated notes; [T3], [P13] PR-II ledger; decision 0021; plan file dates | §7 Table 4 |
+| X21 | recogniser commits only when the shared opening has finished (`observer.ready` = executor finished) and the prediction is confident | `src/task_detection/routing.py` lines 22–23, 79–86 | §3.4, §4.3 |
+| X22 | viewer episode (DoorKey, layout 210000, seed-42 calibrated recogniser): pickup at step 11, door opened step 18, DoorKey probability 0.92 at step 3 and above after, DoorKey skill selected after step 18, go_to_goal 6 steps, 24 total, success | `demo/viewer/data.js` → `episodes[3]` | §4.7 |
+| X23 | retention old-task rows: 0 discordant episodes (supplied_only = routed_only = 0), bootstrap 95 % gap interval [0, 0] | `w8_w4b_common_map.json` → old rows | §4.2 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)

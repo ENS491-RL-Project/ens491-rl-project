@@ -6,6 +6,7 @@
 from pathlib import Path
 
 FIGURES = {
+    "tasks": "fig0_tasks.png",
     "system": "fig1_system.png",
     "retention": "fig2_retention.png",
     "viewer": "fig3_viewer.png",

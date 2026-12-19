@@ -2,7 +2,24 @@
 
 h1("PROJECT MANAGEMENT")
 p("The plan changed twice: a redesign in October 2026 and a reduction of scope in December 2026. "
-  "This section tells how and why, then what we learned about managing the work.")
+  "This section tells how and why, then what we learned about managing the work. The five-person "
+  "team ran the work streams in parallel throughout. Table 6 gives the timeline.")
+
+tab("Table 6. Timeline of the project.",
+    ["Date", "Event"],
+    [
+        ["24 May 2026", "Progress Report I: Progressive-Network design; its second column not yet passing on FourRooms"],
+        ["June–September 2026", "Little progress on the first design (summer)"],
+        ["1–2 October 2026", "Redesign: skill library and stack; DoorKey hierarchy at three levels frozen"],
+        ["October 2026", "Box-picking skill fails the acceptance rule under two specifications"],
+        ["15 November 2026", "Third specification, exception and UnlockPickup hierarchy; lateral test; Progress Report II"],
+        ["29 November 2026", "Recogniser with the shared opening; autoencoder test; ball experiments; DoorKey added over frozen skills"],
+        ["1 December 2026", "Supervisor meeting: scope reduced to a working, demonstrable system"],
+        ["7–8 December 2026", "Retention test against sequential flat PPO; collapse probe; cost audit"],
+        ["19 December 2026", "Recorded-run viewer; bigger-room test"],
+        ["20 December 2026", "This Draft Final Report"],
+        ["3 January 2027", "Final Report, with the one run on the reserved final test set"],
+    ], [2.4, 7.6])
 
 h2("7.1 The Initial Plan")
 p("The Proposal and Progress Report I planned the agent around Progressive Networks: one network "
@@ -29,7 +46,8 @@ h2("7.3 The November Plan")
 p("The November plan aimed at reuse on harder tasks, then at retention and recognition. Reuse on "
   "UnlockPickup took most of the time: the box-picking skill failed the acceptance rule under "
   "three training specifications and was finally admitted under a documented exception "
-  "(Section 4.1). The lateral-connection test and the first version of the recogniser ran in "
+  "(Section 4.1); a specification here is one choice of the start states and time limit it is "
+  "trained with. The lateral-connection test and the first version of the recogniser ran in "
   "parallel. Progress Report II, on 15 November, reported this state and planned the retention "
   "test, recognition inside the running system, and automatic growth of the library.")
 # [PR-II; status.md W1a/W1b rows]
@@ -40,10 +58,10 @@ p("At the supervisor meeting of 1 December 2026 the scope was reduced to a worki
   "discovering subgoals or growing the library automatically, and asked for a demonstration "
   "instead. These problems, together with the reuse test on BlockedUnlockPickup, moved to future "
   "work. The remaining weeks went to the retention test against flat PPO, recognition inside the "
-  "running system, and the viewer. Table 5 compares the plan with the outcome.")
+  "running system, and the viewer. Table 7 compares the plan with the outcome.")
 # [R6]
 
-tab("Table 5. What was planned and what was done.",
+tab("Table 7. What was planned and what was done.",
     ["Item", "Planned in", "Outcome"],
     [
         ["Progressive-Network columns and lateral transfer", "Proposal", "Tested; dropped (no measurable benefit)"],
@@ -61,9 +79,9 @@ tab("Table 5. What was planned and what was done.",
 h2("7.5 What We Learned")
 p("Three practices helped most. Writing each experiment's pass criterion down before running it "
   "kept us from reading results to fit our hopes, and let a negative result end a line of work "
-  "quickly. Keeping a table that traces every reported number to its result file made each report "
+  "quickly; where we changed a rule, as for the box-picking skill, the change was written down "
+  "and is reported with the result it affects. Keeping a table that traces every reported number to its result file made each report "
   "checkable. Recording each design change as a short written decision let parallel work streams "
   "stay consistent with each other. The main lesson on planning is that one hard component, here "
   "the box-picking skill, can take most of a plan's time; a time limit per experiment, set in "
-  "advance, would have left more time for the system as a whole. The five-person team ran these "
-  "work streams in parallel.")
+  "advance, would have left more time for the system as a whole.")
