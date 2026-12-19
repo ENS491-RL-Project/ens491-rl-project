@@ -56,7 +56,8 @@ fig("tasks", 6.3,
 # ------------------------------------------------------------------------------------
 h2("2.1 Objectives/Tasks")
 p("The Proposal set five objectives, plus a sixth, evaluation on a MiniGrid task sequence, which "
-  "is the method of Section 4. Two terms in Table 1 need a word: a lateral connection is a learned "
+  "is the method of Section 4. Three terms in Table 1 need a word: a Progressive-Network column "
+  "is a separate network trained for one task and then frozen; a lateral connection is a learned "
   "link through which a new network reads the hidden layers of an earlier, frozen one, and a "
   "meta-controller is a policy whose actions are choices among skills. At the supervisor meeting of 1 December 2026 the scope was reduced "
   "to a working, demonstrable system, because no time remained to solve open research problems "
@@ -90,7 +91,7 @@ p("The main constraints were compute and time. All training ran on the team memb
 p("Economic, environmental and health-safety constraints are minor for a software project that "
   "runs only in simulation; the one resource used is electricity for computation, estimated in "
   "Section 4.9. No engineering standard or code applies beyond the licences of the software we "
-  "use. MiniGrid, Gymnasium, Stable-Baselines3 [23] and its contrib package are under the MIT "
+  "use. MiniGrid, Gymnasium, Stable-Baselines3 [23] and its extension sb3-contrib are under the MIT "
   "licence, PyTorch under a BSD licence and Streamlit under the Apache 2.0 licence; all allow "
   "research use and the publication of our code.")
 # [X3]

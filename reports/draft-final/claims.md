@@ -229,6 +229,8 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X26 | per functional unit at assumed 90 W: composite-first 8.8–14.2 s = 0.22–0.36 Wh (0.09–0.14 g CO₂e); primitive-first 172.2–278.6 s = 4.3–7.0 Wh (1.7–2.8 g) | G1, G3 × 90 W × 0.4 g/Wh | §4.9 |
 | X27 | primitive-first arm = one primitive (`{0,4} growth_doorkey_primitive`, n = 0) trained on DoorKey with the task goal as its own goal | `growth_plan_s*/report.json` → `primitive_first` attempt `kind`, `id` | §4.1 |
 | X28 | flat seed 43: Unlock 96 → 22 (stage 2) → 91 (stage 3); its UnlockPickup stage 81 | T5, T7 | §4.2 |
+| X29 | mean episode length (all episodes, `evaluation.py` line 240): UnlockPickup learned / strict-mask random, held-out 29.02 (Table: 29.0); fresh 31.05 (31.1); growth DoorKey fresh 13.37 (13.4) | `w1b_unlock_pickup_s*.json` → `arms.*.mean_length`; `_fresh.json`; `growth_plan_s*/report.json` → `fresh.mean_length` | Table 4 |
+| X30 | box skill seed 45 sampled: own start states 459/500, hand-over 488/488 | [B4] PR-II ledger (`meta.acceptance.a_w1a_test_sampled`) | §4.1 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)

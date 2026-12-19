@@ -162,6 +162,7 @@ tab(None, ["Term", "Meaning in this report"], [
     ["Recogniser", "The GRU network that identifies the running task from the last 20 observations and starts its top-level skill."],
     ["Replay", "Retraining a network on stored data of earlier tasks, so it keeps them."],
     ["Shared opening", "The door-unlocking skill, run at the start of every episode while the recogniser decides."],
+    ["Hand-over states", "The states in which a parent skill passes control to a child, for example the state in which the box-picking skill takes over."],
     ["Stack of active skills", "The top-level skill, its chosen child, and so on down to the primitive that acts."],
     ["Top-level skill", "The skill that solves a whole task: the door-unlocking skill for Unlock, the DoorKey skill and the UnlockPickup skill for the other two."],
     ["Wilson interval", "A confidence interval for a success rate measured on a finite number of episodes [20]."],

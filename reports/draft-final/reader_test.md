@@ -95,6 +95,21 @@ could grade without asking. **Not passed:** a handful of items.
 | Seeds 45–46, ball tests with top-level skill given, mean steps over all episodes, "most probable task", eigenoptions, duplicated phrase (both) | Fixed in place |
 | Empty table of contents (both) | Extraction artefact: the builder leaves a TOC field that Word fills on opening; round 5 reads the Word-saved file |
 
-## Round 5 (report_v5, body 20 pages)
+## Round 5 (report_v5, body 20 pages; read from the Word-saved file, TOC filled)
+
+**Findings and main points:** both found the three findings and every section's main point. Terms:
+reader A listed "Progressive-Network column", "eigenoptions" (read as uncited), "its contrib
+package" and "hand-over states" (not in glossary); reader B: "nearly none" (eigenoptions phrasing).
+
+| Reported | Changed |
+|---|---|
+| The four terms above | Column defined in 2.1; eigenoptions sentence reworded with [17] attached; sb3-contrib named; hand-over states in the glossary |
+| Deterministic-only caveat missing in the summary, Figure 3 caption and Section 8 (B) | Added in all three |
+| Shared opening as an unstated structural assumption (B) | Stated as a limit in Section 8 (the A1–A7 list is unchanged; flagged to Emir) |
+| Sampled results of the box-picking test not reported (B) | 459/500 and 488/488 given in 4.1 (claims X30) |
+| Ball-scene flags may be correct detections (B) | Said in 4.5 |
+| "in none" of how many (both) | "none of the four" |
+
+## Round 6 (report_v6, body 20 pages)
 
 Pending.

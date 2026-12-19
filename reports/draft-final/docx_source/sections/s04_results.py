@@ -56,7 +56,9 @@ p("Two further qualifications change how the 49 of 50 should be read. First, the
   "layouts, for at least 90 % success with sampled actions both from its own start states and from "
   "the states in which its parent hands over control, and for a Wilson lower bound of at least "
   "95 % from the hand-over states with deterministic actions. We trained the skill ten times; six "
-  "runs met the test, and we kept the first of them. From the hand-over states it succeeded in "
+  "runs met the test, and we kept the first of them (with sampled actions: 459 of 500 from its own "
+  "start states, 488 of 488 from the hand-over states). With deterministic actions, from the "
+  "hand-over states it succeeded in "
   "485 of 488 deterministic episodes on the 500 layouts used to choose "
   "it (in 12 of them the parent never reached that state). This is a selection figure, not an "
   "independent score. Started from its own training start states instead, it succeeds in 41 of "
@@ -130,7 +132,7 @@ p("After three tasks were added one after another, the full system kept every ea
 fig("retention", 6.3,
     "Figure 3. Retention after each task is added, on the same 100 layouts per task. Our system "
     "(solid) stays at 98 (Unlock) and 100 (DoorKey); flat PPO trained on the same sequence "
-    "(dashed) ends at 0 on both tasks in two of three seeds.")
+    "(dashed) ends at 0 on both tasks in two of three seeds. All scores deterministic.")
 
 p("One flat PPO network trained on the same sequence lost its earlier tasks. In two of three "
   "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third "
@@ -163,7 +165,7 @@ p("The flat network's loss is a collapse while it trains on a task that gives it
   "flat run passed the acceptance rule on UnlockPickup within its 3,000,320 steps, so it spent "
   "that whole stage on a task it did not learn within its budget. We repeated this stage for one "
   "million steps from the accepted DoorKey weights of four training seeds: DoorKey fell to 0 of 100 in all "
-  "four, and with a learning rate ten times smaller it stayed at 80 of 100 or above in none (the "
+  "four, and with a learning rate ten times smaller it stayed at 80 of 100 or above in none of the four (the "
   "best kept 60 of 100). The seed that kept Unlock is the one whose UnlockPickup stage did give reward: it "
   "reached 81 of 100 on that task, still below the acceptance rule. The comparison therefore "
   "shows what happens to plain PPO in this sequence, scored deterministically like everything "
@@ -252,7 +254,8 @@ p("Novelty detection failed when Unlock was held out, the one task whose scenes 
   "0.5 means that Unlock looked more familiar than the known tasks; that its scenes are contained "
   "in the other tasks is the most likely reason, which we did not test separately. In test "
   "variants that place a ball near or far from the agent, an object none of the three known tasks "
-  "contains, known-task episodes were flagged as new in 53 to 95 % of cases (100 episodes per "
+  "contains, known-task episodes were flagged as new in 53 to 95 % of cases; since a ball does "
+  "make the scene new, these flags may be partly correct (100 episodes per "
   "task; range over the two ball positions, the held-out task, seeds and variants). The criterion fixed in advance (AUC at least "
   "0.90, at most 5 % false alarms and at least 80 % of new-task episodes flagged, in every case) "
   "was not met, so the novelty score is shown but starts nothing; a new task is announced by the "

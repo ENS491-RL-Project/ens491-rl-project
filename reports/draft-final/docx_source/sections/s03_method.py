@@ -141,7 +141,7 @@ p("The system rests on seven simplifying assumptions, each chosen to fit a worki
   "the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
-  "eigenoptions, options derived from the structure of the state space [17], skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
+  "eigenoptions [17], which derive options from the structure of the state space, skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
 b("**A2. The structure is declared by us.** Which lower skills a higher skill may use is declared "
   "by hand; the higher skill learns only which one to run next. The library does not grow by "
   "itself.")
