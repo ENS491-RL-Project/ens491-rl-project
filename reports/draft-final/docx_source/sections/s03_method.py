@@ -35,8 +35,8 @@ p("Every skill is trained on its own goal, never on the task's reward. It receiv
 
 p("A skill is accepted when it passes a fixed test, and then frozen. After each round of "
   "training it is run on the same 50 layouts, the stopping layouts. It is accepted when it "
-  "succeeds in at least 90 % of them and the lower end of the Wilson 95 % interval [20] is at "
-  "least 80 % (at least 46 of 50 successes), in two evaluations in a row at least one training "
+  "succeeds in at least 90 % of them and the lower end of the Wilson 95 % interval [20], a "
+  "conservative estimate of the true success rate from 50 episodes, is at least 80 % (at least 46 of 50 successes), in two evaluations in a row at least one training "
   "update apart. Its quoted score comes from 50 different layouts, the held-out layouts. A "
   "frozen skill's weights never change again, but it can still be run, alone or as the child of "
   "a later skill. Freezing is what protects old skills: a frozen skill cannot forget, because "
@@ -124,9 +124,9 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
         ["Parallel environments", "8", "8"],
         ["Steps per update per environment", "256", "64"],
         ["Batch size; epochs per update", "256; 4", "64; 4"],
-        ["Learning rate; discount factor; advantage-estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
+        ["Learning rate; discount factor; generalised advantage estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
         ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
-        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (library default)"],
+        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (Stable-Baselines3 default)"],
         ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6", ""],
     ], [3.6, 3.0, 3.0])
 # [X4, M11, K10]
@@ -140,7 +140,7 @@ p("The system rests on seven simplifying assumptions, each chosen to fit a worki
   "the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
-  "eigenoptions [17], skill chaining [18], DIAYN [19]); we take it as given.")
+  "eigenoptions [17], skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
 b("**A2. The structure is declared by us.** Which lower skills a higher skill may use is declared "
   "by hand; the higher skill learns only which one to run next. The library does not grow by "
   "itself.")

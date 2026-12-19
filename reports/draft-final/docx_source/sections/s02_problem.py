@@ -15,11 +15,14 @@ p("Continual RL protects old knowledge but does not compose it. Its methods limi
 p("Hierarchical RL composes skills, usually inside one task. An option [11] is a temporally "
   "extended action, a skill with its own start and end conditions, chosen by a higher-level "
   "policy [4]; methods such as option-critic [16] learn options, but within a fixed task and with "
-  "a fixed number of them. Recent work comes closer to our aim: CompoNet [14] and the "
+  "a fixed number of them. Classic task hierarchies such as MAXQ [24] already let one subtask "
+  "serve several parents, but inside one task whose hierarchy is designed in advance. Recent work "
+  "comes closer to our aim: CompoNet, a network of self-composing policies [14], and the "
   "Hierarchical Orchestra of Policies [15] freeze earlier policies and combine them for new "
   "tasks, and Nayyar and Srivastava [13] invent options for continual planning. In the literature "
-  "we reviewed for the Proposal and this report, we did not find a library in which compositions "
-  "are themselves children of later skills.")
+  "we reviewed for the Proposal and this report, we did not find a library that grows across "
+  "tasks and in which compositions learned for one task are themselves children of skills for "
+  "later tasks.")
 
 p("Recognising the task without a label has mostly been studied as novelty detection. An "
   "autoencoder trained on the known tasks flags a new one when it reconstructs the new "

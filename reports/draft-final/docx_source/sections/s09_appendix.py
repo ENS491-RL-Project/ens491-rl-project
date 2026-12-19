@@ -45,7 +45,9 @@ p("Table B1 lists the eleven frozen skills with their held-out scores. Eight of 
   "re-scored, to check that the frozen weights still reproduce their recorded scores. Two "
   "scores are below 90 %. The blue-key skill passed the acceptance rule on its stopping layouts "
   "but scores 43 of 50 on the held-out layouts, which are different layouts. The box-picking "
-  "skill never passed the rule and was admitted under decision 0014 (Section 4.1).")
+  "skill never passed the rule and was admitted under decision 0014 (Section 4.1). A held-out "
+  "score is measured from the skill's own training start states, so a skill can score below a "
+  "parent that uses it (go to goal 46/50, DoorKey skill 50/50).")
 tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 20000–20049), "
     "re-scored before this report; the ten with an earlier recorded score were unchanged (the "
     "box-picking skill, frozen under the exception, had none).",
@@ -66,7 +68,8 @@ tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 2
 # [U15, U16, U14]
 
 p("Table B2 gives the recogniser's choices after all three tasks were added. A wrong choice runs "
-  "another task's top-level skill; \"none\" means no task reached the confidence threshold.")
+  "another task's top-level skill; \"none\" means no task reached the confidence threshold, in "
+  "which case no top-level skill starts and the episode is scored as it ends.")
 tab("Table B2. Recogniser after three tasks, per 100 episodes (layouts 210000–210099), seeds "
     "42 / 43 / 44.",
     ["Task", "Correct", "Wrong", "None", "Mean steps to decision"],
@@ -120,7 +123,7 @@ tab("Table C1. Training cost in environment steps.",
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],
         ["New single skill on the whole DoorKey task", "300,000–480,000"],
-        ["Sequential flat PPO, cumulative over stages, all 5 training seeds of the retention test (42–46; interquartile mean): Unlock; DoorKey; UnlockPickup",
+        ["Sequential flat PPO, cumulative over stages, all 5 training seeds of the retention test (42–46; interquartile mean, the mean of the middle half): Unlock; DoorKey; UnlockPickup",
          "644,467; > 1,018,764; > 4,597,484"],
     ], [7.0, 3.0])
 # [C1-C5, G1, G3, C4]

@@ -63,4 +63,23 @@ point; both said they could grade without asking. **Not passed:** remaining unde
 
 ## Round 3 (report_v3, body 20 pages)
 
+**Findings and main points:** both found the three findings and every section's main point; both
+could grade without asking. **Not passed:** a few terms still unexplained at first use.
+
+| Reported | Changed |
+|---|---|
+| GAE, "library default", DIAYN, CompoNet name, CO₂e, process-hours, interquartile mean, Wilson interval only in glossary (A, B) | Each expanded at first use |
+| Box-picking skill chosen from ten runs only visible in the appendix (A) | 4.1 says ten runs, six met the written test, one kept |
+| Table 4 caption "all rates deterministic" vs random selectors; "random, strict mask" is the hand-coded order (both) | Caption and 4.1 text corrected |
+| Retention is a weak test of the recogniser on the old tasks (B: "close to empty") | Said plainly in the Executive Summary and 4.2; the finding stays (agreed story), flagged to Emir |
+| Deterministic-only caveat for the flat collapse (B) | Added in 4.2 |
+| Novelty claim vs MAXQ / task hierarchies (B) | Claim narrowed to a library that grows across tasks; MAXQ cited [24] |
+| Denominators: switching test, AE recall and false alarms, 201/500, 483 vs 486 (both) | Given |
+| "None" case of the recogniser; go_to_goal 46/50 vs DoorKey 50/50; power method; paired median ratio (both) | Explained |
+| Proposal energy estimate compared in different units (B) | Stated as a GPU estimate for one run vs all recorded CPU runs |
+
+Executive Summary shortened from 383 to about 300 words.
+
+## Round 4 (report_v4)
+
 Pending.

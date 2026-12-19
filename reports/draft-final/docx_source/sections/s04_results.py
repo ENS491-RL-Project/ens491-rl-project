@@ -51,8 +51,9 @@ p("Two further qualifications change how the 49 of 50 should be read. First, the
   "seeds of the UnlockPickup skill produced selectors (a composite's learned policy) that act "
   "identically on every test episode, so they are one result, not three. Second, the box-picking "
   "skill never passed the acceptance rule in training and was admitted under an exception that "
-  "we wrote down before using it. It was chosen by its success from the states in which its "
-  "parent hands over control: 485 of 488 deterministic episodes on the 500 layouts used to choose "
+  "we wrote down before using it. We trained it ten times and kept one of the six runs that met "
+  "that written test, chosen by its success from the states in which its parent hands over "
+  "control: 485 of 488 deterministic episodes on the 500 layouts used to choose "
   "it (in 12 of them the parent never reached that state). This is a selection figure, not an "
   "independent score. Started from its own training start states instead, it succeeds in 41 of "
   "50 held-out episodes.")
@@ -65,7 +66,8 @@ p("The learned choice of the next skill matters under the default mask. Under th
   "uniformly at random among the available skills succeeded in 359 to 375 of 500 (72–75 %, one "
   "random run per training seed) and took 139 to 148 steps. The lower-level skills acted deterministically in "
   "both. Under the strict mask, which also requires a skill's start condition to hold, only the "
-  "next skill in the task's order is available, and random choice then ties the learned "
+  "next skill in the task's order is available, so \"random\" choice there simply follows the "
+  "hand-coded order and ties the learned "
   "selector: 49 of 50 held-out episodes in 29 steps, exactly as the learned selector under the "
   "default mask. The learned selector thus reaches, without being given it, the performance that "
   "the hand-written order of the strict mask provides. DoorKey shows the same pattern (Table 4), "
@@ -74,7 +76,8 @@ p("The learned choice of the next skill matters under the default mask. Under th
 # [U3, U4, U5, X1]
 
 tab("Table 4. Reuse results: the learned selector beats random choice under the default mask and "
-    "ties it under the strict mask. All rates deterministic; flat PPO censored at its budget.",
+    "ties it under the strict mask. Skills act deterministically; random selectors choose uniformly; "
+    "flat PPO censored at its budget.",
     ["Task and selector", "Layouts", "Successes", "Mean steps"],
     [
         ["DoorKey, learned (3 seeds)", "50 held-out", "50/50 each", "14.2"],
@@ -108,13 +111,15 @@ p("After three tasks were added one after another, the full system kept every ea
   "layouts per task (deterministic; Figure 3). Our system, recognition included, succeeded in 98 "
   "of 100 Unlock episodes and 100 of 100 DoorKey episodes at every stage, on all three training "
   "seeds; between stages only the recogniser changes, because it is retrained after each new "
-  "task. On every one of the nine old-task comparisons its success equalled that of a run in "
+  "task. Table 5 covers training seeds 42 to 44, for which the recogniser was trained. On every one of the nine old-task comparisons its success equalled that of a run in "
   "which the correct top-level skill is given directly: no episode succeeded in one run and "
   "failed in the other. Two facts limit what this shows. The "
   "skills are frozen, so they cannot forget by construction; what is measured is whether the "
   "whole system, recognition included, still runs them correctly. And in Unlock the shared "
   "opening already finishes the task in 98 of 100 episodes before the recogniser decides, so "
-  "Unlock success does not depend on the recogniser's choice; DoorKey success does.")
+  "Unlock success does not depend on the recogniser's choice; DoorKey success does, but DoorKey is "
+  "easy to recognise (Section 4.3). On the old tasks this is therefore a weak test of the "
+  "recogniser; the substantive contrast is with flat PPO.")
 # [T1, T2, T4, T15, T16, T17]
 
 fig("retention", 6.3,
@@ -155,7 +160,8 @@ p("The flat network's loss is a collapse while it trains on a task that gives it
   "four, and with a learning rate ten times smaller it stayed at 80 of 100 or above in none (the "
   "best kept 60 of 100). The seed that kept Unlock is the one whose UnlockPickup stage did give reward: it "
   "reached 81 of 100 on that task, still below the acceptance rule. The comparison therefore "
-  "shows what happens to plain PPO in this sequence. It is not a tuned continual-learning "
+  "shows what happens to plain PPO in this sequence, scored deterministically like everything "
+  "here; we did not measure whether sampled actions would do better. It is not a tuned continual-learning "
   "baseline, such as weight penalties or replay [5, 6], which we did not run.")
 # [T9, T13, T14, T7]
 
@@ -184,7 +190,7 @@ p("It does so only after the shared opening. The recogniser decides when the doo
 # [X2, T16, K8]
 
 p("Without the shared opening, Unlock and UnlockPickup cannot be told apart from the first "
-  "observations. When the agent only turned in place at the start of an episode, the recogniser "
+  "observations. In a scripted control in which the agent only turned in place at the start of an episode, the recogniser "
   "identified Unlock in 0 to 41 % and UnlockPickup in 3 to 21 % of episodes (range over three "
   "training seeds, 100 episodes per "
   "task, three training seeds; DoorKey stayed at 100 %), because some starts of the two tasks look identical from where the agent stands.")
@@ -192,7 +198,8 @@ p("Without the shared opening, Unlock and UnlockPickup cannot be told apart from
 
 p("Recognition is decided once per episode. Detecting a change of task in the middle of an "
   "episode was implemented, but in a test stream in which the task changed every 120 steps it "
-  "named the running task correctly for only 47 to 57 % of the time; it stays switched off "
+  "named the running task correctly in only 47 to 57 % of the steps (one test stream per training "
+  "seed); it stays switched off "
   "(assumption A3).")
 # [K9]
 
@@ -212,7 +219,9 @@ p("The difference is not significant, and the test could have detected a reducti
   "A one-sided "
   "Wilcoxon signed-rank test [21] on the paired training seeds found no advantage of "
   "the lateral connection over none (p = 0.47) or over the untrained control (p = 0.35). The rule "
-  "fixed in advance also required the median ratio of steps to be 0.80 or less; it was 0.98. With "
+  "fixed in advance also required the median of the paired ratios of steps to be 0.80 or less; it "
+  "was 0.98. Estimated by simulation from the measured spread of the runs without a lateral "
+  "connection, with "
   "the spread we measured, the test would have detected a true reduction of 25 % about 8 times in "
   "10, so smaller effects are not excluded. The result covers one pair of skills and one measure.")
 # [P2, P3]
@@ -233,11 +242,13 @@ p("The autoencoder recognises a task as new when it looks new, but not when its 
 
 p("Novelty detection failed when Unlock was held out, the one task whose scenes all occur in the "
   "other two. The AUC was 0.06 to 0.18 for one autoencoder per known task and 0.53 for one shared "
-  "autoencoder, and only 6 % of the new-task episodes were flagged. An AUC well below "
+  "autoencoder, and only 6 % of the new-task episodes were flagged, in every seed and both "
+  "variants. An AUC well below "
   "0.5 means that Unlock looked more familiar than the known tasks; that its scenes are contained "
   "in the other tasks is the most likely reason, which we did not test separately. In test "
   "variants that place a ball near or far from the agent, an object none of the three known tasks "
-  "contains, known-task episodes were flagged as new in 53 to 95 % of cases. The criterion fixed in advance (AUC at least "
+  "contains, known-task episodes were flagged as new in 53 to 95 % of cases (100 episodes per "
+  "task; range over the two ball positions, the held-out task, seeds and variants). The criterion fixed in advance (AUC at least "
   "0.90, at most 5 % false alarms and at least 80 % of new-task episodes flagged, in every case) "
   "was not met, so the novelty score is shown but starts nothing; a new task is announced by the "
   "user (assumption A4).")
@@ -249,9 +260,9 @@ p("Reuse fails when a ball blocks the door. In BlockedUnlockPickup a ball stands
   "door and must be moved first, and all our skills were trained without a loose ball in the "
   "room. When a script moved the ball out of the way at the start of the episode, so that the "
   "agent never had to, the UnlockPickup skill succeeded in "
-  "132 of 500 episodes, against 483 of 500 on the same layouts with the ball removed "
-  "(deterministic); the first skill to fail was the key-fetching one, which succeeded in only 201 "
-  "of 500 episodes. We then trained a skill that moves the ball, which succeeded in 480 to 493 of "
+  "132 of 500 episodes, against 483 of 500 on the same 500 test layouts with the ball removed "
+  "(deterministic). Most failures began at the first skill in the sequence: the key-fetching "
+  "skill reached its goal in only 201 of the 500 episodes. We then trained a skill that moves the ball, which succeeded in 480 to 493 of "
   "500 episodes (three training seeds), and made four repair attempts: two versions of this skill "
   "that leave the ball further from the agent, and two key-fetching skills trained with a ball "
   "present. None reached the bar fixed in advance (the frozen skills succeeding in 90 % of "
@@ -314,7 +325,8 @@ p("The results differ from the Proposal's plan in three ways. Retention comes fr
 p("Relative to related work, the contribution is the combination, measured in one running "
   "system. Progressive Networks [7], CompoNet [14] and the Hierarchical Orchestra of Policies [15] "
   "freeze earlier policies and reuse them for new tasks, but their reusable units are the "
-  "policies of whole earlier tasks; option methods [11, 16] compose skills, but within one task. "
+  "policies of whole earlier tasks; option methods [11, 16] and task hierarchies such as MAXQ [24] "
+  "compose skills, but within one task. "
   "In our library a composition is itself a frozen skill that a later task can choose: DoorKey and "
   "UnlockPickup both choose the door-unlocking skill, a composite, exactly as they choose a "
   "primitive. Retention and recognition are measured with this library in the loop, on the same "
@@ -338,11 +350,14 @@ p("Reusing skills lowers the training cost of a new task only where the library 
 # [C1, C2, C3, C5, C6]
 
 p("Energy was not measured, so the carbon footprint is an estimate. We use the same assumed "
-  "figures as our previous progress report, 90 W per running process and 0.4 kg CO₂ per kWh. The training runs with a recorded duration add up to about 36 process-hours on "
+  "figures as our previous progress report, 90 W per running process and 0.4 kg CO₂ per kWh. The "
+  "training runs with a recorded duration add up to about 36 process-hours (hours of one running "
+  "training process each) on "
   "laptop CPUs, a lower bound, since several runs often shared one machine and recogniser "
   "training and evaluation runs are not counted. At an assumed average draw of 90 W per process "
-  "this is about 3.3 kWh, or about 1.3 kg CO₂e, a lower bound; the Proposal had estimated "
-  "1.5–4.5 kWh for one full run. The course template asks for the footprint per functional "
+  "this is about 3.3 kWh, or about 1.3 kg of carbon-dioxide equivalent (CO₂e), a lower bound. The "
+  "Proposal had estimated 1.5–4.5 kWh for one full training run on a GPU; our figure covers all "
+  "recorded runs on CPUs. The course template asks for the footprint per functional "
   "unit, the unit of service being compared; ours is adding one task to the library. The DoorKey "
   "skill built over frozen skills needed 9 to 14 seconds of training (about 0.2–0.4 Wh, under "
   "0.2 g CO₂e), against 172 to 279 seconds (about 4–7 Wh, 1.7–2.8 g) for a single new primitive "
