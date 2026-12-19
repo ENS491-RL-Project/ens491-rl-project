@@ -37,7 +37,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
   <nav id="scenes" aria-label="Scenes">
     <button data-scene="system">1 · Full system</button>
     <button data-scene="depth">2 · Full depth</button>
-    <button data-scene="retain">3 · No forgetting</button>
+    <button data-scene="retain">3 · Retention</button>
     <button data-scene="limits">4 · Where it fails</button>
   </nav>
 </header>
@@ -123,14 +123,14 @@ const SCENES = {
   depth: {
     show: "The root is handed to the executor from the first step, as in the held-out tests.",
     claim: "Composites reuse frozen skills as options: solve_doorkey runs unlock_door, which runs get_key and open_door, then go_to_goal.",
-    caveat: "Children and their order were declared by us (assumption A2). The composite learns which available child to run, and random choice under the mask scores about the same.",
+    caveat: "Which lower skills a composite may use was declared by us (assumption A2). The learned choice beats a random choice among available skills (UnlockPickup: 486/500 vs 359–375/500 fresh episodes, about 4.6× fewer steps); only under a stricter mask that also checks each skill's start condition does random choice tie it.",
     pick: ["root"],
     panes: s => [E.find(e => e.arm==="supplied" && e.label===s.root)]
   },
   retain: {
     show: "The same layout for three agents: our system after all three tasks, and one flat PPO network before and after it learned UnlockPickup.",
-    claim: "Adding a task does not erase old ones in our system; the flat network loses DoorKey and Unlock (W8 / W4(b): 3 seeds, 100 layouts each).",
-    caveat: "Our skills cannot forget by construction (frozen weights), and the classifier is retrained with full replay. The flat loss is a collapse while training on a task it cannot solve, not a fair continual-learning baseline.",
+    claim: "Old tasks are retained in our system after a task is added; the flat network loses DoorKey and Unlock (W8 / W4(b): 3 seeds, 100 layouts each).",
+    caveat: "Our skills cannot forget by construction (frozen weights), and the classifier is retrained with full replay. The flat loss is a collapse while training on a task it did not learn within its budget, not a fair continual-learning baseline.",
     pick: ["task","seed"],
     panes: s => [
       E.find(e => e.arm==="hierarchy" && e.task===s.task && e.seed===s.seed),
@@ -186,7 +186,7 @@ function load() {
   const max = Math.max(...panes.map(p => p.r.length - 1));
   $("scrub").max = max;
   $("stage").innerHTML = panes.map((p,i) => `<article class="pane${panes.length===1?" solo":""}" id="pane${i}">
-      <h3>${esc(title(p))}<span class="${p.success?"ok":"no"}">${p.success?"solved":"not solved"} · ${p.steps} steps</span></h3>
+      <h3>${esc(title(p))}<span class="${p.success?"ok":"no"}">${p.success?"goal reached":"goal not reached"} · ${p.steps} steps</span></h3>
       <div class="body"><img class="grid" alt="Grid at the current step">
       <div class="side"><div class="phase"></div><div class="stack"></div><div class="probs"></div><div class="meta"></div></div></div>
     </article>`).join("");
@@ -204,7 +204,7 @@ function draw() {
     else if (r.p==="selecting") phase = `<b>Task recognised</b>: ${esc(TASK[r.sel]||r.sel)}, root starts`;
     else if (r.p==="flat") phase = "<b>One flat network</b>: no skills, no recogniser";
     else phase = "<b>Executing</b> the root's skills";
-    if (k === p.r.length - 1) phase = p.success ? "<b>Done</b>: task solved" : "<b>Stopped</b>: task not solved";
+    if (k === p.r.length - 1) phase = p.success ? "<b>Done</b>: task goal reached" : "<b>Stopped</b>: task goal not reached";
     el.querySelector(".phase").innerHTML = phase;
     el.querySelector(".stack").innerHTML = (r.s||[]).map((id, d) =>
       `<div class="${r.p==="observing"?"obs":""}" style="margin-left:${d*14}px">${esc(r.p==="flat" ? "one PPO network (all tasks)" : short(id))}</div>`).join("") || `<div style="opacity:.5">empty</div>`;
@@ -213,7 +213,7 @@ function draw() {
       const win = pr[j] === Math.max(...pr);
       return `<div class="row${win?" win":""}"><span>${esc(TASK[n]||n)}</span><span class="bar"><i style="width:${(pr[j]*100).toFixed(1)}%"></i></span><span>${(pr[j]*100).toFixed(0)}%</span></div>`;
     }).join("") : "";
-    el.querySelector(".meta").textContent = `action: ${r.a ?? "—"} · task done at this step: ${r.ok ? "yes" : "no"}`;
+    el.querySelector(".meta").textContent = `action: ${r.a ?? "—"} · task goal reached: ${r.ok ? "yes" : "no"}`;
   });
 }
 
