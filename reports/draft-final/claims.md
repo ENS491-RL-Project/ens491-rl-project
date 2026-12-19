@@ -148,7 +148,7 @@ Fixed threshold mean + 2 sd on known-task data; 100 test episodes per task (layo
 |---|---|---|---|---|
 | B1 | ball moved by the environment (oracle): `get_key` 201/500, `unlock_door` 160/500, `unlock_pickup` 132/500; ball removed, same layouts: 491/500, 491/500, 483/500 | A (frozen) | `docs/plans/2026-12-08_W2_closeout.md` table; `runs/v2/a5_transfer_probe.json` | §4.7 |
 | B2 | after a learned `move_blocker` (493/480/483 of 500 succeed): `unlock_pickup` 0 / 2 / 1 of 500 | A | W2 closeout; `a5_learned_handoff.json` | §4.7 |
-| B3 | three repair attempts (two ball-clearing variants, one ball-tolerant key skill) all missed the pre-set bar (≥ 0.90 after the hand-over); best 0.32 | A | W2 closeout "Acceptance bar"; decision 0017 Closed | §4.7 |
+| B3 | four repair attempts (two ball-clearing variants, two ball-tolerant key skills) all missed the pre-set bar (≥ 0.90 after the hand-over); best UnlockPickup 0.32 over 500 | A | W2 closeout "Acceptance bar"; decision 0017 Closed | §4.7 |
 | B4 | flat PPO on BlockedUnlockPickup: 0/50 held-out after 3,000,320 env steps, 3 seeds | A | [F2] `flat_blocked_ppo_s*.json` | §4.7 |
 | S1 | DoorKey skill, bigger rooms, root supplied: 6x6 50/50, 8x8 18/50, 16x16 3/50 (layouts 212000–212049) | A (`execution: "deterministic, root supplied"`) | `runs/v2/scaling_probe_doorkey.json` | §1, §4.7 |
 | S2 | failures by active skill, 8x8: `go_to_goal` 22, `get_key` 7, `open_door` 3; 16x16: `get_key` 29, `go_to_goal` 17, `open_door` 1 | A | same → `failures_by_active_skill` | §4.7 |
@@ -197,6 +197,21 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | Z3 | v2 redesign: H-0 on 2026-10-01, depth-3 DoorKey frozen 2026-10-02 | status.md roadmap H-0…H-6 | §7 |
 
 ---
+
+## 12. Rows added while drafting (Phase 3)
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| X1 | DoorKey skill vs random among available, held-out: learned 50/50 at 14.24 steps each seed; random 43 / 46 / 41 of 50 at 120.1 / 113.3 / 143.1 steps; random under strict mask 50/50 at 14.24 | `solve_doorkey_s{42,43,44}.json` → `arms` | Table 4 |
+| X2 | recognition delay in the system after three tasks: mean 8.72 steps (DoorKey), 18.6–18.7 (Unlock), 18.95–19.0 (UnlockPickup) | `w8_w4b_common_map.json` → stage-3 `mean_recognition_steps` | §4.3 |
+| X3 | licences: MiniGrid 3.1.0, Gymnasium 1.3.0, Stable-Baselines3 2.9.0, sb3-contrib 2.9.0 MIT; PyTorch 2.14.1 BSD-3-Clause main licence with bundled Apache-2.0 / BSD-2 / BSL-1.0 / MIT parts; Streamlit 1.64.0 Apache-2.0; NumPy 2.2.6 BSD | `ens491` env `site-packages/*.dist-info/METADATA` → `License` / `License-Expression` | §2.2, §5 |
+| X4 | primitive PPO: `n_steps` 256, batch 256, 4 epochs, lr 3e-4, γ 0.99, λ 0.95, clip 0.2, ent 0.01, 8 envs (get_key as example) | `runs/v2/0-1_get_key/meta.json` → `ppo`, `n_envs` | Appendix C |
+| X5 | sequential flat: continues from the previous stage's weights (stage 1 from scratch); stage budgets 1.5M / 1.5M / 3M / 3M | `w4b_sequential_s42.json` → `stages[*].init_from_policy_state`, `budget` | §3.5 |
+| X6 | why v1 was replaced: little progress June–September 2026; PN on the critical path and the second column never stabilised on FourRooms; supervisor's April notes asked for an unbounded recursive controller first; how layers are created and how termination propagates was left open | decision 0001 "Why" | §7.2 |
+| X7 | MiniGrid view: 7×7 cells × 3 values (object, colour, state) = 147; actions: turn left/right, forward, pick up, drop, toggle (done unused) | CLAUDE.md "Observations"; MiniGrid docs [1] | §3.1 |
+| X8 | GRU-free baseline of start: rotation-only recogniser identified Unlock 0.41 / 0.01 / 0.00 and UnlockPickup 0.03 / 0.04 / 0.21; 13 groups of identical start views with conflicting Unlock/UnlockPickup labels | `GRU_top_tasks.md` "Second experiment"; `gru_top_tasks_summary.json` → `arms.rotation` | §4.3 |
+| X9 | move_blocker succeeds 0.92–0.99 on its own task (3 seeds) | W2 closeout "Finding" | §4.6 |
+| X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)
 
