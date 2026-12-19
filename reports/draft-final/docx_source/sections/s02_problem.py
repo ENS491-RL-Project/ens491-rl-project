@@ -33,9 +33,8 @@ p("Recognising the task without a label has mostly been studied as novelty detec
 
 p("These properties are usually evaluated one at a time: retention on a sequence of tasks, or "
   "reuse of skills within one task. An agent that grows a skill library must show them together, "
-  "with the task inferred rather than given, because each depends on the others. "
-  "The retention and recognition results of Section 4 are measured that way; the reuse results "
-  "give the agent the top-level skill, to test the skills on their own.")
+  "with the task inferred rather than given. The retention and recognition results of Section 4 are "
+  "measured that way; the reuse results give the agent the top-level skill.")
 
 p("This project combines the three requirements: a library of frozen skills that grows task by "
   "task, higher skills that reuse lower ones and become reusable themselves, and a recogniser "
@@ -86,13 +85,11 @@ p("The main constraints were compute and time. All training ran on the team memb
   "CPUs, without a GPU; the networks are small (two hidden layers of 64 units), too small to "
   "gain much from one. The project ran over two course semesters with a team of five, and the "
   "implementation reported here had one semester; reducing the scope in December was the "
-  "response to the time constraint. There was no budget, so all software is "
-  "open source.")
+  "response. There was no budget, so all software is open source.")
 # [R5, M6]
 
-p("Economic, environmental and health-safety constraints are minor for a software project that "
-  "runs only in simulation; the one resource used is electricity for computation, estimated in "
-  "Section 4.9. No engineering standard applies beyond our software's licences: MiniGrid is under "
+p("Economic, environmental and health-safety constraints are minor for a simulation-only project; "
+  "the one resource it uses is electricity (Section 4.9). No engineering standard applies beyond our software's licences: MiniGrid is under "
   "Apache 2.0, Stable-Baselines3 [23] and its extension sb3-contrib under MIT, and PyTorch under "
   "BSD. All allow research use and publishing our code.")
 # [X3]

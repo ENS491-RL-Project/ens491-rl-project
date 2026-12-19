@@ -128,12 +128,32 @@ test layouts" and two decision titles in Appendix A.
 | Why DoorKey's opening is shorter (B) | Two-room layouts of the other tasks named (Figure 1) |
 | "Pass criteria fixed before each experiment" (B) | "written down before each experiment that had one was run" |
 
+## Rounds 7 to 10 (after Emir's decisions of 2026-12-19)
+
+Before round 7: the retention heading and first sentence were rewritten as Emir asked, and A8 (one
+shared opening) was added. In every round both readers found the three findings and every section's
+main point, and could grade without asking.
+
+| Round | Undefined terms reported | Other problems found, all fixed |
+|---|---|---|
+| 7 | none in the body (Appendix A wording) | A sentence in 4.6 corrupted by the round-6 edit; "no reward" explanation of the flat collapse wrong for seed 43 (it reached 81/100 and still lost DoorKey); that 81/100 missing beside the 0/50; "three seeds" wrong for the hierarchy's cost; 4.8 vs 7.2 on why Progressive-Network columns were left |
+| 8 | "observer" (A); "weight fingerprints" (B, appendix) | The three retention seeds of our system share the same frozen skills and differ only in the recogniser (claims X35), now said in 3.5, 4.2, Figure 3 and Table 5; Table 2 gave 64 steps for all composites, but two used 256 (X37); time limits and choice cap added (X36); box-picking scores moved to Table B5 |
+| 9 | none (A); "Progressive-Network connection" in the summary, Streamlit (B) | Energy figure wrongly called a lower bound; planning missing from Section 8; 7.4 vs Table 7 on the ball test; fresh-layout sizes; sequential flat cost not comparable with the other rows |
+| 10 | "planning over options" (A); summary terms only (B) | Flat cost of 0.65-0.90M is separate networks per task (X40); supplied-skill run has no shared opening; "added in seconds" example is a known task |
+
+## Round 11 (report_v11, body 22 pages)
+
+**Passed.** Reader A: no term not understood, no corrupted sentence, no hard contradiction. Reader B:
+"Sections 1-8: none"; one status label in Table A1 ("first phase only"), removed. Both found the three
+findings and every section's main point, and could grade without asking.
+
+Small changes made after this round and not re-tested: the recogniser's training layouts are stated as
+separate from the test layouts (claims X41), what happens below the threshold is said in 3.4, "trained
+once" became "trained", the flat result in Section 8 counts all five runs, and three sentences in
+Section 2 were shortened.
+
 ## Verdict
 
-**The two pass conditions on findings and section points held in all six rounds.** The third, no
-undefined term, was not met by any round as tested: each round reported fewer items (round 1 about
-fifteen, round 6 four or five), and every item was fixed. The round-6 fixes were not re-tested by
-a seventh round. Two points the readers raised are framing questions left to Emir, not fixed:
-retention is presented as one of three findings, although on the two old tasks it is an easy test
-of the recogniser (the text says so in the summary, 4.2 and Section 8); and the shared opening is
-stated as a limit in Section 8, not added as an eighth assumption to the agreed A1–A7 list.
+All three pass conditions were met in round 11. Comments that remain are judgements, not gaps: there is
+no control that gives flat PPO our subgoal rewards, so reuse and subgoals are not separated (said in 4.1),
+and the retention result is close to guaranteed for frozen skills (said in 4.2, as Emir decided).

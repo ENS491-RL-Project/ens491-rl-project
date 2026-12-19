@@ -5,7 +5,7 @@ p("Reinforcement learning agents trained on tasks in sequence tend to forget ear
   "reuse what they learned as building blocks, and are usually told which task they face. This "
   "project built an agent that keeps a growing library of skills, composes them, and recognises "
   "the running task by itself.")
-p("In MiniGrid's key-door-box tasks, each skill is trained once to reach a subgoal we wrote and "
+p("In MiniGrid's key-door-box tasks, each skill is trained to reach a subgoal we wrote and "
   "is frozen when it passes a fixed acceptance test. Higher skills learn which frozen lower skill "
   "to run next (three levels deep in our tasks). A recurrent network watches the start of each "
   "episode, identifies which of three known tasks is running, and starts that task's top-level "

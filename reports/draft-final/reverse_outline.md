@@ -1,14 +1,13 @@
 # Reverse outline (generated from docx_source/content.py, final draft)
 
-Each section's headings, then each paragraph's first sentence. Checked: every first sentence
-serves the section's main point; each paragraph's evidence serves its first sentence.
+Headings, then each paragraph's first sentence.
 
 
 ## EXECUTIVE SUMMARY
 - Reinforcement learning agents trained on tasks in sequence tend to forget earlier tasks, rarely reuse what they learned as building blocks, and are usually told which task they face.
-- In MiniGrid's key-door-box tasks, each skill is trained once to reach a subgoal we wrote and is frozen when it passes a fixed acceptance test.
+- In MiniGrid's key-door-box tasks, each skill is trained to reach a subgoal we wrote and is frozen when it passes a fixed acceptance test.
 - Three findings stand.
-- A Progressive-Network connection gave no measurable speed-up;
+- Letting a new skill read the internal features of a frozen one (the Progressive-Network connection) gave no measurable speed-up;
 
 ## PROBLEM STATEMENT
 - An agent that meets tasks one after another should keep what it has learned, reuse it as building blocks for harder tasks, and know which task it faces without being told.
@@ -22,11 +21,11 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - The Proposal set five objectives, plus a sixth, evaluation on a MiniGrid task sequence, which is the method of Section 4.
 ### 2.2 Realistic Constraints
 - The main constraints were compute and time.
-- Economic, environmental and health-safety constraints are minor for a software project that runs only in simulation;
+- Economic, environmental and health-safety constraints are minor for a simulation-only project;
 
 ## METHODOLOGY
 - The system has two layers:
-### 3.1 Skills Are Trained Once, Accepted by a Fixed Test, Then Frozen
+### 3.1 Skills Are Trained, Accepted by a Fixed Test, Then Frozen
 - A skill is a small neural-network policy together with three conditions:
 - Every skill is trained on its own goal, never on the task's reward.
 - A skill is accepted when it passes a fixed test, and then frozen.
@@ -38,12 +37,12 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - At run time the active skills form a stack:
 ### 3.4 A Recogniser Selects the Top-Level Skill
 - The agent is not told which task it faces.
-- The recogniser is retrained each time a task is added, on stored observation episodes of all tasks seen so far.
+- If no task passes the threshold, no top-level skill starts and the episode normally fails.
 ### 3.5 Training Order, Baseline and Test Layouts
 - The tasks were added in the order Unlock, DoorKey, UnlockPickup.
 - Two kinds of seed appear in the results.
 ### 3.6 Simplifying Assumptions
-- The system rests on seven simplifying assumptions, each chosen to fit a working system into the time available:
+- The system rests on eight simplifying assumptions, each chosen to fit a working system into the time available:
 - **A1.
 - **A2.
 - **A3.
@@ -51,20 +50,24 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - **A5.
 - **A6.
 - **A7.
+- **A8.
 
 ## RESULTS & DISCUSSION
 - Within the reduced scope set in December (Section 2.1), the system runs end to end and each of the Proposal's objectives has an outcome (Table 3);
 ### 4.1 Frozen Skills Are Reused Unchanged in New Tasks
 - The door-unlocking skill was learned once, on the Unlock task, and then runs unchanged inside two harder tasks.
 - On UnlockPickup the hierarchy succeeded in 49 of 50 held-out episodes, where flat PPO succeeded in none (both deterministic).
-- Two further qualifications change how the 49 of 50 should be read.
+- The 49 of 50 is in effect one result, and it includes one skill that did not pass our acceptance rule.
 - The learned choice of the next skill matters under the default mask.
 - Once its parts exist, a new task can be added in seconds;
-### 4.2 Old Tasks Keep Their Success Rate When a Task Is Added
-- After three tasks were added one after another, the full system kept every earlier task at its earlier success rate.
-- One flat PPO network trained on the same sequence lost its earlier tasks.
+### 4.2 Adding Tasks Does Not Break the Earlier Ones End to End
+- Adding tasks does not break the earlier ones end to end.
+- Retraining the recogniser after each new task cost the old tasks nothing.
+- One flat PPO network trained on the same sequence lost one or both of its earlier tasks in every run.
 - Table 5 gives the full matrix behind Figure 3, together with the run in which the correct top-level skill is supplied instead of recognised.
-- The flat network's loss is a collapse while it trains on a task that gives it no reward.
+- In four of the five flat seeds, the loss is a collapse while the network trains on a task that gives it no reward.
+- The remaining seed, 43, shows that plain PPO also loses old tasks while it is learning.
+- The comparison shows what happens to plain PPO in this sequence, and no more than that.
 ### 4.3 The Recogniser Identifies the Known Task After a Shared Opening
 - The recogniser identifies which known task is running in 96 to 100 % of episodes, and on the tasks where its choice matters it is correct in 97 to 100 %.
 - It does so only after the shared opening.
@@ -72,12 +75,13 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - Recognition is decided once per episode.
 ### 4.4 What We Tested and Dropped: the Progressive-Network Connection
 - A Progressive-Network lateral connection gave no measurable speed-up, so the final design does without it.
-- The difference is not significant, and the test could have detected a reduction of a quarter.
-### 4.5 Partial Result: the Autoencoder Flags Only Tasks That Look New
+- The difference is not significant, and a reduction of a quarter would probably have been detected.
+### 4.5 Partial Result: the Autoencoder Flags What Looks New, Not Every New Task
 - The autoencoder recognises a task as new when it looks new, but not when its scenes are part of known tasks.
 - Novelty detection failed when Unlock was held out, the one task whose scenes all occur in the other two.
 ### 4.6 Where the System Stops
-- Reuse fails when a ball blocks the door.
+- Reuse fails when there is a ball in the room.
+- Our attempts to repair this did not succeed.
 - The same skills succeed far less often in bigger rooms.
 - A choice that depends on colour was not learned.
 ### 4.7 The Demo: a Recorded-Run Viewer
@@ -87,7 +91,7 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - The results differ from the Proposal's plan in three ways.
 - Relative to related work, the contribution is the combination, measured in one running system.
 ### 4.9 Cost, Carbon Footprint and Economic Feasibility
-- Reusing skills lowers the training cost of a new task only where the library already holds most of it.
+- Reuse has not yet made training clearly cheaper overall.
 - Energy was not measured, so the carbon footprint is an estimate.
 
 ## IMPACT
@@ -95,7 +99,7 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - Technologically, the system shows that a skill library of this kind runs on ordinary laptop CPUs:
 - We claim no direct socio-economic or commercial impact:
 - Freedom to use:
-- The environmental impact is small, about 1.3 kg CO₂e by our lower-bound estimate (Section 4.9).
+- The environmental impact is small, about 1.3 kg CO₂e by our rough estimate (Section 4.9).
 
 ## ETHICAL ISSUES
 - We found no ethical issues of the kinds the course template asks about:
@@ -122,5 +126,6 @@ serves the section's main point; each paragraph's evidence serves its first sent
 - recognise a change of task in the middle of an episode;
 - compare against a fair continual-learning baseline, such as weight penalties [5], replay [6] or a method that recombines frozen policies [14], on the same task sequence;
 - make the skills robust to new objects and larger rooms;
+- plan over skills, the Proposal's stretch goal;
 - run the reserved final test once, for the Final Report.
 - For real-world use the main gain would come from reuse:

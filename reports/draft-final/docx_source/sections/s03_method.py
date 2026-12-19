@@ -13,7 +13,7 @@ fig("system", 6.3,
     "active skills at one moment of a DoorKey episode.")
 
 # ------------------------------------------------------------------------------------
-h2("3.1 Skills Are Trained Once, Accepted by a Fixed Test, Then Frozen")
+h2("3.1 Skills Are Trained, Accepted by a Fixed Test, Then Frozen")
 p("A skill is a small neural-network policy together with three conditions: a start condition "
   "(where it may begin), a goal (the condition that ends it successfully) and a time limit in "
   "environment steps. A primitive skill chooses MiniGrid actions directly: turn left or right, "
@@ -93,8 +93,9 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3).")
 # [K4, K10, R3, X8]
 
-p("The recogniser is retrained each time a task is added, on stored observation episodes of all "
-  "tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
+p("If no task passes the threshold, no top-level skill starts and the episode normally fails. The "
+  "recogniser is trained on 500 layouts per task, all different from the test layouts. It is "
+  "retrained each time a task is added, on stored observation episodes of all tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
   "and we use it only here (assumption A7). A second component, an autoencoder that scores how "
   "new the observations look, runs alongside the recogniser but triggers nothing (Section 4.5).")
 # [K8, N4]
@@ -117,7 +118,7 @@ p("Two kinds of seed appear in the results. A training seed fixes the random sta
   "only the recogniser, because the frozen skills below are shared; for flat PPO it changes the "
   "whole network. A layout seed fixes one "
   "generated layout. Every layout is generated from a numbered seed, and each kind of test uses its own range of "
-  "seeds: stopping and held-out layouts (50 each) for each skill; fresh layouts (50 to 500) for "
+  "seeds: stopping and held-out layouts (50 each, the same two ranges for every skill); fresh layouts (50 to 500) for "
   "further tests; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
