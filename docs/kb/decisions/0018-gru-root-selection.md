@@ -1,8 +1,8 @@
 # 0018 — How the GRU selects a root: upper-task labels, a common observer, commit at episode start
 
-Status: Proposed
-Date: 2026-11-29   Approved by: —   Source: GRU routing pilot and follow-ups, 2026-11-29 (implemented before this file was written; recorded here as CLAUDE.md requires for an open question)
-Reviewed by Emir: no
+Status: Accepted 2026-12-19, as implemented: commit at episode start; in-stream task switching stays gated off for the MVP ([0021](0021-mvp-scope.md))
+Date: 2026-11-29   Approved by: Emir   Source: GRU routing pilot and follow-ups, 2026-11-29 (implemented before this file was written; recorded here as CLAUDE.md requires for an open question)
+Reviewed by Emir: yes — 2026-12-19, accepted on the advisor chat's recommendation (Emir delegated the call)
 
 ## Decision (as implemented, awaiting acceptance)
 - The classifier's labels are the **registered roots** (Unlock, DoorKey, UnlockPickup), not their
