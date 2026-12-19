@@ -114,11 +114,11 @@ p("Costs are environment steps of training; evaluation episodes are counted on n
 tab("Table C1. Training cost in environment steps.",
     ["Item", "Environment steps"],
     [
-        ["UnlockPickup, new skills: drop 30,000 + box (1,001,472 + 372,063) × 10/6 + selector 55,412–60,205", "2,374,637–2,379,430"],
+        ["UnlockPickup, new skills: drop 30,000 + box (1,001,472 training steps + 372,063 steps spent reaching its hand-over states) × 10/6 + selector 55,412–60,205", "2,374,637–2,379,430"],
         ["  plus the reused door-unlocking skill (411,817)", "about 2.79 million"],
         ["UnlockPickup, flat PPO per run (0/50, censored)", "> 3,000,320"],
         ["  ratio flat / hierarchy, lower bound", "≥ 1.26"],
-        ["Unlock and DoorKey together: hierarchy as frozen; and as measured again later, with the two composites re-trained on 3 seeds with smaller update batches", "773,955; 561,756–570,536"],
+        ["Unlock and DoorKey together: hierarchy as frozen; and as measured again later, with the two composites re-trained on 3 seeds with smaller update batches (Section 4.9 quotes the range spanning both)", "773,955; 561,756–570,536"],
         ["Unlock and DoorKey together: flat PPO", "650,000–900,000"],
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],

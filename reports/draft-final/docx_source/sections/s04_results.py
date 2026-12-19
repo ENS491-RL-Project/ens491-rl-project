@@ -44,7 +44,8 @@ p("On UnlockPickup the hierarchy succeeded in 49 of 50 held-out episodes, where 
   "network with memory (a recurrent policy) also scored 0 of 50 after the same budget. The "
   "comparison is not like for like: our skills are rewarded for subgoals we wrote and combined in "
   "a structure we declared, while flat PPO receives only the task's own reward, which it gets "
-  "only on success. Flat PPO was also scored only deterministically, like everything else here; "
+  "only on success; we did not separate how much of the gap comes from reuse and how much from "
+  "those written subgoals. Flat PPO was also scored only deterministically, like everything else here; "
   "a deterministic policy can repeat the same action in a loop, and we did not measure flat PPO "
   "with sampled actions.")
 
@@ -83,7 +84,8 @@ p("The learned choice of the next skill matters under the default mask. Under th
 # [U3, U4, U5, X1]
 
 tab("Table 4. Reuse results: the learned selector beats random choice under the default mask and "
-    "ties it under the strict mask. Skills act deterministically; random selectors choose uniformly; "
+    "ties it under the strict mask. Top-level skill given (no recogniser); skills act "
+    "deterministically; random selectors choose uniformly; "
     "flat PPO censored at its budget.",
     ["Task and selector", "Layouts", "Successes", "Mean steps (all episodes)"],
     [
@@ -132,7 +134,8 @@ p("After three tasks were added one after another, the full system kept every ea
 fig("retention", 6.3,
     "Figure 3. Retention after each task is added, on the same 100 layouts per task. Our system "
     "(solid) stays at 98 (Unlock) and 100 (DoorKey); flat PPO trained on the same sequence "
-    "(dashed) ends at 0 on both tasks in two of three seeds. All scores deterministic.")
+    "(dashed) ends at 0 on both tasks in two of three seeds. Our skills are frozen, so they cannot "
+    "change; all scores deterministic.")
 
 p("One flat PPO network trained on the same sequence lost its earlier tasks. In two of three "
   "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third "
@@ -190,7 +193,7 @@ p("The recogniser identifies which known task is running in 96 to 100 % of episo
 p("It does so only after the shared opening. The recogniser decides when the door-unlocking skill "
   "has finished. How long that takes depends on where the key and door are: on average about 9 "
   "steps in DoorKey (4 to 19; the episode of Figure 4 took 18) and about 19 in Unlock and "
-  "UnlockPickup. In Unlock that opening already completes the task in 98 of 100 episodes, so "
+  "UnlockPickup, whose layouts are two rooms wide (Figure 1). In Unlock that opening already completes the task in 98 of 100 episodes, so "
   "there the decision comes after the work is done. The recogniser also relies on replay: after "
   "each new task it is retrained on stored observation episodes of all earlier tasks. The "
   "Proposal excluded replay; we use it only in the recogniser, while the skills use none "
@@ -266,10 +269,12 @@ p("Novelty detection failed when Unlock was held out, the one task whose scenes 
 h2("4.6 Where the System Stops")
 p("Reuse fails when a ball blocks the door. In BlockedUnlockPickup a ball stands in front of the "
   "door and must be moved first, and all our skills were trained without a loose ball in the "
-  "room. With the top-level skill given, and a script moving the ball out of the way at the start "
+  "room. With the top-level skill given, and a script moving the ball aside at the start (the "
+  "ball stays in the room, but no longer blocks the door), so that the agent never had to, "
   "of the episode so that the "
   "agent never had to, the UnlockPickup skill succeeded in "
-  "132 of 500 episodes, against 483 of 500 on the same 500 test layouts with the ball removed "
+  "132 of 500 episodes, against 483 of 500 on the same 500 layouts of this test with the ball "
+  "removed altogether "
   "(deterministic). Most failures began at the first skill in the sequence: the key-fetching "
   "skill reached its goal in only 201 of the 500 episodes. We then trained a skill that moves the ball, which succeeded in 480 to 493 of "
   "500 episodes (three training seeds), and made four repair attempts: two versions of this skill "
@@ -352,7 +357,7 @@ p("Reusing skills lowers the training cost of a new task only where the library 
   "therefore costs at least 1.26 times as much as the new skills, or at least 1.07 times as much "
   "counting the reused skill; both are lower bounds only because flat PPO's cost is censored. Through Unlock and DoorKey "
   "together there is no advantage: the hierarchy cost 0.56 to 0.77 million steps and flat PPO 0.65 to 0.90 "
-  "million. The 2.38 million is the cost of building the UnlockPickup skills again, knowing how; "
+  "million (three seeds each). The 2.38 million is the cost of building the UnlockPickup skills again, knowing how; "
   "finding out how to train the box-picking skill cost about 28.5 million steps, which this "
   "comparison leaves out. A matched "
   "comparison over five seeds was not run (Appendix C).")

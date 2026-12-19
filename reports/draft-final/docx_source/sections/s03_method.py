@@ -55,7 +55,8 @@ p("A composite skill makes one decision per child run: it picks a child, the chi
   "own goal is reached or its time limit runs out, and then the composite picks again. Each such "
   "decision is one step of the composite's training, which uses masked PPO [22], PPO restricted "
   "to the choices allowed at that moment. Any earlier frozen skill, at any level, can be a child, "
-  "and one skill may have several parents: the door-unlocking skill has two (Figure 2b). A "
+  "and one skill may have several parents: the door-unlocking skill, whose own children are the "
+  "key-fetching and door-opening skills, has two (Figure 2b). A "
   "primitive is at level 0, and a composite is one level above its highest child.")
 # [M7, U10]
 

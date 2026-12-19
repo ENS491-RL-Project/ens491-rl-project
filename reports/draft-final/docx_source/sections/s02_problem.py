@@ -20,7 +20,8 @@ p("Hierarchical RL composes skills, usually inside one task. An option [11] is a
   "comes closer to our aim: CompoNet, a network of self-composing policies [14], and the "
   "Hierarchical Orchestra of Policies [15] freeze earlier policies and combine them for new "
   "tasks, and Nayyar and Srivastava [13] invent options for continual planning. In the literature "
-  "we reviewed for the Proposal and this report, we did not find a library that grows, here by "
+  "we reviewed for the Proposal (our project proposal in the first course semester) and this "
+  "report, we did not find a library that grows, here by "
   "hand-declared steps, across tasks and in which compositions learned for one task are themselves children of skills for "
   "later tasks.")
 
@@ -91,7 +92,8 @@ p("The main constraints were compute and time. All training ran on the team memb
 p("Economic, environmental and health-safety constraints are minor for a software project that "
   "runs only in simulation; the one resource used is electricity for computation, estimated in "
   "Section 4.9. No engineering standard or code applies beyond the licences of the software we "
-  "use. MiniGrid, Gymnasium, Stable-Baselines3 [23] and its extension sb3-contrib are under the MIT "
-  "licence, PyTorch under a BSD licence and Streamlit under the Apache 2.0 licence; all allow "
+  "use. MiniGrid and Streamlit are under the Apache 2.0 licence, Gymnasium, Stable-Baselines3 "
+  "[23] and its extension sb3-contrib under the MIT licence, and PyTorch under a BSD licence; all "
+  "allow "
   "research use and the publication of our code.")
 # [X3]

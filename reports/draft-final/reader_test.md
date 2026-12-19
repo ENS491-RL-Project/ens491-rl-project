@@ -112,4 +112,28 @@ package" and "hand-over states" (not in glossary); reader B: "nearly none" (eige
 
 ## Round 6 (report_v6, body 20 pages)
 
-Pending.
+**Findings and main points:** both found the three findings and every section's main point; both
+could grade without asking. Terms: A listed "the Proposal" (not introduced), the key-fetching and
+door-opening skills before 4.1, two Table C1 entries; B listed the same skill names, "the same 500
+test layouts" and two decision titles in Appendix A.
+
+| Reported | Changed |
+|---|---|
+| Terms above | Proposal introduced in Section 2; the door-unlocking skill's children named in 3.2; Table C1 entries explained; ball-test layouts named |
+| Executive Summary "deterministic only" contradicts the sampled numbers in 4.1 (A) | Now says flat PPO was scored deterministically only |
+| Reuse numbers: top-level skill given or recognised? (B) | Table 4 caption: given, no recogniser |
+| MiniGrid licence is Apache 2.0, not MIT (B) | Checked: the package's LICENSE file is Apache 2.0 (its METADATA field says MIT); 2.2 corrected, claims X3 updated |
+| Ball "moved aside" yet skills fail (both) | Says the ball stays in the room |
+| Reuse vs written subgoals not separated (B) | Said in 4.1 |
+| Why DoorKey's opening is shorter (B) | Two-room layouts of the other tasks named (Figure 1) |
+| "Pass criteria fixed before each experiment" (B) | "written down before each experiment that had one was run" |
+
+## Verdict
+
+**The two pass conditions on findings and section points held in all six rounds.** The third, no
+undefined term, was not met by any round as tested: each round reported fewer items (round 1 about
+fifteen, round 6 four or five), and every item was fixed. The round-6 fixes were not re-tested by
+a seventh round. Two points the readers raised are framing questions left to Emir, not fixed:
+retention is presented as one of three findings, although on the two old tasks it is an easy test
+of the recogniser (the text says so in the summary, 4.2 and Section 8); and the shared opening is
+stated as a limit in Section 8, not added as an eighth assumption to the agreed A1–A7 list.

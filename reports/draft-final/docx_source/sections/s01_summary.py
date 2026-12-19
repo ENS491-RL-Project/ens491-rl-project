@@ -17,7 +17,7 @@ p("Three findings stand. Frozen skills are reused unchanged: the UnlockPickup hi
   "under a documented exception. After three tasks were added, the system still performed every "
   "earlier task at its earlier rate; the skills are frozen, so this tests only the recogniser, "
   "an easy test on these tasks, while a single network trained on the same sequence collapsed "
-  "(scored, like everything here, with deterministic actions only). "
+  "(flat PPO was scored with deterministic actions only). "
   "The recogniser identified the task in 96–100 % of episodes, but only after a shared opening "
   "that, in the simplest task, already completes it.")
 p("A Progressive-Network connection gave no measurable speed-up; an autoencoder flagged only "

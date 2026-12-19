@@ -49,7 +49,8 @@ Migrated from `ENS491_Project_State.md` on 2026-11-15; its last full text is in
 
 | Report | Submitted | Numbers from | Source | Next |
 |---|---|---|---|---|
-| ENS 492 Progress Report II | 2026-11-15 | `main` at `d7be0a2` | [`reports/progress2/`](../../reports/progress2/) (text, builder, figures, [claims table](../../reports/progress2/claims.md)) | Draft Final Report due 2026-12-20; Final Report 2027-01-03 |
+| ENS 492 Progress Report II | 2026-11-15 | `main` at `d7be0a2` | [`reports/progress2/`](../../reports/progress2/) (text, builder, figures, [claims table](../../reports/progress2/claims.md)) | — |
+| ENS 492 Draft Final Report | due 2026-12-20; draft built 2026-12-19, in review | `main` at `bb240b9`; development layouts only, final test set unopened | [`reports/draft-final/`](../../reports/draft-final/) (text, builder, figures, [claims table](../../reports/draft-final/claims.md), [reader test](../../reports/draft-final/reader_test.md)) | Final Report 2027-01-03, with the one final-test run |
 
 ## Waiting on a decision
 
