@@ -154,7 +154,7 @@ def collect_episode(node, env, kind, seed):
 
         action = int(action)
 
-        next_obs, reward, terminated, truncated, _ = env.step(action)
+        next_obs, reward, terminated, truncated, info = env.step(action)
 
         actions.append(action)
         rewards.append(float(reward))
@@ -175,9 +175,7 @@ def collect_episode(node, env, kind, seed):
     if executor is not None:
         success = bool(node.goal(state))
     else:
-        # SubgoalEnv sets terminated=True exactly when
-        # the node's goal has been reached.
-        success = bool(terminated)
+        success = bool(info["subgoal_reached"])
 
     return {
         "observations": np.stack(observations),

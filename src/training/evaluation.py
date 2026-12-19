@@ -35,6 +35,7 @@ well a policy has learned.
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Optional, Sequence
 
@@ -108,6 +109,8 @@ class EvalResult:
     lengths: list[int] = field(default_factory=list)
     timeouts: int = 0
     reselections: int = 0
+    physical_env_steps: Optional[int] = None
+    wall_seconds: Optional[float] = None
 
     @property
     def success_rate(self) -> float:
@@ -132,6 +135,8 @@ class EvalResult:
             "seed_base": self.seed_base,
             "timeouts": self.timeouts,
             "reselections": self.reselections,
+            "physical_env_steps": self.physical_env_steps,
+            "wall_seconds": self.wall_seconds,
         }
 
     def __str__(self) -> str:
@@ -206,6 +211,7 @@ def evaluate_node(
     node's spec_hash for exactly this reason.
     """
     seed_list = list(seeds) if seeds is not None else fixed_seeds(n_episodes, seed_base)
+    started = time.perf_counter()
     env = env_factory()
     try:
         outcomes, lengths, timeouts, reselections = [], [], 0, 0
@@ -222,6 +228,8 @@ def evaluate_node(
             if not ok:
                 timeouts += 1
     finally:
+        from src.envs.accounting import physical_steps
+        interactions = physical_steps(env)
         close = getattr(env, "close", None)
         if callable(close):
             close()
@@ -233,6 +241,8 @@ def evaluate_node(
         seed_base=seed_list[0] if seed_list else seed_base,
         per_episode=outcomes,
         lengths=lengths,
+        physical_env_steps=interactions,
+        wall_seconds=round(time.perf_counter() - started, 6),
         timeouts=timeouts,
         reselections=reselections,
     )

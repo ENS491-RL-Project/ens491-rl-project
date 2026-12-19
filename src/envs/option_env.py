@@ -30,6 +30,7 @@ from src.envs.subgoal_env import NO_HOOK, ResetHook, UnsuitableLayout
 from src.skills.executor import DETERMINISTIC, Executor
 from src.skills.node import SkillNode
 from src.skills.state import build_state_view
+from src.envs.accounting import InteractionCounter
 
 MAX_RESET_TRIES = 50
 
@@ -74,8 +75,8 @@ class OptionEnv(gym.Wrapper):
 
     action        an index into `node.children`
     reward        the node's OWN goal only [A: F10] -- the env reward is discarded
-    terminated    node.goal(s)
-    truncated     node timeout, max_decisions, no available child, or env end
+    terminated    goal, skill budget, no available child, or base termination
+    truncated     external time limit while the skill can still continue
     """
 
     def __init__(
@@ -198,16 +199,13 @@ class OptionEnv(gym.Wrapper):
         reward = 1.0 - 0.9 * (self.steps / self.node.timeout) if reached else 0.0
 
         no_child = not any(self.action_masks())      # [A: F3]
-        truncated = (not reached) and (
-            env_term
-            or env_trunc
-            or self.steps >= self.node.timeout
-            or self.decisions >= self.node.max_decisions   # [A: F2] mandatory
-            or no_child
-        )
+        terminated = bool(reached or env_term or no_child or self.steps >= self.node.timeout
+                          or self.decisions >= self.node.max_decisions)
+        truncated = bool(env_trunc and not terminated)
 
         info = {
-            "k": k,                                  # [A: F14] logged from run one
+            "k": k,
+            "subgoal_reached": reached,
             "child_id": child.id,
             "child_index": idx,
             "child_outcome": ex.last_outcome.value if ex.last_outcome else None,
@@ -216,7 +214,7 @@ class OptionEnv(gym.Wrapper):
             "option_steps": self.steps,
             "no_child_available": no_child,
         }
-        return self.obs, reward, reached, truncated, info
+        return self.obs, reward, terminated, truncated, info
 
 
 def make_option_env(
@@ -234,7 +232,7 @@ def make_option_env(
     """`gym.make -> ResetHookEnv -> obs pipeline -> OptionEnv -> Monitor`."""
     from stable_baselines3.common.monitor import Monitor
 
-    env = gym.make(env_id)
+    env = InteractionCounter(gym.make(env_id))
     env = ResetHookEnv(env, reset_hook)
     env = apply_obs_pipeline(env, normalize=normalize)
     env = OptionEnv(env, node, gamma=gamma, execution_mode=execution_mode,

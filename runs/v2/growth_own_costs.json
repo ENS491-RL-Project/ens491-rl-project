@@ -1,0 +1,104 @@
+{
+  "rows": [
+    {
+      "arm": "composite_first",
+      "seed": 42,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 37831,
+      "known_learning_steps": 33741,
+      "measured_training_wall_seconds": 8.8,
+      "accounting_complete": true
+    },
+    {
+      "arm": "primitive_first",
+      "seed": 42,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 854746,
+      "known_learning_steps": 480000,
+      "measured_training_wall_seconds": 278.6,
+      "accounting_complete": true
+    },
+    {
+      "arm": "composite_first",
+      "seed": 43,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 61131,
+      "known_learning_steps": 44600,
+      "measured_training_wall_seconds": 14.2,
+      "accounting_complete": true
+    },
+    {
+      "arm": "primitive_first",
+      "seed": 43,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 517210,
+      "known_learning_steps": 300000,
+      "measured_training_wall_seconds": 178.4,
+      "accounting_complete": true
+    },
+    {
+      "arm": "composite_first",
+      "seed": 44,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 54802,
+      "known_learning_steps": 46945,
+      "measured_training_wall_seconds": 12.8,
+      "accounting_complete": true
+    },
+    {
+      "arm": "primitive_first",
+      "seed": 44,
+      "task": "DoorKey candidate own cost",
+      "solved": true,
+      "censored": false,
+      "unique_attempts": 1,
+      "exact_env_steps": 501925,
+      "known_learning_steps": 300000,
+      "measured_training_wall_seconds": 172.2,
+      "accounting_complete": true
+    }
+  ],
+  "curves": [
+    {
+      "arm": "composite_first",
+      "task": "DoorKey candidate own cost",
+      "training_seeds": 3,
+      "iqm": 51254.666666666664,
+      "ci95": [
+        37831.0,
+        61131.0
+      ],
+      "censored": false,
+      "interpretation": "achieved cost"
+    },
+    {
+      "arm": "primitive_first",
+      "task": "DoorKey candidate own cost",
+      "training_seeds": 3,
+      "iqm": 624627.0,
+      "ci95": [
+        501925.0,
+        854746.0
+      ],
+      "censored": false,
+      "interpretation": "achieved cost"
+    }
+  ],
+  "iqm": "25 percent trimmed mean",
+  "bootstrap_samples": 2000
+}

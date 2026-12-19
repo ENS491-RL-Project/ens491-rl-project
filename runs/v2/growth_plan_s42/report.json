@@ -1,0 +1,497 @@
+{
+  "seed": 42,
+  "tasks": {
+    "composite_first": {
+      "state": "registered",
+      "record": {
+        "fingerprint": "d6c2933d45875dfe522bd26a9fc89965d25f6d84d4ff241df9b171c34a57976f",
+        "state": "registered",
+        "attempts": [
+          {
+            "id": "{2,1} growth_doorkey_composite",
+            "m": 1,
+            "n": 2,
+            "children": [
+              "{0,1} get_key",
+              "{0,2} open_door",
+              "{0,3} go_to_goal",
+              "{1,1} unlock_door"
+            ],
+            "kind": "composite",
+            "report": {
+              "node_id": "{2,1} growth_doorkey_composite",
+              "kind": "composite",
+              "children": [
+                "{0,1} get_key",
+                "{0,2} open_door",
+                "{0,3} go_to_goal",
+                "{1,1} unlock_door"
+              ],
+              "level_n": 2,
+              "env_ids": [
+                "MiniGrid-DoorKey-6x6-v0"
+              ],
+              "reset_hook": "none",
+              "timeout": 360,
+              "max_decisions": 12,
+              "initiation_masking": false,
+              "normalize_obs": true,
+              "obs_pipeline": "ImgObs+Flatten+ChannelNormalize",
+              "seed": 42,
+              "device": "cpu",
+              "n_envs": 8,
+              "eval_every": 512,
+              "ppo": {
+                "n_steps": 64,
+                "batch_size": 64,
+                "n_epochs": 4,
+                "learning_rate": 0.0003,
+                "gamma": 0.99,
+                "gae_lambda": 0.95,
+                "clip_range": 0.2,
+                "ent_coef": 0.01
+              },
+              "budget_decisions": 40960,
+              "decisions_trained": 1024,
+              "env_steps_own": 33741,
+              "physical_training_env_steps": 33741,
+              "evaluation_env_steps": 2041,
+              "env_steps_per_decision": 32.95,
+              "decisions_per_update": 512,
+              "policy_updates": 1,
+              "policy_updates_semantics": "completed_train_calls",
+              "env_steps_children": 611817,
+              "env_steps_total": 645558,
+              "wall_seconds": 8.8,
+              "decisions_per_second": 116.1,
+              "stable": true,
+              "decisions_to_stable": 1024,
+              "criterion": {
+                "min_success_rate": 0.9,
+                "min_wilson_lower": 0.8,
+                "n_consecutive": 2,
+                "streak": 2,
+                "is_stable": true,
+                "history": [
+                  {
+                    "n_episodes": 50,
+                    "successes": 50,
+                    "success_rate": 1.0,
+                    "wilson_lower": 0.9287,
+                    "wilson_upper": 1.0,
+                    "mean_length": 27.06,
+                    "seed_base": 10000,
+                    "timeouts": 0,
+                    "reselections": 0,
+                    "physical_env_steps": 1353
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 50,
+                    "success_rate": 1.0,
+                    "wilson_lower": 0.9287,
+                    "wilson_upper": 1.0,
+                    "mean_length": 13.76,
+                    "seed_base": 10000,
+                    "timeouts": 0,
+                    "reselections": 0,
+                    "physical_env_steps": 688
+                  }
+                ]
+              },
+              "eval_extra": [],
+              "run_id": "20261129T184658-7a479a1f7ca046d79ead3066f7341196",
+              "run_dir": "/Users/mehmetpekpak/ens491-rl-project/runs/training/20261129T184658-7a479a1f7ca046d79ead3066f7341196"
+            }
+          }
+        ],
+        "owner": "464ddc9677214af9bfdb202fc6647ea2",
+        "lease_until": 1795978087.5591109,
+        "root_id": "{2,1} growth_doorkey_composite",
+        "root_spec_hash": "730cb06b74d6dd5e",
+        "policy_sha256": "88c8eafc7f2f9ac577eb056e4babfa66e9dca5bfc5fc81ef90b01731eb5615dc"
+      },
+      "child_set_size": 4,
+      "fresh": {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 13.37,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1337
+      },
+      "duplicate_reused": true
+    },
+    "primitive_first": {
+      "state": "registered",
+      "record": {
+        "fingerprint": "d6c2933d45875dfe522bd26a9fc89965d25f6d84d4ff241df9b171c34a57976f",
+        "state": "registered",
+        "attempts": [
+          {
+            "id": "{0,4} growth_doorkey_primitive",
+            "m": 4,
+            "n": 0,
+            "children": [],
+            "kind": "primitive",
+            "report": {
+              "node_id": "{0,4} growth_doorkey_primitive",
+              "env_ids": [
+                "MiniGrid-DoorKey-6x6-v0"
+              ],
+              "reset_hook": "none",
+              "timeout": 360,
+              "normalize_obs": true,
+              "obs_pipeline": "ImgObs+Flatten+ChannelNormalize",
+              "seed": 42,
+              "device": "cpu",
+              "n_envs": 8,
+              "eval_every": 20000,
+              "ppo": {
+                "n_steps": 256,
+                "batch_size": 256,
+                "n_epochs": 4,
+                "learning_rate": 0.0003,
+                "gamma": 0.99,
+                "gae_lambda": 0.95,
+                "clip_range": 0.2,
+                "ent_coef": 0.01
+              },
+              "budget": 600000,
+              "steps_trained": 480000,
+              "physical_training_env_steps": 480000,
+              "evaluation_env_steps": 371093,
+              "policy_updates": 234,
+              "policy_updates_semantics": "completed_train_calls",
+              "wall_seconds": 278.6,
+              "steps_per_second": 1723.1,
+              "stable": true,
+              "criterion": {
+                "min_success_rate": 0.9,
+                "min_wilson_lower": 0.8,
+                "n_consecutive": 2,
+                "streak": 2,
+                "is_stable": true,
+                "history": [
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 0,
+                    "success_rate": 0.0,
+                    "wilson_lower": 0.0,
+                    "wilson_upper": 0.0713,
+                    "mean_length": 360.0,
+                    "seed_base": 10000,
+                    "timeouts": 50,
+                    "reselections": 0,
+                    "physical_env_steps": 18000
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 3,
+                    "success_rate": 0.06,
+                    "wilson_lower": 0.0206,
+                    "wilson_upper": 0.1622,
+                    "mean_length": 339.12,
+                    "seed_base": 10000,
+                    "timeouts": 47,
+                    "reselections": 0,
+                    "physical_env_steps": 16956
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 12,
+                    "success_rate": 0.24,
+                    "wilson_lower": 0.143,
+                    "wilson_upper": 0.3741,
+                    "mean_length": 277.5,
+                    "seed_base": 10000,
+                    "timeouts": 38,
+                    "reselections": 0,
+                    "physical_env_steps": 13875
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 23,
+                    "success_rate": 0.46,
+                    "wilson_lower": 0.3297,
+                    "wilson_upper": 0.596,
+                    "mean_length": 202.76,
+                    "seed_base": 10000,
+                    "timeouts": 27,
+                    "reselections": 0,
+                    "physical_env_steps": 10138
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 43,
+                    "success_rate": 0.86,
+                    "wilson_lower": 0.7381,
+                    "wilson_upper": 0.9305,
+                    "mean_length": 64.36,
+                    "seed_base": 10000,
+                    "timeouts": 7,
+                    "reselections": 0,
+                    "physical_env_steps": 3218
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 48,
+                    "success_rate": 0.96,
+                    "wilson_lower": 0.8654,
+                    "wilson_upper": 0.989,
+                    "mean_length": 29.06,
+                    "seed_base": 10000,
+                    "timeouts": 2,
+                    "reselections": 0,
+                    "physical_env_steps": 1453
+                  },
+                  {
+                    "n_episodes": 50,
+                    "successes": 48,
+                    "success_rate": 0.96,
+                    "wilson_lower": 0.8654,
+                    "wilson_upper": 0.989,
+                    "mean_length": 29.06,
+                    "seed_base": 10000,
+                    "timeouts": 2,
+                    "reselections": 0,
+                    "physical_env_steps": 1453
+                  }
+                ]
+              },
+              "run_id": "20261129T184811-7291e9b885f94cb3947817097ab8b4bb",
+              "run_dir": "/Users/mehmetpekpak/ens491-rl-project/runs/training/20261129T184811-7291e9b885f94cb3947817097ab8b4bb"
+            }
+          }
+        ],
+        "owner": "c6277fe52fdc43db856455cba8efcdd2",
+        "lease_until": 1795978430.6005251,
+        "root_id": "{0,4} growth_doorkey_primitive",
+        "root_spec_hash": "cd871cc81f96ad10",
+        "policy_sha256": "2766d92d3563dced4cb2ce988945c656f8148f831b83c3da390beaba273f4c88"
+      },
+      "child_set_size": 4,
+      "fresh": {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 15.09,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1509
+      },
+      "duplicate_reused": true
+    }
+  }
+}

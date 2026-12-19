@@ -41,6 +41,20 @@ def carrying_nothing() -> Predicate:
     return Predicate("carrying:none", lambda sv: sv.carrying_type is None)
 
 
+def front_not(type_: str) -> Predicate:
+    """The cell the agent faces holds no `type_` (0017 `move_blocker_b`: the ball is not in front)."""
+    return Predicate(f"front:not:{type_}", lambda sv: sv.front_type != type_)
+
+
+def ball_away_from_agent(min_dist: int = 2) -> Predicate:
+    """No ball within Chebyshev distance `min_dist - 1` of the agent (0017 `move_blocker_c`)."""
+    def fn(sv: StateView) -> bool:
+        ax, ay = sv.agent_pos
+        return all(max(abs(o.pos[0] - ax), abs(o.pos[1] - ay)) >= min_dist
+                   for o in sv.objects if o.type == "ball")
+    return Predicate(f"ball:away_from_agent:{min_dist}", fn)
+
+
 def carrying_anything() -> Predicate:
     """
     The agent holds some object (T6b `drop_held`'s initiation, H-7 amendment 1).

@@ -1,0 +1,222 @@
+{
+  "node_id": "{0,5} move_blocker",
+  "env_ids": [
+    "MiniGrid-BlockedUnlockPickup-v0"
+  ],
+  "reset_hook": "randomize_carrying:key:0.5+randomize_agent_pose:any",
+  "timeout": 120,
+  "normalize_obs": true,
+  "obs_pipeline": "ImgObs+Flatten+ChannelNormalize",
+  "seed": 43,
+  "device": "cpu",
+  "n_envs": 8,
+  "eval_every": 20000,
+  "ppo": {
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 4,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01
+  },
+  "budget": 600000,
+  "steps_trained": 300000,
+  "policy_updates": 146,
+  "policy_updates_semantics": "completed_train_calls",
+  "wall_seconds": 121.3,
+  "steps_per_second": 2472.5,
+  "stable": true,
+  "criterion": {
+    "min_success_rate": 0.9,
+    "min_wilson_lower": 0.8,
+    "n_consecutive": 2,
+    "streak": 2,
+    "is_stable": true,
+    "history": [
+      {
+        "n_episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.0713,
+        "mean_length": 120.0,
+        "seed_base": 10000,
+        "timeouts": 50,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.0713,
+        "mean_length": 120.0,
+        "seed_base": 10000,
+        "timeouts": 50,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.0713,
+        "mean_length": 120.0,
+        "seed_base": 10000,
+        "timeouts": 50,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.0713,
+        "mean_length": 120.0,
+        "seed_base": 10000,
+        "timeouts": 50,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 4,
+        "success_rate": 0.08,
+        "wilson_lower": 0.0315,
+        "wilson_upper": 0.1884,
+        "mean_length": 110.96,
+        "seed_base": 10000,
+        "timeouts": 46,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 4,
+        "success_rate": 0.08,
+        "wilson_lower": 0.0315,
+        "wilson_upper": 0.1884,
+        "mean_length": 111.08,
+        "seed_base": 10000,
+        "timeouts": 46,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 8,
+        "success_rate": 0.16,
+        "wilson_lower": 0.0834,
+        "wilson_upper": 0.2851,
+        "mean_length": 102.04,
+        "seed_base": 10000,
+        "timeouts": 42,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 17,
+        "success_rate": 0.34,
+        "wilson_lower": 0.2244,
+        "wilson_upper": 0.4785,
+        "mean_length": 82.3,
+        "seed_base": 10000,
+        "timeouts": 33,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 25,
+        "success_rate": 0.5,
+        "wilson_lower": 0.3664,
+        "wilson_upper": 0.6336,
+        "mean_length": 64.44,
+        "seed_base": 10000,
+        "timeouts": 25,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 37,
+        "success_rate": 0.74,
+        "wilson_lower": 0.6045,
+        "wilson_upper": 0.8413,
+        "mean_length": 38.3,
+        "seed_base": 10000,
+        "timeouts": 13,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 36,
+        "success_rate": 0.72,
+        "wilson_lower": 0.5833,
+        "wilson_upper": 0.8253,
+        "mean_length": 40.16,
+        "seed_base": 10000,
+        "timeouts": 14,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 42,
+        "success_rate": 0.84,
+        "wilson_lower": 0.7149,
+        "wilson_upper": 0.9166,
+        "mean_length": 26.8,
+        "seed_base": 10000,
+        "timeouts": 8,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 43,
+        "success_rate": 0.86,
+        "wilson_lower": 0.7381,
+        "wilson_upper": 0.9305,
+        "mean_length": 24.62,
+        "seed_base": 10000,
+        "timeouts": 7,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 46,
+        "success_rate": 0.92,
+        "wilson_lower": 0.8116,
+        "wilson_upper": 0.9685,
+        "mean_length": 17.64,
+        "seed_base": 10000,
+        "timeouts": 4,
+        "reselections": 0
+      },
+      {
+        "n_episodes": 50,
+        "successes": 46,
+        "success_rate": 0.92,
+        "wilson_lower": 0.8116,
+        "wilson_upper": 0.9685,
+        "mean_length": 17.32,
+        "seed_base": 10000,
+        "timeouts": 4,
+        "reselections": 0
+      }
+    ]
+  },
+  "run_id": "20261128T231527-e2b3c082cb1d4313807c262d2be4dba5",
+  "run_dir": "/Users/mehmetpekpak/ens491-rl-project/runs/training/20261128T231527-e2b3c082cb1d4313807c262d2be4dba5",
+  "spec_hash": "674fb0adb2ed7cbc",
+  "heldout": {
+    "n_episodes": 50,
+    "successes": 46,
+    "success_rate": 0.92,
+    "wilson_lower": 0.8116,
+    "wilson_upper": 0.9685,
+    "mean_length": 16.9,
+    "seed_base": 20000,
+    "timeouts": 4,
+    "reselections": 0
+  },
+  "weak_heldout": false,
+  "checkpoint_path": "runs/v2/robust_skills/reset_maker_s43/policy_state_dict.pt",
+  "checkpoint_sha256": "a1683f3cdde6388c2226c4fd4323b03233c1ddd5c0f7c93041bfca913de646e9"
+}

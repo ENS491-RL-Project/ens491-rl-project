@@ -1,0 +1,12 @@
+{
+  "task_names": [
+    "unlock",
+    "doorkey",
+    "unlockpickup"
+  ],
+  "episodes_per_task": 500,
+  "seed_base": 96000,
+  "observation_policy": "rotate_right",
+  "collection_steps": 32,
+  "success_labels": "unused for recognition training"
+}
