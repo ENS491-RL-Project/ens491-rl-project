@@ -83,7 +83,7 @@ p("At run time the active skills form a stack: the top-level skill, the child it
 h2("3.4 A Recogniser Selects the Top-Level Skill")
 p("The agent is not told which task it faces. At the start of every episode the same frozen "
   "skill, the door-unlocking skill, runs on every task; we call this the shared opening (Figure "
-  "1a). Meanwhile a recogniser, a GRU network [10] that reads the last 20 observations, assigns a "
+  "2a). Meanwhile a recogniser, a GRU network [10] that reads the last 20 observations, assigns a "
   "probability to each of the three known tasks. When the opening has finished and one "
   "probability exceeds a confidence threshold of 0.6, that task's top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
@@ -101,7 +101,9 @@ h2("3.5 Training Order, Baseline and Test Layouts")
 p("The tasks were added in the order Unlock, DoorKey, UnlockPickup. For each task we declared "
   "the new skills it needs, trained them from the bottom up, froze each when it passed the "
   "acceptance rule, and then retrained the recogniser. The baseline, flat PPO, is one network "
-  "trained with PPO directly on a task's own reward, with the same input and network size. In "
+  "trained with PPO directly on a task's own reward, with the same input and the same network "
+  "size as one of our skills (our system has one such network per skill). It is accepted by the "
+  "same rule on its own stopping layouts. In "
   "the retention test it is trained on the same three tasks in the same order, each stage "
   "continuing from the previous stage's weights, until it passes the acceptance rule or reaches "
   "its step budget.")

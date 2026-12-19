@@ -8,14 +8,14 @@ p("The plan changed twice: a redesign in October 2026 and a reduction of scope i
 tab("Table 6. Timeline of the project.",
     ["Date", "Event"],
     [
-        ["24 May 2026", "Progress Report I: Progressive-Network design; its second column not yet passing on FourRooms"],
+        ["24 May 2026", "Progress Report I: Progressive-Network design; its second column not yet passing on FourRooms, a navigation task"],
         ["June–September 2026", "Little progress on the first design (summer)"],
         ["1–2 October 2026", "Redesign: skill library and stack; DoorKey hierarchy at three levels frozen"],
-        ["October 2026", "Box-picking skill fails the acceptance rule under two specifications"],
-        ["15 November 2026", "Third specification, exception and UnlockPickup hierarchy; lateral test; Progress Report II"],
+        ["October 2026", "Box-picking skill fails the acceptance rule under two training set-ups"],
+        ["15 November 2026", "Third set-up and the exception for the box-picking skill; UnlockPickup hierarchy; lateral-connection test; Progress Report II"],
         ["29 November 2026", "Recogniser with the shared opening; autoencoder test; ball experiments; DoorKey added over frozen skills"],
         ["1 December 2026", "Supervisor meeting: scope reduced to a working, demonstrable system"],
-        ["7–8 December 2026", "Retention test against sequential flat PPO; collapse probe; cost audit"],
+        ["7–8 December 2026", "Retention test against sequential flat PPO; repeat of the flat collapse; cost comparison"],
         ["19 December 2026", "Recorded-run viewer; bigger-room test"],
         ["20 December 2026", "This Draft Final Report"],
         ["3 January 2027", "Final Report, with the one run on the reserved final test set"],
@@ -45,9 +45,8 @@ p("Work on that design made little progress between June and September 2026, and
 h2("7.3 The November Plan")
 p("The November plan aimed at reuse on harder tasks, then at retention and recognition. Reuse on "
   "UnlockPickup took most of the time: the box-picking skill failed the acceptance rule under "
-  "three training specifications and was finally admitted under a documented exception "
-  "(Section 4.1); a specification here is one choice of the start states and time limit it is "
-  "trained with. The lateral-connection test and the first version of the recogniser ran in "
+  "three training set-ups (choices of the start states and time limit it is trained with) and "
+  "was finally admitted under a documented exception (Section 4.1). The lateral-connection test and the first version of the recogniser ran in "
   "parallel. Progress Report II, on 15 November, reported this state and planned the retention "
   "test, recognition inside the running system, and automatic growth of the library.")
 # [PR-II; status.md W1a/W1b rows]

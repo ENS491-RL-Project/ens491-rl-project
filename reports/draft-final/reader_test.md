@@ -1,0 +1,66 @@
+# Reader test record (skill step 6)
+
+Two fresh subagents per round, each given only the text extracted from the built docx
+(`extract.py` over `word/document.xml`, figures shown as `[FIGURE]` plus caption). Questions as in
+`.claude/skills/ens49x-report-writing/SKILL.md`. Pass rule: both readers find the three findings
+and each section's main point, and report no undefined term.
+
+## Round 1 (report_v1, body 19 pages)
+
+**Findings and main points:** both readers stated the three findings (reuse 49/50 vs 0/50; retention
+of old tasks vs flat collapse; recognition 96–100 % after the shared opening) and a correct main
+point for every section. **Not passed:** both reported undefined or late-defined terms.
+
+| Reported | Changed |
+|---|---|
+| 4.3 "routed success equalled supplied" contradicts the appendix (UnlockPickup 94 vs 98, seed 44) (both) | 4.3 now says equal on Unlock and DoorKey; 98/98/94 vs 98 on UnlockPickup |
+| 49/50 vs 0/50 headline without its caveats in the summary, objectives table and conclusion; not like-for-like (hand-written subgoals) (both) | Caveats added in Exec Summary, Table "objectives and outcomes", 4.1 (own paragraph on like-for-like and deterministic-only scoring) and Section 8 |
+| Retention "by construction" and flat "collapse under no reward" missing in the summary (B) | Exec Summary and Section 8 say both |
+| Table numbering (Table 1 then Table 3) (both) | Tables renumbered in order of appearance |
+| GRU, meta-controller, lateral connection, censored, ROC, selector, hand-over, CHiRP used before definition (both) | Defined at first use in Sections 2.1, 3.1, 4.1, 4.5; CHiRP named by its authors |
+| "seed" used for training runs, layouts and random selectors (both) | 3.5 defines training seed vs layout seed; random runs named as such |
+| Denominators missing: 485/488, recurrent flat, turn-in-place test, switching test, ball-moving skill, "best 32 %", "best kept 60" (both) | All given with counts, layout sets or episodes per task (claims X14–X19) |
+| Flat PPO only scored deterministically (A) | Stated in 4.1 as a limit; not measured |
+| First sentences that are not claims (4.4 p2, 4.5 p2) (both) | Rewritten as claims |
+| Key-colour task appears only in the appendix (B) | New paragraph in 4.6 (39/40/40 of 50) |
+| "Progress Report II assumptions", "functional unit", "template lists" refer to unseen things (both) | Assumptions stated inline (90 W, 0.4 kg/kWh); functional unit defined; ethics lists the template's examples |
+| Appendix jargon (GAE λ, middle-half mean, re-measured/as built, regression check, 10/6 factor, 411,817 vs 611,817) (both) | Rewritten in plain words; the two library figures reconciled in the cost appendix |
+| "Pass criteria fixed before each experiment" vs the box-skill exception (B) | Sections 6 and 7.5 now say where a rule was changed it is written down and reported with the result |
+| "one semester" vs work from April to December (B) | 2.2: two course semesters, implementation in one |
+| [8, 9] cited for the GRU; [2] cited for forgetting (B) | GRU cites [10]; autoencoder sentence cites [8, 9]; [2] dropped there |
+
+Also changed while fixing: the recogniser decides only after the shared opening has finished
+(`routing.py`, `observer.ready`), so 3.4 and 4.3 no longer say "as soon as confident" (claims X21).
+Added for the template's literature and plan questions: Figure 1 (the four tasks), a literature
+paragraph on recognition, 4.8 (differences from plan and related work), a timeline table in
+Section 7, a worked episode in 4.7; the retention matrix and training settings moved from the
+appendix into the body. Body now 20 pages.
+
+## Round 2 (report_v2, body 20 pages)
+
+**Findings and main points:** both readers again stated the three findings and every section's main
+point; both said they could grade without asking. **Not passed:** remaining undefined labels.
+
+| Reported | Changed |
+|---|---|
+| "Figure 1a" should be 2a (both; a line-split missed by the renumbering) | Fixed |
+| Timeline labels "collapse probe", "cost audit", "lateral test", "specification", FourRooms before 7.1 (both) | Plain words in the table; "training set-up" defined in 7.3 |
+| Recognition 96–100 % includes Unlock, where the choice comes after the task is done; DoorKey readable without the opening (both) | 4.3 now says where the choice matters (97–100 %) and that UnlockPickup vs Unlock is the hard case |
+| 8.7-step mean vs the 18-step episode of Figure 4 (both) | 4.3 gives the range 4–19 and names the Figure 4 episode as a long one (claims X24) |
+| "At least about 1.3 times cheaper" excludes the reused skill (both) | 4.9 gives both lower bounds, 1.26 and 1.07 (claims X25) |
+| "Added in seconds" headline without the library cost (both) | First sentence now says the parts cost far more; 611,817 > the single primitive's steps said in the paragraph |
+| "Learned beats random" without the strict-mask tie (B) | Objectives table and Section 8 add "matches the hand-coded order" |
+| "the skills by construction" cryptic in the summary (both) | Rewritten as a full sentence |
+| Flat seed 43 "lost DoorKey" though never accepted; its Unlock 22→91 (B) | Section 8 says "ended at 0 (one had never passed it)"; 4.2 explains 22→91 |
+| Capacity not matched (one network vs one per skill) (B) | 3.5 says so |
+| Flat stage accepted but 88 on common layouts (both) | Explained under Table 5 |
+| Ball "moved aside by the environment", "four ways of handing over" (both) | Described |
+| Functional unit has no CO₂ per unit; Proposal estimate not compared (B) | Wh and g CO₂e per unit added (claims X26); compared with the Proposal's estimate |
+| Appendix: which skill had no earlier score; 5 seeds; "smaller update batches"; key-skill retraining; "rule used to choose one" (both) | Each explained in place |
+| Censored lateral run in the median (B) | "counted at that budget" |
+| [2] never cited (both) | Cited in Section 2 |
+| "Project is complete" too strong (both) | Opening of Section 4 rewritten |
+
+## Round 3 (report_v3, body 20 pages)
+
+Pending.

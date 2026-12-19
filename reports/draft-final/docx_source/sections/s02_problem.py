@@ -3,7 +3,7 @@
 h1("PROBLEM STATEMENT")
 p("An agent that meets tasks one after another should keep what it has learned, reuse it as "
   "building blocks for harder tasks, and know which task it faces without being told. Standard "
-  "reinforcement learning (RL) agents are trained for one task at a time; when the task changes "
+  "reinforcement learning (RL) agents [2] are trained for one task at a time; when the task changes "
   "they tend to lose earlier knowledge or relearn it from scratch [3].")
 
 p("Continual RL protects old knowledge but does not compose it. Its methods limit forgetting by "

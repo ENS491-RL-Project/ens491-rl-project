@@ -47,7 +47,8 @@ p("Table B1 lists the eleven frozen skills with their held-out scores. Eight of 
   "but scores 43 of 50 on the held-out layouts, which are different layouts. The box-picking "
   "skill never passed the rule and was admitted under decision 0014 (Section 4.1).")
 tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 20000–20049), "
-    "re-scored before this report; the ten with an earlier recorded score were unchanged.",
+    "re-scored before this report; the ten with an earlier recorded score were unchanged (the "
+    "box-picking skill, frozen under the exception, had none).",
     ["Skill", "Level", "Held-out", "Used in"],
     [
         ["pick up key (`get_key`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
@@ -104,7 +105,7 @@ tab("Table B4. DoorKey skill in larger rooms (50 episodes each, layouts 212000�
 h2("C. Cost Arithmetic and Compute")
 p("Costs are environment steps of training; evaluation episodes are counted on neither side "
   "unless stated. The UnlockPickup cost multiplies the box-picking skill's cost by 10/6: only 6 "
-  "of 10 training runs met the rule used to choose one, so building one usable skill is expected "
+  "of 10 training runs met the test written for its exception (Section 4.1), so building one usable skill is expected "
   "to take 10/6 runs. The reused door-unlocking skill cost 411,817 steps including its two "
   "children; adding the go-to-goal skill gives the 611,817 of the four skills reused for DoorKey.")
 tab("Table C1. Training cost in environment steps.",
@@ -114,12 +115,12 @@ tab("Table C1. Training cost in environment steps.",
         ["  plus the reused door-unlocking skill (411,817)", "about 2.79 million"],
         ["UnlockPickup, flat PPO per run (0/50, censored)", "> 3,000,320"],
         ["  ratio flat / hierarchy, lower bound", "≥ 1.26"],
-        ["Unlock and DoorKey together: hierarchy as frozen; with the composites re-trained in smaller update batches (3 seeds)", "773,955; 561,756–570,536"],
+        ["Unlock and DoorKey together: hierarchy as frozen; and as measured again later, with the two composites re-trained on 3 seeds with smaller update batches", "773,955; 561,756–570,536"],
         ["Unlock and DoorKey together: flat PPO", "650,000–900,000"],
         ["Box-picking skill, all research runs", "28,549,749"],
         ["New DoorKey skill over four frozen skills, own (library 611,817 not included)", "33,741–46,945"],
         ["New single skill on the whole DoorKey task", "300,000–480,000"],
-        ["Sequential flat PPO, cumulative over stages (interquartile mean over 5 training seeds): Unlock; DoorKey; UnlockPickup",
+        ["Sequential flat PPO, cumulative over stages, all 5 training seeds of the retention test (42–46; interquartile mean): Unlock; DoorKey; UnlockPickup",
          "644,467; > 1,018,764; > 4,597,484"],
     ], [7.0, 3.0])
 # [C1-C5, G1, G3, C4]
@@ -128,7 +129,7 @@ tab("Table C2. Recorded training time and the energy estimate (energy not measur
     ["Item", "Value"],
     [
         ["Training runs up to Progress Report II", "25.8 process-hours"],
-        ["Training runs since (sequential flat PPO, the DoorKey test of Section 4.1, the ball experiments, the recurrent flat PPO, a retraining of the key-fetching skill)", "10.5 process-hours"],
+        ["Training runs since (sequential flat PPO, the DoorKey test of Section 4.1, the ball experiments, the recurrent flat PPO, a trial retraining of the key-fetching skill that changed no frozen skill)", "10.5 process-hours"],
         ["Total recorded (lower bound)", "about 36.3 process-hours"],
         ["Energy at an assumed 90 W per process", "about 3.3 kWh"],
         ["Emissions at 0.4 kg CO₂ per kWh", "about 1.3 kg CO₂e"],

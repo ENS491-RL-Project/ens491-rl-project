@@ -224,6 +224,11 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X21 | recogniser commits only when the shared opening has finished (`observer.ready` = executor finished) and the prediction is confident | `src/task_detection/routing.py` lines 22–23, 79–86 | §3.4, §4.3 |
 | X22 | viewer episode (DoorKey, layout 210000, seed-42 calibrated recogniser): pickup at step 11, door opened step 18, DoorKey probability 0.92 at step 3 and above after, DoorKey skill selected after step 18, go_to_goal 6 steps, 24 total, success | `demo/viewer/data.js` → `episodes[3]` | §4.7 |
 | X23 | retention old-task rows: 0 discordant episodes (supplied_only = routed_only = 0), bootstrap 95 % gap interval [0, 0] | `w8_w4b_common_map.json` → old rows | §4.2 |
+| X24 | DoorKey recognition delay range 4–19 steps (seed 42, stage 3); layout 210000 = 18 | `runs/v2/w8_w4b_common/s42_stage3.json` → `tasks[doorkey].episodes[*].recognition_steps` | §4.3 |
+| X25 | flat / hierarchy incl. reused unlock_door: 3,000,320 / 2,791,247 = 1.075 (≥ 1.07) | C1, C2 arithmetic | §4.9 |
+| X26 | per functional unit at assumed 90 W: composite-first 8.8–14.2 s = 0.22–0.36 Wh (0.09–0.14 g CO₂e); primitive-first 172.2–278.6 s = 4.3–7.0 Wh (1.7–2.8 g) | G1, G3 × 90 W × 0.4 g/Wh | §4.9 |
+| X27 | primitive-first arm = one primitive (`{0,4} growth_doorkey_primitive`, n = 0) trained on DoorKey with the task goal as its own goal | `growth_plan_s*/report.json` → `primitive_first` attempt `kind`, `id` | §4.1 |
+| X28 | flat seed 43: Unlock 96 → 22 (stage 2) → 91 (stage 3); its UnlockPickup stage 81 | T5, T7 | §4.2 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)
