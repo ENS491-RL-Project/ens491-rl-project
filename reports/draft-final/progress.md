@@ -8,7 +8,7 @@ Target: finished during Sunday 2026-12-20.
 |---|---|---|
 | 1 Ledger | done 2026-12-19 | `claims.md` |
 | 2 Section map | done; Emir agreed 2026-12-19 (Fig. 1 redrawn without notation; no team roles; licences from package files) | `outline.md` |
-| 3 Draft | done: reader test passed in round 11; body 21 pages (pp. 4-24); PR 45 open | `docx_source/` (copy of the PR-II pipeline), `figures/` |
+| 3 Draft | done: reader test passed in round 11, re-run after the autoencoder/threshold edits and passed in round 13 (2026-12-19); 30 pages, body pp. 3-23; PR 45 open | `docx_source/` (copy of the PR-II pipeline), `figures/` |
 | 4 Demo wording | done: PR 46 open | branch `demo/wording` |
 
 ## Sections drafted

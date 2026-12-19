@@ -91,18 +91,17 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3). "
-  "The demo viewer (Figure 4) and a separate check on 100 fresh layouts per task (211000–211099) "
-  "use a calibrated version of the same recogniser: its probabilities are rescaled with a "
-  "temperature fitted on validation layouts and the threshold is 0.5. On those layouts it matched "
-  "the run with the correct top-level skill given on Unlock and DoorKey (98 and 100 of 100) and came "
-  "within one episode of it on UnlockPickup (98, 98 and 97 of 100 against 98).")
+  "The demo viewer (Figure 4) uses a calibrated copy of the recogniser: the scores from which it "
+  "computes probabilities are divided by one constant fitted on layouts kept apart from training "
+  "and testing, and its threshold is 0.5. On 100 fresh layouts per task, the system with this "
+  "recogniser (three training seeds) succeeded in 98, 100 and 97–98 of 100 episodes on Unlock, DoorKey and UnlockPickup, against 98, 100 and 98 with the "
+  "correct top-level skill given.")
 # [K4, K10, R3, X8, K12]
 
 p("If no task passes the threshold, no top-level skill starts and the episode normally fails. The "
   "recogniser is trained on 500 layouts per task, all different from the test layouts. It is "
-  "retrained each time a task is added, on stored observation episodes of all tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
-  "and we use it only here (assumption A7). An autoencoder was also trained to flag new "
-  "tasks, but it is not connected to the running system (Section 4.5).")
+  "retrained each time a task is added, on stored observations from episodes of all tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
+  "and we use it only here (assumption A7).")
 # [K8, N4]
 
 # ------------------------------------------------------------------------------------
@@ -123,7 +122,7 @@ p("Two kinds of seed appear in the results. A training seed fixes the random sta
   "only the recogniser, because the frozen skills below are shared; for flat PPO it changes the "
   "whole network. A layout seed fixes one "
   "generated layout. Every layout is generated from a numbered seed, and each kind of test uses its own range of "
-  "seeds: stopping and held-out layouts (50 each, the same two ranges for every skill); fresh layouts (50 to 500) for "
+  "seeds: stopping and held-out layouts (50 each, the same two ranges for every skill); fresh layouts (50 to 500 per test) for "
   "further tests; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
@@ -139,8 +138,8 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
         ["Choices allowed per run", "—", "8"],
         ["Learning rate; discount factor; generalised advantage estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
         ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
-        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (Stable-Baselines3 default)"],
-        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6 (0.5 after calibration, demo only)", ""],
+        ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64"],
+        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6 (0.5 in the demo's copy)", ""],
     ], [3.6, 3.0, 3.0])
 # [X4, M11, K10]
 
@@ -149,22 +148,20 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
 
 # ------------------------------------------------------------------------------------
 h2("3.6 Simplifying Assumptions")
-p("The system rests on eight simplifying assumptions, each chosen to fit a working system into "
-  "the time available:")
+p("Eight simplifying assumptions fit a working system into the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
   "eigenoptions [17], which derive options from the structure of the state space, skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
 b("**A2. The structure is declared by us.** Which lower skills a higher skill may use is declared "
   "by hand; the higher skill learns only which one to run next. The library does not grow by "
   "itself.")
-b("**A3. One task per episode.** The task stays the same for a whole episode; a switch in the "
-  "middle of an episode is not handled.")
+b("**A3. One task per episode.** The task stays the same for a whole episode; a "
+  "switch mid-episode is not handled.")
 b("**A4. New tasks are announced.** The user declares a new task. The autoencoder's novelty score "
-  "is not connected to the running system: it neither triggers growth nor appears in the demo, "
-  "because it failed its pre-set criterion (Section 4.5).")
-b("**A5. Retention by freezing.** Old skills are kept by freezing their weights, so the skills "
-  "themselves cannot forget; what we measure is whether the whole system, recognition included, "
-  "still performs the old tasks.")
+  "is not used by the system or shown in the demo, because it failed its pre-set criterion (Section 4.5).")
+b("**A5. Retention by freezing.** Old skills are kept by freezing their weights, so they "
+  "cannot forget; we measure whether the whole system, recognition included, still performs the "
+  "old tasks.")
 b("**A6. One task family.** All tasks come from MiniGrid's key-door-box family and are trained "
   "in 6x6 rooms; the system knows three top-level tasks.")
 b("**A7. Replay in the recogniser only.** The recogniser is retrained with stored data of earlier "

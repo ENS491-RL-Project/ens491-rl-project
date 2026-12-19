@@ -299,6 +299,17 @@ def main(src, dst, figdir):
                 zout.writestr(item, rels2.encode("utf8"))
             elif item.filename == "word/settings.xml":
                 zout.writestr(item, settings.encode("utf8"))
+            elif item.filename == "word/styles.xml":
+                # TOC entries at 10 pt (as set by hand in Word on 2026-12-19) and tighter
+                # spacing, so the table of contents and its field end fit on one page.
+                styles = zin.read(item.filename).decode("utf8")
+                styles = re.sub(
+                    r'(<w:style [^>]*w:styleId="TOC[123]".*?)<w:sz w:val="22"/><w:szCs w:val="22"/>',
+                    r'\1<w:sz w:val="20"/><w:szCs w:val="20"/>', styles, flags=re.S)
+                styles = re.sub(
+                    r'(<w:style [^>]*w:styleId="TOC[123]".*?<w:spacing )w:after="100"',
+                    r'\1w:after="40"', styles, flags=re.S)
+                zout.writestr(item, styles.encode("utf8"))
             else:
                 zout.writestr(item, zin.read(item.filename))
         for name, data in media.items():

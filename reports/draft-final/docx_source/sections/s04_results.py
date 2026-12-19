@@ -16,13 +16,13 @@ tab("Table 3. The Proposal's objectives and how far they were met.",
          "Frozen skills; the Progressive-Network lateral connection (Section 2.1) was tested",
          "Adding tasks did not break the earlier ones end to end, with skills that are frozen by construction; flat PPO lost one or both in every run (4.2). The lateral connection gave no measurable benefit (4.4)"],
         ["Task detection without labels (autoencoder and GRU)",
-         "The GRU picks the top-level skill; the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo",
+         "The GRU picks the top-level skill; the autoencoder is trained but not used by the system",
          "GRU correct in 96–100 % of episodes on the known tasks, after a shared opening (4.3); autoencoder partial, failed its pre-set criterion (4.5)"],
         ["Hierarchical reuse through options chosen by a meta-controller",
          "Higher skills choose among frozen lower skills",
          "Reuse shown: DoorKey at three levels; UnlockPickup 49/50 against 0/50 for flat PPO stopped at its budget of 3,000,320 steps (one effective run on our side, one skill admitted under an exception, hand-written subgoals on our side only); under the default mask the learned choice beats random choice, and it matches the hand-coded order of the strict mask (4.1)"],
         ["Planning over options (stretch goal)", "Not attempted", "Future work (8)"],
-        ["A GUI for inspecting the agent", "Recorded-run viewer", "Done, four scenes (4.7)"],
+        ["A graphical interface for inspecting the agent", "Recorded-run viewer", "Done, four scenes (4.7)"],
     ], [2.6, 2.6, 4.4])
 # [brief objectives table; U1, U2, U12, K2, N4, P1]
 
@@ -64,14 +64,15 @@ p("The 49 of 50 is in effect one result, and it includes one skill that did not 
 # [U1, U2, U17, U7, U9]
 
 p("The learned choice of the next skill matters under the default mask. Under this mask a skill "
-  "may be chosen whenever its goal has not been reached yet (Section 3.2). On 500 fresh layouts "
+  "may be chosen whenever its goal has not been reached yet (Section 3.2). On 500 fresh layouts, "
+  "separate from those used to choose the box-picking skill, "
   "the UnlockPickup skill succeeded in 486 episodes (97 %; Wilson 95 % interval 95–98 %), taking "
   "31 steps on average; choosing "
   "uniformly at random among the available skills succeeded in 359 to 375 of 500 (72–75 %, three "
   "random runs) and took 139 to 148 steps. The lower-level skills acted deterministically in "
   "both. Under the strict mask, which also requires a skill's start condition to hold, only the "
-  "next skill in the task's order is available, so \"random\" choice there simply follows the "
-  "hand-coded order and ties the learned "
+  "next skill in the order the task requires is available, so \"random\" choice there simply "
+  "follows that order and ties the learned "
   "selector: 49 of 50 held-out episodes in 29 steps, exactly as the learned selector under the "
   "default mask. The learned selector thus reaches, without being given it, the performance that "
   "the hand-written order of the strict mask provides. When that order is known and written into "
@@ -138,15 +139,15 @@ fig("retention", 6.3,
 p("One flat PPO network trained on the same sequence lost one or both of its earlier tasks in "
   "every run. In two of three "
   "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third, "
-  "seed 43, kept Unlock (91 of 100) and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
+  "seed 43, ended with Unlock at 91 of 100 and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
   "its budget of 1.5 million steps without passing the acceptance rule. "
   "Two further flat training seeds, 45 and 46, also ended at 0 of 100 on both earlier tasks; the "
   "hierarchy and the recogniser were trained on seeds 42 to 44 only.")
 # [T5, T6, T8, T10]
 
 p("Table 5 gives the full matrix behind Figure 3, together with the run in which the correct "
-  "top-level skill is supplied instead of recognised. Flat PPO's stages were accepted on their "
-  "own stopping layouts, so an accepted stage can score below 90 here (88 for Unlock, seed 42). "
+  "top-level skill is supplied instead of recognised. Where a flat stage was accepted, "
+  "it was accepted on its own stopping layouts, so it can score below 90 on these layouts (88 for Unlock, seed 42). "
   "In seed 43, Unlock fell to 22 while DoorKey was trained and recovered to 91 during the "
   "UnlockPickup stage, in which this seed, unlike the others, found reward (81 of 100 on "
   "UnlockPickup).")
@@ -200,8 +201,9 @@ p("It does so only after the shared opening. The recogniser decides when the doo
   "has finished. How long that takes depends on where the key and door are: on average about 9 "
   "steps in DoorKey (4 to 19; the episode of Figure 4 took 18) and about 19 in Unlock and "
   "UnlockPickup, whose layouts are two rooms wide (Figure 1). In Unlock that opening already completes the task in 98 of 100 episodes, so "
-  "there the decision comes after the work is done. The recogniser also relies on replay: after "
-  "each new task it is retrained on stored observation episodes of all earlier tasks. The "
+  "there the episode ends as the door opens; the recogniser still makes its choice on that last "
+  "observation, which is scored but changes nothing. The recogniser also relies on replay: after "
+  "each new task it is retrained on stored observations from episodes of all earlier tasks. The "
   "Proposal excluded replay; we use it only in the recogniser, while the skills use none "
   "(assumption A7).")
 # [X2, T16, K8]
@@ -245,8 +247,8 @@ p("The difference is not significant, and a reduction of a quarter would probabl
 
 # ------------------------------------------------------------------------------------
 h2("4.5 Partial Result: the Autoencoder Flags What Looks New, Not Every New Task")
-p("The autoencoder recognises a task as new when it looks new, but not when its scenes are part "
-  "of known tasks. An autoencoder [8, 9] is a network trained to reproduce its input; a high "
+p("The autoencoder flagged scenes that look new, but it did not flag Unlock, whose scenes all "
+  "occur in the known tasks. An autoencoder [8, 9] is a network trained to reproduce its input; a high "
   "reconstruction error, here averaged over an episode to give one score, suggests observations unlike the training data. We trained it on two "
   "known tasks and tested whether it flags the third, held out, as new, with a threshold fixed on "
   "known data (mean plus two standard deviations of the score), using two variants: one shared "
@@ -268,7 +270,7 @@ p("Novelty detection failed when Unlock was held out, the one task whose scenes 
   "make the scene new, these flags may be partly correct (100 episodes per "
   "task; range over the two ball positions, the held-out task, seeds and variants). The criterion fixed in advance (AUC at least "
   "0.90, at most 5 % false alarms and at least 80 % of new-task episodes flagged, in every case) "
-  "was not met, so the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo; a new task is announced by the "
+  "was not met, so the novelty score is left unused; a new task is announced by the "
   "user (assumption A4).")
 # [N2, N6, N5, N4]
 

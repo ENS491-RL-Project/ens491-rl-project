@@ -152,8 +152,55 @@ separate from the test layouts (claims X41), what happens below the threshold is
 once" became "trained", the flat result in Section 8 counts all five runs, and three sentences in
 Section 2 were shortened.
 
+## Round 12 (report_v12, 2026-12-19, after the autoencoder and calibrated-threshold edits)
+
+Edits before this round: the autoencoder is "not used / not shown in the demo" instead of "shown"
+(Tables 1 and 3, 3.4, A4, 4.5, glossary), the calibrated recogniser of the demo (threshold 0.5) in
+3.4 and Table 2, and 3.6 shortened so Section 3 ends on page 9. The table of contents is now set at
+10 pt with tighter spacing in the builder, as it was by hand in the course copy, so no blank page
+follows it.
+
+**Findings and main points:** both readers stated the three findings and every section's main point.
+**Not passed:** undefined or unclear terms.
+
+| Reported | Changed |
+|---|---|
+| Calibrated copy: how probabilities are rescaled, which layouts, no per-task counts ("within one episode") (both) | 3.4 says the scores are divided by one constant fitted on layouts kept apart from training and testing, and gives 98 / 100 / 97–98 of 100 against 98 / 100 / 98 (claims K12) |
+| "hand-over row" in the Table B5 lead-in (both) | "the test from hand-over states" |
+| GUI not in the abbreviation list (B) | "graphical interface" in Table 3 |
+| "fresh layouts (50 to 500)" read as a seed range (B); "stored observation episodes" (B) | "50 to 500 per test"; "stored observations from episodes" |
+| "Stable-Baselines3 default" in Table 2 (A) | Removed |
+| Are the 486/500 layouts the ones used to choose the box-picking skill? (A) | No (54000–54499 vs 53000–53499); 4.1 says so (claims X42) |
+| "an accepted stage can score below 90" vs seed 43's DoorKey stage that was not accepted (B) | "Where a flat stage was accepted, …" |
+| Table 6 "third set-up" vs 7.3 "failed under three set-ups" (both) | Table 6: "Third set-up also fails; … admitted by an exception" |
+| 4.5 and Section 5 state the cause of the Unlock miss as fact (A) | Both now state what happened (Unlock, whose scenes all occur in the known tasks, was not flagged); the cause stays "most likely" in 4.5 |
+| "the skills fail in larger rooms" vs 18/50 at 8x8 (A) | "succeed far less often in larger rooms" |
+
+Not changed (judgement or not the writer's call): "Three findings stand" framing; standard PPO
+hyperparameter names in Table 2; decision titles 0008 and 0020 in Table A1; no repository link for the
+claims table; no team roles (Emir's decision); dense cost paragraphs in 4.1 and 4.9.
+
+## Round 13 (report_v13, 2026-12-19)
+
+**Passed.** Both readers stated the three findings and every section's main point. Reader B: "Nothing
+blocks understanding." Reader A: "Everything else is defined"; it listed "hand-coded order", the
+word "scenes", and how the calibrated copy's 97–98 range arises. Both again asked how a recognition
+decision in Unlock is counted when the opening has already finished the task.
+
+| Reported | Changed (after the round, not re-tested) |
+|---|---|
+| Unlock decision after the task is done (both) | 4.3: the episode ends as the door opens; the recogniser still chooses on that last observation, which is scored but changes nothing (checked in `src/task_detection/routing.py`) |
+| Calibrated copy: which layouts, what the range runs over, task success or recognition (both) | 3.4: "100 fresh layouts per task, the system with this recogniser (three training seeds) succeeded in …" |
+| "hand-coded order" (A) | "the order the task requires" |
+| Seed 43 "kept Unlock (91 of 100)" after falling to 22 (A) | "ended with Unlock at 91 of 100" |
+
+Remaining comments are judgements, as in round 11: "Three findings stand" framing, the dense cost
+paragraphs (4.1, 4.9), "added in seconds" in Impact and Conclusion beside the caveat in 4.1, no team
+roles, no repository link, Table B1 lists only the frozen library (skills from the ball and bigger-room
+tests were never frozen), the glossary's shorter acceptance rule.
+
 ## Verdict
 
-All three pass conditions were met in round 11. Comments that remain are judgements, not gaps: there is
+All three pass conditions were met in round 11, and again in round 13 after the late autoencoder and threshold edits. Comments that remain are judgements, not gaps: there is
 no control that gives flat PPO our subgoal rewards, so reuse and subgoals are not separated (said in 4.1),
 and the retention result is close to guaranteed for frozen skills (said in 4.2, as Emir decided).
