@@ -1,6 +1,6 @@
 # Projenin hikâyesi
 
-Bu belge bizim için: beş kişilik takım, Şubat 2026'dan 19 Aralık 2026'ya kadar ne yaptığımızı bir oturuşta anlasın ve sonra da hatırlasın diye. Not verilecek bir rapor değil. Resmî kayıt İngilizce bilgi tabanında ([`docs/kb/`](../kb/README.md)) duruyor. Takıldığın kelime olursa [Sözlük](#9-sözlük) sonda.
+Bu belge bizim için: beş kişilik takım, Şubat 2026'dan 19 Aralık 2026'ya kadar ne yaptığımızı bir oturuşta anlasın ve sonra da hatırlasın diye. Not verilecek bir rapor değil. Resmî kayıt İngilizce bilgi tabanında ([`docs/kb/`](../kb/README.md)) duruyor. Takıldığın kelime olursa [Sözlük](#9-sözlük) sonda. Basılı/PDF hali: [`hikaye.pdf`](hikaye.pdf) (kaynağı [`hikaye.tex`](hikaye.tex), `xelatex hikaye.tex` ile iki kez derlenir).
 
 **İçindekiler:** [1 Tek paragraf](#1-tek-paragrafta-proje) · [2 Büyük resim](#2-büyük-resim) · [3 Zaman çizelgesi](#3-zaman-çizelgesi) · [4 Kavram kavram](#4-kavram-kavram-planladıklarımız-ve-ne-oldukları) · [5 Bir bölüm adım adım](#5-bugünkü-sistem-bir-bölümde-nasıl-çalışır) · [6 Çalışmayanlar](#6-neler-çalışmadı-ve-ne-öğrendik) · [7 Nasıl çalıştık](#7-nasıl-çalıştık) · [8 Sırada ne var](#8-sırada-ne-var) · [9 Sözlük](#9-sözlük) · [10 Nereye bakmalı](#10-nereye-bakmalı)
 
