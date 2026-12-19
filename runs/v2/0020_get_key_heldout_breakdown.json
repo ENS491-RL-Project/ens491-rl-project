@@ -1,0 +1,130 @@
+[
+  {
+    "policy": "historical",
+    "weight_sha256": "bb015221dccae40d8ecbcf67e33f3640b10305e1d601e24c84ff5940111bebe5",
+    "by_env": {
+      "MiniGrid-Unlock-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 7.04,
+        "seed_base": 20000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 176,
+        "wall_seconds": 0.110059
+      },
+      "MiniGrid-DoorKey-6x6-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 4.6,
+        "seed_base": 21000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 115,
+        "wall_seconds": 0.064104
+      }
+    }
+  },
+  {
+    "policy": 42,
+    "weight_sha256": "4c29bbc5e51285a77c4ceeeab28013d4275fc8fd481d24ccefab97e056fc4046",
+    "by_env": {
+      "MiniGrid-Unlock-v0": {
+        "n_episodes": 25,
+        "successes": 19,
+        "success_rate": 0.76,
+        "wilson_lower": 0.5657,
+        "wilson_upper": 0.885,
+        "mean_length": 34.8,
+        "seed_base": 20000,
+        "timeouts": 6,
+        "reselections": 0,
+        "physical_env_steps": 870,
+        "wall_seconds": 0.381426
+      },
+      "MiniGrid-DoorKey-6x6-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 4.56,
+        "seed_base": 21000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 114,
+        "wall_seconds": 0.052755
+      }
+    }
+  },
+  {
+    "policy": 43,
+    "weight_sha256": "eae1d2cb3bba06cc7891fcd64533bb0ff20694adb21f3808fd1d700b32761371",
+    "by_env": {
+      "MiniGrid-Unlock-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 5.84,
+        "seed_base": 20000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 146,
+        "wall_seconds": 0.087322
+      },
+      "MiniGrid-DoorKey-6x6-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 3.84,
+        "seed_base": 21000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 96,
+        "wall_seconds": 0.048125
+      }
+    }
+  },
+  {
+    "policy": 44,
+    "weight_sha256": "242bfe4c645ddab43997cdf65f130f1020bae0df6315e94b8cbd7c00b835bba0",
+    "by_env": {
+      "MiniGrid-Unlock-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 5.32,
+        "seed_base": 20000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 133,
+        "wall_seconds": 0.081537
+      },
+      "MiniGrid-DoorKey-6x6-v0": {
+        "n_episodes": 25,
+        "successes": 25,
+        "success_rate": 1.0,
+        "wilson_lower": 0.8668,
+        "wilson_upper": 1.0,
+        "mean_length": 3.08,
+        "seed_base": 21000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 77,
+        "wall_seconds": 0.045081
+      }
+    }
+  }
+]

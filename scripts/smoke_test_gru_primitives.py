@@ -90,7 +90,7 @@ def smoke_test(name, registry):
                 obs = next_obs
                 steps += 1
 
-                if terminated:
+                if info["subgoal_reached"]:
                     success = True
 
                 if terminated or truncated:

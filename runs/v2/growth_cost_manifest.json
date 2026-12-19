@@ -1,0 +1,140 @@
+[
+  {
+    "arm": "composite_first",
+    "seed": 42,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s42/composite_first/2-1_growth_doorkey_composite/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 13.37,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1337
+      }
+    ]
+  },
+  {
+    "arm": "primitive_first",
+    "seed": 42,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s42/primitive_first/0-4_growth_doorkey_primitive/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 15.09,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1509
+      }
+    ]
+  },
+  {
+    "arm": "composite_first",
+    "seed": 43,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s43/composite_first/2-1_growth_doorkey_composite/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 13.37,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1337
+      }
+    ]
+  },
+  {
+    "arm": "primitive_first",
+    "seed": 43,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s43/primitive_first/0-4_growth_doorkey_primitive/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 16.43,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1643
+      }
+    ]
+  },
+  {
+    "arm": "composite_first",
+    "seed": 44,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s44/composite_first/2-1_growth_doorkey_composite/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 13.37,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1337
+      }
+    ]
+  },
+  {
+    "arm": "primitive_first",
+    "seed": 44,
+    "task": "DoorKey candidate own cost",
+    "solved": true,
+    "run_reports": [
+      "runs/v2/growth_plan_s44/primitive_first/0-4_growth_doorkey_primitive/meta.json"
+    ],
+    "extra_evaluations": [
+      {
+        "n_episodes": 100,
+        "successes": 100,
+        "success_rate": 1.0,
+        "wilson_lower": 0.963,
+        "wilson_upper": 1.0,
+        "mean_length": 14.93,
+        "seed_base": 152000,
+        "timeouts": 0,
+        "reselections": 0,
+        "physical_env_steps": 1493
+      }
+    ]
+  }
+]

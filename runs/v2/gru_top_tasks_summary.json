@@ -1,0 +1,223 @@
+{
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "online_environment_seeds": [
+    99000,
+    99099
+  ],
+  "unique_online_environments_per_task": 100,
+  "shared_environment_seeds_across_training_runs": true,
+  "tasks": [
+    "unlock",
+    "doorkey",
+    "unlockpickup"
+  ],
+  "arms": {
+    "rotation": [
+      {
+        "training_seed": 42,
+        "episode_report": "runs/v2/gru_top_tasks_s42.json",
+        "offline_macro_accuracy": 0.6743434343434344,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.41,
+            "oracle_success_rate": 0.97,
+            "routed_success_rate": 0.42,
+            "unknown_rate": 0.58,
+            "mean_recognition_steps": 21.166666666666668
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 21.0
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.03,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.03,
+            "unknown_rate": 0.45,
+            "mean_recognition_steps": 21.036363636363635
+          }
+        ],
+        "meets_acceptance": false
+      },
+      {
+        "training_seed": 43,
+        "episode_report": "runs/v2/gru_top_tasks_s43.json",
+        "offline_macro_accuracy": 0.6634343434343434,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.01,
+            "oracle_success_rate": 0.97,
+            "routed_success_rate": 0.04,
+            "unknown_rate": 0.96,
+            "mean_recognition_steps": 23.0
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 21.0
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.04,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.04,
+            "unknown_rate": 0.91,
+            "mean_recognition_steps": 21.666666666666668
+          }
+        ],
+        "meets_acceptance": false
+      },
+      {
+        "training_seed": 44,
+        "episode_report": "runs/v2/gru_top_tasks_s44.json",
+        "offline_macro_accuracy": 0.665050505050505,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.0,
+            "oracle_success_rate": 0.97,
+            "routed_success_rate": 0.2,
+            "unknown_rate": 0.77,
+            "mean_recognition_steps": 21.130434782608695
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 21.0
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.21,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.2,
+            "unknown_rate": 0.78,
+            "mean_recognition_steps": 21.09090909090909
+          }
+        ],
+        "meets_acceptance": false
+      }
+    ],
+    "common_unlock": [
+      {
+        "training_seed": 42,
+        "episode_report": "runs/v2/gru_top_tasks_observer_s42.json",
+        "offline_macro_accuracy": 0.9946570829589697,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.96,
+            "oracle_success_rate": 0.98,
+            "routed_success_rate": 0.98,
+            "unknown_rate": 0.02,
+            "mean_recognition_steps": 14.071428571428571
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 8.67
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.97,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.96,
+            "unknown_rate": 0.03,
+            "mean_recognition_steps": 14.742268041237113
+          }
+        ],
+        "meets_acceptance": true
+      },
+      {
+        "training_seed": 43,
+        "episode_report": "runs/v2/gru_top_tasks_observer_s43.json",
+        "offline_macro_accuracy": 0.9991015274034142,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.98,
+            "oracle_success_rate": 0.98,
+            "routed_success_rate": 0.98,
+            "unknown_rate": 0.02,
+            "mean_recognition_steps": 14.071428571428571
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 8.67
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.97,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.96,
+            "unknown_rate": 0.03,
+            "mean_recognition_steps": 14.731958762886597
+          }
+        ],
+        "meets_acceptance": true
+      },
+      {
+        "training_seed": 44,
+        "episode_report": "runs/v2/gru_top_tasks_observer_s44.json",
+        "offline_macro_accuracy": 0.9982030548068285,
+        "tasks": [
+          {
+            "task": "unlock",
+            "classification_accuracy": 0.98,
+            "oracle_success_rate": 0.98,
+            "routed_success_rate": 0.98,
+            "unknown_rate": 0.02,
+            "mean_recognition_steps": 14.071428571428571
+          },
+          {
+            "task": "doorkey",
+            "classification_accuracy": 1.0,
+            "oracle_success_rate": 1.0,
+            "routed_success_rate": 1.0,
+            "unknown_rate": 0.0,
+            "mean_recognition_steps": 8.67
+          },
+          {
+            "task": "unlockpickup",
+            "classification_accuracy": 0.96,
+            "oracle_success_rate": 0.96,
+            "routed_success_rate": 0.95,
+            "unknown_rate": 0.03,
+            "mean_recognition_steps": 14.762886597938145
+          }
+        ],
+        "meets_acceptance": true
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/task_detection/routing.py": "3965095f0341ba8c04102e8e341e686233cb5d9818618a4cbac815a6f8b4c086",
+    "scripts/train_gru_task.py": "2085a924a1dc05581c64d2c48c58e730925af054f60c5adbf707f2023c628bdb",
+    "scripts/collect_gru_top_tasks.py": "dad53d4716f80aedc718d984d989a42413e606b2c21417e41137bf576dac8fa0",
+    "scripts/task_roots.py": "645bfa67987c4eecdc4e16f733e91c03fe38faa7d560bd3d0fff4c27123bec95",
+    "scripts/eval_task_routing.py": "dcfca99f690bd15a2fcce025f2ce72072f0ff1e557dd147d2fe37473e35538b9"
+  }
+}

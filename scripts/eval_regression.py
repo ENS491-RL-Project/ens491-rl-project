@@ -44,12 +44,24 @@ from train_choice_task import (  # noqa: E402
     open_door_tk_spec,
 )
 from h7_nodes import UNLOCKPICKUP, build_unlock_pickup, h7_primitive_specs  # noqa: E402
+from pickup_box_spec3 import spec3  # noqa: E402
 from train_primitives import DOORKEY, UNLOCK, build_node, specs  # noqa: E402
 from train_solve_doorkey import build_t5  # noqa: E402
 from train_unlock_door import build_t3  # noqa: E402
 
 RUNS = REPO / "runs" / "v2"
 N_EVAL = 50
+
+# Every frozen node this sweep must cover. A node that fails to load or is not evaluated is a
+# failure, never a SKIP: its parents would silently drop out of the sweep with it.
+EXPECTED_NODES = frozenset({
+    "{0,1} get_key", "{0,2} open_door", "{0,3} go_to_goal", "{0,4} pickup_box",
+    "{0,6} get_key_yellow", "{0,7} get_key_blue", "{0,8} open_door_tk", "{0,9} drop_held",
+    "{1,1} unlock_door", "{2,1} solve_doorkey", "{2,2} unlock_pickup",
+})
+# Registered without a recorded held-out score (decision 0014 froze it from a fixed-budget final
+# model); every other node must carry one or the comparison is empty.
+NO_RECORD_OK = frozenset({"{0,4} pickup_box"})
 
 
 def primitive(registry, name, spec):
@@ -62,6 +74,7 @@ def main() -> int:
     registry = NodeRegistry(RUNS)
     rows = []
     nodes = {}
+    skipped = []   # (node id or name, error)
 
     # ---- primitives ---------------------------------------------------
     all_specs = dict(specs())
@@ -74,12 +87,19 @@ def main() -> int:
     # so it is not listed (a SKIP line would only be noise).
     h7 = h7_primitive_specs()
     all_specs["drop_held"] = h7["drop_held"]
-    all_specs["pickup_box"] = h7["pickup_box"]
+    # The registered pickup_box is spec 3 (decision 0011); h7["pickup_box"] is spec 2 and
+    # was skipped with SpecMismatch, which also dropped {2,2} unlock_pickup from the sweep.
+    try:
+        all_specs["pickup_box"] = spec3(registry)[0]
+    except Exception as exc:   # spec3 loads the unlock graph; a missing child must not hide the report
+        print(f"SKIP pickup_box (spec 3): {type(exc).__name__}: {exc}")
+        skipped.append(("{0,4} pickup_box", f"{type(exc).__name__}: {exc}"))
     for name, spec in all_specs.items():
         try:
             node, env_ids, hook = primitive(registry, name, spec)
         except Exception as exc:
             print(f"SKIP {name}: {type(exc).__name__}: {exc}")
+            skipped.append((spec["node_id"], f"{type(exc).__name__}: {exc}"))
             continue
         nodes[name] = node
         res = pooled_eval_fn(node, env_ids, hook, n_episodes=N_EVAL,
@@ -110,6 +130,7 @@ def main() -> int:
             load_frozen_composite(node, registry, env_ids[0], hook)
         except Exception as exc:
             print(f"SKIP {node.id}: {type(exc).__name__}: {exc}")
+            skipped.append((node.id, f"{type(exc).__name__}: {exc}"))
             continue
         res = pooled_eval_fn(node, env_ids, hook, n_episodes=N_EVAL,
                              seed_base=heldout_seeds(1)[0],
@@ -139,11 +160,29 @@ def main() -> int:
                     encoding="utf-8")
     print(f"\nwrote {path.relative_to(REPO)}")
 
+    # Coverage: the sweep passes only if every expected node was evaluated and has a reference.
+    covered = {node.id for node, _, _ in rows}
+    missing = sorted(EXPECTED_NODES - covered)
+    unreferenced = sorted(node.id for node, _, rec in rows
+                          if rec is None and node.id not in NO_RECORD_OK)
+    if missing or unreferenced:
+        print("\nREGRESSION FAILED -- incomplete coverage:")
+        for node_id in missing:
+            why = next((e for n, e in skipped if n == node_id), "not evaluated")
+            print(f"  not evaluated: {node_id} ({why})")
+        if missing:
+            print(f"  nodes that did not run (parents of a failed child included): {missing}")
+        for node_id in unreferenced:
+            print(f"  no recorded held-out score: {node_id}")
+    coverage_failed = bool(missing or unreferenced)
+
     if drift:
         print("\nREGRESSION FAILED -- a frozen node's score changed. Frozen weights "
               "cannot change, so this is a bug in the loading path, not drift:")
         for node_id, was, now in drift:
             print(f"  {node_id}: recorded {was:.3f}, now {now:.3f}")
+        return 1
+    if coverage_failed:
         return 1
     print(f"\nREGRESSION PASSED: {len(rows)} frozen nodes reproduce their recorded "
           "scores exactly.")

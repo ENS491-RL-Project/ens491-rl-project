@@ -222,9 +222,16 @@ def randomize_carrying(prob: float = 0.5, type_: str = "key") -> ResetHook:
     Randomizing it makes the policy invariant instead of tying it to one parent.
     """
 
+    if not 0 <= prob <= 1:
+        raise ValueError("prob must be between zero and one")
+
     def fn(env):
         u = env.unwrapped
-        if u.carrying is not None or not u._rand_bool():
+        if u.carrying is not None:
+            return
+        # Preserve seeded layouts used by existing half-probability checkpoints.
+        draw = u._rand_bool() if prob == 0.5 else u.np_random.random() < prob
+        if not draw:
             return
         pos, obj = _find(u, type_)
         if obj is None:
@@ -584,8 +591,8 @@ class SubgoalEnv(gym.Wrapper):
     One primitive node's training MDP.
 
     reward  = 1 - 0.9 * steps / timeout when the node's goal becomes true, else 0
-    terminated = node.goal(s)
-    truncated  = node timeout, or the base env ending without the goal
+    terminated = success, base termination, or exhausted skill budget
+    truncated  = external time limit while the skill can still continue
     """
 
     def __init__(
@@ -644,14 +651,13 @@ class SubgoalEnv(gym.Wrapper):
 
         reached = bool(self.node.goal(self.sv))
         reward = 1.0 - 0.9 * (self.steps / self.node.timeout) if reached else 0.0
-        truncated = (not reached) and (
-            self.steps >= self.node.timeout or env_term or env_trunc
-        )
+        terminated = bool(reached or env_term or self.steps >= self.node.timeout)
+        truncated = bool(env_trunc and not terminated)
 
         info = dict(info)
         info["subgoal_reached"] = reached
         info["subgoal_steps"] = self.steps
-        return self.env.unwrapped.gen_obs(), reward, reached, truncated, info
+        return self.env.unwrapped.gen_obs(), reward, terminated, truncated, info
 
     @property
     def state_view(self) -> StateView:

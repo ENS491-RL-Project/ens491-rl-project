@@ -1,0 +1,66 @@
+{
+  "training_seed": 44,
+  "strategy": "warm-start with accumulated labelled observation replay",
+  "seed_base": 102000,
+  "episodes_per_task": 100,
+  "stages": [
+    {
+      "stage": 1,
+      "checkpoint": "runs/v2/gru/incremental_s44/stage1/gru_seq20_best.pt",
+      "tasks": [
+        {
+          "task": "unlock",
+          "classification_accuracy": 0.96,
+          "routed_success_rate": 0.96,
+          "mean_recognition_steps": 15.0
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "checkpoint": "runs/v2/gru/incremental_s44/stage2/gru_seq20_best.pt",
+      "tasks": [
+        {
+          "task": "unlock",
+          "classification_accuracy": 0.96,
+          "routed_success_rate": 0.96,
+          "mean_recognition_steps": 15.0
+        },
+        {
+          "task": "doorkey",
+          "classification_accuracy": 1.0,
+          "routed_success_rate": 1.0,
+          "mean_recognition_steps": 8.75
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "checkpoint": "runs/v2/gru/incremental_s44/stage3/gru_seq20_best.pt",
+      "tasks": [
+        {
+          "task": "unlock",
+          "classification_accuracy": 0.94,
+          "routed_success_rate": 0.96,
+          "mean_recognition_steps": 15.115789473684211
+        },
+        {
+          "task": "doorkey",
+          "classification_accuracy": 1.0,
+          "routed_success_rate": 1.0,
+          "mean_recognition_steps": 8.75
+        },
+        {
+          "task": "unlockpickup",
+          "classification_accuracy": 0.97,
+          "routed_success_rate": 0.95,
+          "mean_recognition_steps": 16.072164948453608
+        }
+      ]
+    }
+  ],
+  "old_task_identity_change": {
+    "unlock": -0.020000000000000018,
+    "doorkey": 0.0
+  }
+}

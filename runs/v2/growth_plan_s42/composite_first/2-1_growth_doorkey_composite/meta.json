@@ -1,0 +1,129 @@
+{
+  "budget_decisions": 40960,
+  "children": [
+    "{0,1} get_key",
+    "{0,2} open_door",
+    "{0,3} go_to_goal",
+    "{1,1} unlock_door"
+  ],
+  "children_policy_sha256": [
+    "13cf05d37acbd17d0cbd44bd1e217603e81e4bac18ab3b491fabaa10f7be9425",
+    "0382af13e638afd7aac022d1fae49e5767aa2dd3479bce33802fa275e3b781dd",
+    "86f12468340d7ff3d3fc6dd2b8a010eb9fdfbf4ec3dab0d7d68cffb723c27434",
+    "eebcf0219c46b631023ee555347bf6647b098bec3220f36969172f7246e8c9b1"
+  ],
+  "criterion": {
+    "history": [
+      {
+        "mean_length": 27.06,
+        "n_episodes": 50,
+        "physical_env_steps": 1353,
+        "reselections": 0,
+        "seed_base": 10000,
+        "success_rate": 1.0,
+        "successes": 50,
+        "timeouts": 0,
+        "wilson_lower": 0.9287,
+        "wilson_upper": 1.0
+      },
+      {
+        "mean_length": 13.76,
+        "n_episodes": 50,
+        "physical_env_steps": 688,
+        "reselections": 0,
+        "seed_base": 10000,
+        "success_rate": 1.0,
+        "successes": 50,
+        "timeouts": 0,
+        "wilson_lower": 0.9287,
+        "wilson_upper": 1.0
+      }
+    ],
+    "is_stable": true,
+    "min_success_rate": 0.9,
+    "min_wilson_lower": 0.8,
+    "n_consecutive": 2,
+    "streak": 2
+  },
+  "decisions_per_second": 116.1,
+  "decisions_per_update": 512,
+  "decisions_to_stable": 1024,
+  "decisions_trained": 1024,
+  "device": "cpu",
+  "env_ids": [
+    "MiniGrid-DoorKey-6x6-v0"
+  ],
+  "env_steps_children": 611817,
+  "env_steps_own": 33741,
+  "env_steps_per_decision": 32.95,
+  "env_steps_total": 645558,
+  "eval_every": 512,
+  "eval_extra": [],
+  "evaluation_env_steps": 2041,
+  "heldout": {
+    "mean_length": 14.24,
+    "n_episodes": 50,
+    "physical_env_steps": 712,
+    "reselections": 0,
+    "seed_base": 20000,
+    "success_rate": 1.0,
+    "successes": 50,
+    "timeouts": 0,
+    "wilson_lower": 0.9287,
+    "wilson_upper": 1.0
+  },
+  "id": "{2,1} growth_doorkey_composite",
+  "initiation_masking": false,
+  "kind": "composite",
+  "lateral_sources": [],
+  "level_n": 2,
+  "m": 1,
+  "max_decisions": 12,
+  "n": 2,
+  "n_envs": 8,
+  "node_id": "{2,1} growth_doorkey_composite",
+  "normalize_obs": true,
+  "obs_pipeline": "ImgObs+Flatten+ChannelNormalize",
+  "physical_training_env_steps": 33741,
+  "policy_updates": 1,
+  "policy_updates_semantics": "completed_train_calls",
+  "ppo": {
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "n_epochs": 4,
+    "n_steps": 64
+  },
+  "reset_hook": "none",
+  "run_dir": "/Users/mehmetpekpak/ens491-rl-project/runs/training/20261129T184658-7a479a1f7ca046d79ead3066f7341196",
+  "run_id": "20261129T184658-7a479a1f7ca046d79ead3066f7341196",
+  "seed": 42,
+  "spec": {
+    "children": [
+      "b4915e667d7ae4b5",
+      "93d523882d512ba6",
+      "18196cad9cb78356",
+      "5e4108da044c9f99"
+    ],
+    "env_ids": [
+      "MiniGrid-DoorKey-6x6-v0"
+    ],
+    "goal": "agent:on_goal",
+    "id": "{2,1} growth_doorkey_composite",
+    "initiation": "door:locked",
+    "lateral_sources": [],
+    "max_decisions": 12,
+    "normalize_obs": true,
+    "obs_pipeline": "ImgObs+Flatten+ChannelNormalize",
+    "timeout": 360,
+    "train_hook": "none"
+  },
+  "spec_hash": "730cb06b74d6dd5e",
+  "stable": true,
+  "status": "frozen",
+  "timeout": 360,
+  "wall_seconds": 8.8
+}

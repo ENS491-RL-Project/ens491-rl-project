@@ -193,6 +193,11 @@ class Executor:
             frame.ret += (self.gamma ** frame.steps) * r
             frame.steps += 1
 
+    def interrupt(self, sv: StateView) -> None:
+        """Close an active root and its descendants when the lifecycle selects another task."""
+        if self.stack:
+            self._close_from(0, Outcome.INTERRUPTED, sv)
+
     def trace_dicts(self) -> list[dict[str, Any]]:
         return [e.as_dict() for e in self.trace]
 

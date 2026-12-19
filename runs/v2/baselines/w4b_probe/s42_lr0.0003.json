@@ -1,0 +1,21 @@
+{
+  "start_seed": 42,
+  "train_seed": 142,
+  "learning_rate": 0.0003,
+  "budget": 1000000,
+  "stable": false,
+  "steps_trained": 1001472,
+  "stage2_matrix": {
+    "unlock": 0.82,
+    "doorkey": 1.0,
+    "unlockpickup": 0.0,
+    "blocked": 0.0
+  },
+  "after_matrix": {
+    "unlock": 0.0,
+    "doorkey": 0.0,
+    "unlockpickup": 0.0,
+    "blocked": 0.0
+  },
+  "smoke": false
+}

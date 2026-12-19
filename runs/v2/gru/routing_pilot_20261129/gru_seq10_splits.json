@@ -1,0 +1,6608 @@
+{
+  "train": [
+    {
+      "policy": "get_key",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": false
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": false
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": false
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": false
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": false
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": false
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": false
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": false
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": false
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": false
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 92,
+      "seed": 93092,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 84,
+      "seed": 93084,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    }
+  ],
+  "val": [
+    {
+      "policy": "get_key",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 82,
+      "seed": 93082,
+      "success": false
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": false
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": false
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": false
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 24,
+      "seed": 93024,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 29,
+      "seed": 93029,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 11,
+      "seed": 93011,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": false
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 68,
+      "seed": 93068,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 79,
+      "seed": 93079,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 6,
+      "seed": 93006,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 89,
+      "seed": 93089,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": false
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 87,
+      "seed": 93087,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 81,
+      "seed": 93081,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 90,
+      "seed": 93090,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 91,
+      "seed": 93091,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 39,
+      "seed": 93039,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 51,
+      "seed": 93051,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 9,
+      "seed": 93009,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    }
+  ],
+  "test": [
+    {
+      "policy": "get_key",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 35,
+      "seed": 93035,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 12,
+      "seed": 93012,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 66,
+      "seed": 93066,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 36,
+      "seed": 93036,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "get_key",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 61,
+      "seed": 93061,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 99,
+      "seed": 93099,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 49,
+      "seed": 93049,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 22,
+      "seed": 93022,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "open_door",
+      "episode_id": 44,
+      "seed": 93044,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 43,
+      "seed": 93043,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 78,
+      "seed": 93078,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": false
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 7,
+      "seed": 93007,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "go_to_goal",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": false
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 73,
+      "seed": 93073,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": false
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 65,
+      "seed": 93065,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 88,
+      "seed": 93088,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "get_key_yellow",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": false
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 72,
+      "seed": 93072,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 86,
+      "seed": 93086,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 41,
+      "seed": 93041,
+      "success": true
+    },
+    {
+      "policy": "get_key_blue",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 77,
+      "seed": 93077,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 17,
+      "seed": 93017,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 47,
+      "seed": 93047,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 16,
+      "seed": 93016,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 83,
+      "seed": 93083,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 53,
+      "seed": 93053,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "open_door_tk",
+      "episode_id": 3,
+      "seed": 93003,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 19,
+      "seed": 93019,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 20,
+      "seed": 93020,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 31,
+      "seed": 93031,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 50,
+      "seed": 93050,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 93,
+      "seed": 93093,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 62,
+      "seed": 93062,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 26,
+      "seed": 93026,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 42,
+      "seed": 93042,
+      "success": true
+    },
+    {
+      "policy": "drop_held",
+      "episode_id": 70,
+      "seed": 93070,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 33,
+      "seed": 93033,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 67,
+      "seed": 93067,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 58,
+      "seed": 93058,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 94,
+      "seed": 93094,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 40,
+      "seed": 93040,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 52,
+      "seed": 93052,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 38,
+      "seed": 93038,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 0,
+      "seed": 93000,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 56,
+      "seed": 93056,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 28,
+      "seed": 93028,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 63,
+      "seed": 93063,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 69,
+      "seed": 93069,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 32,
+      "seed": 93032,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 80,
+      "seed": 93080,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 34,
+      "seed": 93034,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 30,
+      "seed": 93030,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 57,
+      "seed": 93057,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 97,
+      "seed": 93097,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "unlock_door",
+      "episode_id": 46,
+      "seed": 93046,
+      "success": true
+    },
+    {
+      "policy": "flat_unlock_ppo",
+      "episode_id": 71,
+      "seed": 93071,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 21,
+      "seed": 93021,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 15,
+      "seed": 93015,
+      "success": false
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 59,
+      "seed": 93059,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 18,
+      "seed": 93018,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 8,
+      "seed": 93008,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 14,
+      "seed": 93014,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 37,
+      "seed": 93037,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 4,
+      "seed": 93004,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 1,
+      "seed": 93001,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 13,
+      "seed": 93013,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 85,
+      "seed": 93085,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 76,
+      "seed": 93076,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 5,
+      "seed": 93005,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 96,
+      "seed": 93096,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 54,
+      "seed": 93054,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 98,
+      "seed": 93098,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 48,
+      "seed": 93048,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 95,
+      "seed": 93095,
+      "success": false
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 55,
+      "seed": 93055,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 2,
+      "seed": 93002,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 74,
+      "seed": 93074,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 27,
+      "seed": 93027,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 23,
+      "seed": 93023,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 10,
+      "seed": 93010,
+      "success": true
+    },
+    {
+      "policy": "flat_doorkey_ppo",
+      "episode_id": 64,
+      "seed": 93064,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 75,
+      "seed": 93075,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 45,
+      "seed": 93045,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 25,
+      "seed": 93025,
+      "success": true
+    },
+    {
+      "policy": "solve_doorkey",
+      "episode_id": 60,
+      "seed": 93060,
+      "success": true
+    }
+  ]
+}
