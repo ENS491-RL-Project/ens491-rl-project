@@ -1,0 +1,992 @@
+% Projenin hikâyesi: README.md'nin baskıya uygun PDF hali.
+% Derleme (docs/hikaye klasöründe, iki kez; ikincisi içindekiler için):
+%   xelatex hikaye.tex && xelatex hikaye.tex
+% Gerekenler: XeLaTeX, polyglossia, fontspec, tikz, tcolorbox, tabularx, booktabs, hyperref;
+% fontlar TeX dağıtımıyla gelir (TeX Gyre Heros, DejaVu Sans Mono).
+% İçerik README.md ile aynıdır; birini değiştirirsen ötekini de güncelle.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{turkish}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, Scale=0.86, BoldFont=DejaVuSansMono-Bold]
+
+\usepackage[margin=2.2cm, top=2.4cm, bottom=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, fit, backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx, booktabs, array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{url}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage[font=small, labelformat=empty]{caption}
+\setlength{\emergencystretch}{3em}
+
+\graphicspath{{img/}{../../reports/draft-final/figures/}}
+
+% ---------- renkler ----------
+\definecolor{ana}{HTML}{1F4E79}
+\definecolor{acik}{HTML}{EAF1F8}
+\definecolor{turuncu}{HTML}{C0504D}
+\definecolor{yesil}{HTML}{2E7D32}
+\definecolor{mavi}{HTML}{1565C0}
+\definecolor{mor}{HTML}{6A1B9A}
+\definecolor{gri}{HTML}{616161}
+\definecolor{kirmizi}{HTML}{C62828}
+\definecolor{usta}{HTML}{FBE5D6}
+\definecolor{ustacizgi}{HTML}{A0522D}
+\definecolor{isci}{HTML}{DCE9F5}
+\definecolor{iscicizgi}{HTML}{2E5C8A}
+\definecolor{atolye}{HTML}{F3E5F5}
+
+% ---------- yazı düzeni ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.12}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\titleformat{\section}{\Large\bfseries\color{ana}}{\thesection.}{0.5em}{}[{\color{ana}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{ana}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}[runin]{\bfseries}{}{0em}{}[]
+\titlespacing*{\subsubsection}{0pt}{1.1em}{0.6em}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gri}Projenin hikâyesi}
+\fancyhead[R]{\small\color{gri}ENS 491/492 · Şubat–Aralık 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\DeclareUrlCommand\kod{\urlstyle{tt}}
+\newcommand{\emir}[1]{\textbf{\color{orange!85!black}[EMIR: #1]}}
+\newcommand{\etiket}[1]{\textbf{\color{ana}#1}}
+
+% durum rozetleri
+\newcommand{\rozet}[2]{\tikz[baseline=(r.base)]\node[rounded corners=2pt, fill=#1, text=white,
+  font=\scriptsize\bfseries, inner xsep=3pt, inner ysep=1.6pt](r){#2};}
+\newcommand{\kullanildi}{\rozet{yesil}{KULLANILDI}}
+\newcommand{\degisti}{\rozet{mavi}{DEĞİŞEREK}}
+\newcommand{\denendi}{\rozet{mor}{DENENDİ, BIRAKILDI}}
+\newcommand{\kapsamdisi}{\rozet{gri}{KAPSAM DIŞI}}
+\newcommand{\yapilmadi}{\rozet{kirmizi}{YAPILMADI}}
+
+% kavram başlığı: \kavram{rozet}{başlık}
+\newcommand{\kavram}[2]{\par\vspace{0.9em}\needspace{5\baselineskip}\noindent{\large\bfseries\color{ana}#2}\hfill #1\par\nopagebreak\vspace{0.15em}{\color{ana!30}\hrule}\vspace{0.35em}\nopagebreak}
+
+\newtcolorbox{benzetme}{colback=acik, colframe=acik, boxrule=0pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=4pt, after skip=6pt}
+\newtcolorbox{uyari}{colback=yellow!8, colframe=orange!60, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+\tikzset{
+  kutu/.style={draw=ana, fill=acik, rounded corners=3pt, align=center,
+    font=\small, inner sep=5pt, text width=#1},
+  kutu/.default=4.2cm,
+  ok/.style={-{Stealth[length=2.6mm]}, thick, color=ana!80},
+  ustabasi/.style={draw=ustacizgi, fill=usta, thick, rounded corners=2pt, align=center,
+    font=\small, inner sep=5pt, minimum width=2.9cm},
+  isci/.style={draw=iscicizgi, fill=isci, thick, rounded corners=2pt, align=center,
+    font=\small, inner sep=5pt, minimum width=2.5cm},
+}
+
+\begin{document}
+
+% ======================= kapak =======================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[ana] (current page.north west) rectangle ([yshift=-9cm]current page.north east);
+  \node[anchor=north west, text=white, align=left, text width=16cm]
+    at ([xshift=2.4cm, yshift=-3.2cm]current page.north west)
+    {{\fontsize{34}{40}\selectfont\bfseries Projenin hikâyesi}\\[0.7em]
+     {\Large Şubat – Aralık 2026: ne planladık, ne yaptık, ne öğrendik}};
+\end{tikzpicture}
+\vspace*{8.6cm}
+
+\begin{center}
+\includegraphics[width=\linewidth]{fig0_tasks.png}
+
+\small\itshape Dört görev. Unlock: anahtarı al, kapıyı aç. DoorKey: sonra yeşil kareye yürü.
+UnlockPickup: kapıyı aç, öbür odadaki kutuyu al. BlockedUnlockPickup: aynısı, ama kapının önünde
+bir top var. Açık gri alan, ajanın gördüğü yer.
+\end{center}
+
+\vspace{1.2cm}
+\begin{benzetme}
+Bu belge bizim için: beş kişilik takım, Şubat 2026'dan 19 Aralık 2026'ya kadar ne yaptığımızı bir
+oturuşta anlasın ve sonra da hatırlasın diye. Not verilecek bir rapor değil. Resmî kayıt İngilizce
+bilgi tabanında (\kod{docs/kb/}) duruyor. Takıldığın kelime olursa Sözlük (Bölüm~\ref{sec:sozluk})
+sonda.
+\end{benzetme}
+
+\vfill
+{\small\color{gri} ENS 491/492 · Proje 539 · Kaynak metin: \kod{docs/hikaye/README.md} ·
+Bu PDF: \kod{docs/hikaye/hikaye.tex}}
+\end{titlepage}
+
+\tableofcontents
+\thispagestyle{fancy}
+\newpage
+
+% ======================= 1 =======================
+\section{Tek paragrafta proje}
+
+Öğrendiğini unutmayan, eski becerilerini yeni işlerde yapı taşı olarak kullanan ve önündeki
+işin hangisi olduğunu kendisi anlayan bir ajan istedik. Bugün elimizde dondurulmuş 11 beceriden
+oluşan bir kütüphane var (sekizi bu üç görevde kullanılıyor, üçü bir yan deneyden kaldı); üst
+beceriler alttakileri sırayla çağırarak üç görevi (Unlock, DoorKey, UnlockPickup) yürütüyor.
+Bölüm başında görevin adını ajana söylemiyoruz; bir tanıyıcı ağ, 100 bölümün 96–100'ünde doğru
+görevi buluyor. Yeni görev eklenince eski görevlerin başarısı düşmedi; aynı sırayla eğitilen tek
+bir düz ağ ise her denemede eski görevlerden en az birini kaybetti. Ama alt hedefleri ve hangi
+becerinin hangisini kullanacağını biz elle yazdık; odaya top girince ya da oda büyüyünce sistem
+tökezliyor ve son sınav (final testi) henüz yapılmadı.
+
+Oyun alanımız \textbf{MiniGrid}: küçük kareli odalar. Ajan (kırmızı üçgen) haritanın tamamını
+değil, önündeki 7×7 karelik alanı görür. Dört görev kapaktaki resimde. İlk üçü sistemin bildiği
+görevler; dördüncüsünde takıldık.
+
+% ======================= 2 =======================
+\section{Büyük resim}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm and 6mm]
+  \node[kutu=5cm] (a) {\textbf{Bölüm başlar}\\görevin adı söylenmez};
+  \node[kutu=5cm, below=of a] (b) {\textbf{Ortak açılış}\\\kod{unlock_door} çalışır\\(anahtarı al, kapıyı aç)};
+  \node[kutu=5cm, below=11mm of b] (c) {\textbf{Tanıyıcı (GRU)}\\bu hangi görev?};
+  \node[kutu=3.1cm, below=11mm of c] (f) {\textbf{DoorKey} ise\\\kod{solve_doorkey}};
+  \node[kutu=3.1cm, left=of f] (e) {\textbf{Unlock} ise\\\kod{unlock_door}\\{\footnotesize(açılış işi çoğu\\zaman bitirmiştir)}};
+  \node[kutu=3.1cm, right=of f] (g) {\textbf{UnlockPickup} ise\\\kod{unlock_pickup}};
+  \node[kutu=5cm, below=10mm of f] (h) {\textbf{Dondurulmuş alt beceriler}\\sırayla çalışır};
+  \node[kutu=5cm, below=of h] (i) {\textbf{Hareketler}\\dön, ilerle, al, bırak, aç};
+  \draw[ok] (a) -- (b);
+  \draw[ok] (b) -- node[right, font=\footnotesize, text=gri]{son 20 karede gördükleri} (c);
+  \draw[ok] (c) -- (e); \draw[ok] (c) -- (f); \draw[ok] (c) -- (g);
+  \draw[ok] (e) -- (h); \draw[ok] (f) -- (h); \draw[ok] (g) -- (h);
+  \draw[ok] (h) -- (i);
+
+  % atölye
+  \begin{scope}[every node/.style={draw=mor!70, fill=white, rounded corners=2pt, align=center,
+      font=\footnotesize, text width=3.1cm, inner sep=4pt}]
+    \node (n) at ($(a.east)+(5.3,0)$) {Yeni görevi\\elle tanımlarız};
+    \node[below=6mm of n] (o) {Eksik beceriler\\eğitilir};
+    \node[below=6mm of o] (p) {Sınavı geçen\\dondurulur};
+    \node[below=6mm of p] (q) {Kütüphaneye girer,\\GRU yeniden eğitilir};
+  \end{scope}
+  \draw[ok, mor] (n) -- (o); \draw[ok, mor] (o) -- (p); \draw[ok, mor] (p) -- (q);
+  \begin{scope}[on background layer]
+    \node[fill=atolye, draw=mor!50, rounded corners=4pt, inner sep=7pt, fit=(n)(q),
+      label={[font=\footnotesize\bfseries, text=mor]above:Atölye: kütüphane nasıl büyür}] (k) {};
+  \end{scope}
+  \draw[ok, mor, dashed] (q.south) |- node[pos=0.75, below, font=\footnotesize, text=mor, align=center]
+    {yeni beceri, sonraki görevlerde\\alt beceri olarak seçilebilir} (h.east);
+\end{tikzpicture}
+\caption*{\small Bir bölümde sistem (solda) ve eğitim zamanında kütüphanenin büyümesi (sağda).}
+\end{figure}
+
+\textbf{Resmi okuyalım.} Bir tamirci düşün. Kapıyı çalıyor, içeri girene kadar işin ne olduğunu
+bilmiyor. Önce her evde yaptığı şeyi yapar: kapıyı açar. Bu sırada etrafa bakar (tanıyıcı
+ajanın son 20 karede gördüklerini okur) ve “ha, bu şu iş” der. Sonra o işin ustabaşını çağırır.
+İş Unlock ise, kapıyı açmak işin kendisidir; ustabaşı çağrıldığında genellikle iş çoktan
+bitmiştir. Ustabaşı kendi eliyle iş yapmaz; elindeki işçilerden sıradakini seçer. İşçi işini
+bitirince söz yine ustabaşına döner.
+
+Sağdaki mor kutu ise atölye. Yeni bir iş çıkınca eksik işçiyi yetiştiririz. Sınavdan geçerse
+laminatlarız (bir daha kimse üstüne yazamaz) ve rafa koyarız.
+
+% ======================= 3 =======================
+\section{Zaman çizelgesi}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=-1.05cm]
+  \draw[line width=2pt, ana!40] (0,0) -- (0,7.6);
+  \foreach \y/\renk/\tarih/\yazi in {
+      0/mavi/{Şubat – Nisan}/{Literatür, plan · \textbf{18 Nisan: Proposal}},
+      1.1/mavi/{Mayıs}/{v1 kodu, Progressive Networks · \textbf{24 Mayıs: Progress Report I}},
+      2.2/gri/{Haziran – Eylül}/{Kod neredeyse durdu},
+      3.3/yesil/{Ekim}/{v2: beceri düğümleri, üç katlı DoorKey · \kod{pickup_box} sınavda takıldı},
+      4.4/yesil/{Kasım ortası}/{Bilgi tabanı, UnlockPickup, yan bağlantı deneyi · \textbf{15 Kasım: Progress Report II}},
+      5.5/yesil/{Kasım sonu}/{GRU görev seçiyor; autoencoder ve top deneyleri},
+      6.6/turuncu/{Aralık}/{\textbf{1 Aralık} hoca toplantısı, kapsam küçüldü · unutma testi · demo izleyicisi · Draft Final}} {
+    \fill[\renk] (0,\y) circle (5pt);
+    \node[anchor=east, font=\small\bfseries, text=\renk] at (-0.35,\y) {\tarih};
+    \node[anchor=west, font=\small, text width=11.5cm] at (0.35,\y) {\yazi};
+  }
+  \node[anchor=east, font=\footnotesize\itshape, text=gri] at (-0.35,-0.75) {v1};
+  \node[anchor=east, font=\footnotesize\itshape, text=gri] at (-0.35,7.4) {bugün};
+\end{tikzpicture}
+\caption*{\small Mavi: ilk tasarım (v1) · gri: duraklama · yeşil: yeni tasarım (v2) · turuncu: toparlama.}
+\end{figure}
+
+\etiket{Şubat – Nisan: plan.} Progressive Networks'ün (her görev için ayrı ağ) unutmayı çözeceğine
+inanıyorduk. Üstüne de bu ağları seçen bir “meta-controller” koyacaktık. 18 Nisan'da Proposal'ı
+yazdık. Hoca 7 Nisan'da kat sayısı sınırsız bir hiyerarşiyi öncelik olarak istemişti. 28 Nisan'da
+da “önce hiyerarşi, Progressive Networks sonra kolay eklenir” dedi. Biz ise çok katlı hiyerarşiyi
+“vakit kalırsa” bölümüne koyduk. Bu bize pahalıya patladı.
+
+\etiket{Mayıs: v1.} Bütün modüllerin iskeletini yazıp birbirine bağladık: autoencoder, GRU,
+option'lar, meta-controller, panel. Gerçek eğitim ise yalnızca iki ağ için yapıldı. İlki boş odada
+hemen öğrendi, ikincisi FourRooms adlı dört odalı görevde hiç oturmadı. Öğrendiğimiz: parçaların
+birbirine bağlanması, öğrendikleri anlamına gelmiyor.
+
+\etiket{Haziran – Eylül: duraklama.} Hiyerarşi Progressive Networks'ü, o da FourRooms'u
+bekliyordu. Biri tıkanınca hepsi durdu. \textit{(Kaynaklar burada ayrışıyor: karar kaydı “dört ay
+takıldı”, Progress Report II “yaz arası, kod çalışması yok”, Draft Final “az ilerleme” diyor.)}
+
+\etiket{Ekim: yeniden tasarım (v2).} Tek bir yapı taşında karar kıldık: \textbf{beceri}. Her kat
+aynı parçadan yapılıyor. 1–2 Ekim'de ilk üç katlı hiyerarşi DoorKey'de 50 bölümün 50'sinde hedefe
+ulaştı. Hemen ardından kutu alma becerisi (\kod{pickup_box}) iki ayrı kurulumla sınavda kaldı.
+Öğrendiğimiz: tek bir zor parça bütün takvimi yiyebilir. 6 Ekim'de hocayla bir toplantı daha
+yaptık ama cevaplarını kimse yazmadı: \emir{6 Ekim toplantısında hocanın verdiği cevaplardan hatırlananlar}.
+
+\etiket{Kasım ortası: deney ve kayıt düzeni.} Bilgi tabanını kurduk ve “tartışarak değil,
+deneyerek karar ver” kuralını koyduk. \kod{pickup_box} üçüncü kurulumda, açıkça yazılmış bir
+istisnayla kütüphaneye girdi. Böylece UnlockPickup hiyerarşisi kuruldu. Progressive Networks'ün yan
+bağlantılarını ölçtük, fayda göremedik. 15 Kasım'da Progress Report II'yi verdik.
+
+\etiket{Kasım sonu: yoğun geliştirme.} Tanıyıcı ilk kez gerçekten görev seçmeye başladı.
+Autoencoder sınavını geçemedi. Odaya top koyunca donmuş becerilerin bozulduğunu gördük ve dört
+tamir denemesi de tutmadı.
+
+\etiket{Aralık: kapsamı küçültme.} 1 Aralık'ta hoca, açık araştırma problemlerini çözecek vakit
+kalmadığını söyledi ve çalışan, gösterilebilir bir sistem istedi. Otomatik büyümeyi bıraktık.
+Unutma testini düz ağa karşı yaptık \textit{(commit'ler 7 Aralık, rapor “7–8 Aralık” diyor)}.
+19 Aralık'ta kayıtlı bölümleri oynatan demo izleyicisi ve Draft Final Report hazırdı.
+
+% ======================= 4 =======================
+\newpage
+\section{Kavram kavram: planladıklarımız ve ne oldukları}
+
+İşaretler: \kullanildi{} kullanıldı · \degisti{} değişerek kullanıldı · \denendi{} ·
+\kapsamdisi{} · \yapilmadi{}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} c Y >{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Kavram} & \textbf{Durum} & \textbf{Tek cümlede} & \textbf{Kaynak}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Kavram} & \textbf{Durum} & \textbf{Tek cümlede} & \textbf{Kaynak}\\
+\midrule
+\endhead
+
+\multicolumn{4}{@{}l}{\cellcolor{acik}\textbf{İlk plandan gelenler}}\\
+Progressive Networks: kolonlar & \degisti & Kolonların yerini dondurulmuş beceriler aldı & 0001, 0003\\
+Yan (lateral) bağlantılar & \denendi & Ölçtük, hızlandırmadı & W7, 0013\\
+FourRooms görevi & \denendi & v1 burada tıkandı, müfredattan çıktı & PN-4 notları\\
+Unutma ve dondurma & \kullanildi & Donan beceri değişmez, dolayısıyla unutmaz & 0006, W8\\
+Autoencoder: “bu yeni mi?” & \denendi & Yeni görüneni yakalıyor, tanıdık görünen yeniyi kaçırıyor & 0019\\
+GRU: “bu hangisi?” & \degisti & Görevi tanıyor, ama önce kapının açılması gerekiyor & 0018\\
+Görev adını elle vermek & \kullanildi & Plandaki gibi: önce verdik, sonra kaldırdık & Proposal §3, 0018\\
+Option'lar, “Dynamic Options” & \degisti & Her beceri bir option; liste elle büyüyor & v2 §2, §8\\
+Meta-controller & \degisti & Ayrı parça olmaktan çıktı, üst becerinin kendisi oldu & 0001\\
+Task lifecycle manager & \degisti & İşi üç ayrı parçaya bölündü & v2 §10\\
+Option'lar üzerinde planlama & \yapilmadi & “Vakit kalırsa” hedefiydi, kalmadı & Proposal §3.1.4\\
+Replay (eski veriyi saklamak) & \degisti & Proposal dışlamıştı; sadece tanıyıcıda kullandık & 0022\\
+Arayüz & \degisti & Streamlit paneli yerine kayıt izleyicisi & demo planı\\
+\multicolumn{4}{@{}l}{\cellcolor{acik}\textbf{v2 ile gelenler}}\\
+Beceri düğümü & \kullanildi & Her şeyin yapı taşı & 0001\\
+Ağaç değil, DAG & \kullanildi & Bir beceri birden çok üst beceriye hizmet eder & 0002\\
+Çalışma yığını & \kullanildi & Kimin kimi çağırdığını tutan liste & v2 §4, 0009\\
+Maskeleme & \kullanildi & Gevşek maske asıl, sıkı maske yalnız kontrol & W1b-1\\
+SMDP ve MaskablePPO & \kullanildi & Ustabaşının bir adımı, bir işçinin tüm işi & v2 §5.2, H-6\\
+Kabul sınavı & \kullanildi & 50'de en az 46, iki kez üst üste & 0004\\
+Eğitim sırası & \kullanildi & Sabit ve elle & 0005\\
+Çalışma kipi & \kullanildi & Kararlı kip; zar atma sorusu hâlâ açık & denetim, gözlem\\
+\kod{pickup_box} hikâyesi & \degisti & Sınavda kaldı, istisnayla alındı & 0011, 0014\\
+Renge bakarak seçim & \denendi & Doğru renkteki anahtarı seçmek öğrenilemedi & W3\\
+Otomatik büyüme & \kapsamdisi & Elle tanımlanan görevle denendi, kendiliğinden olanı bırakıldı & 0007, 0021\\
+Alt hedef keşfi & \kapsamdisi & Hedefleri biz yazıyoruz & 0021\\
+Düz PPO kıyasları & \kullanildi & Hafızasız, hafızalı ve sıralı & W4a, W4b\\
+Sınav haritaları (seed setleri) & \kullanildi & Dört ayrı harita seti; sonuncusu hâlâ kapalı & 0015\\
+Bilgi tabanı, graphify, iddia tablosu & \kullanildi & Takımın hafızası & 0008, 0010\\
+\bottomrule
+\end{xltabular}}
+
+{\footnotesize\color{gri} Kaynak sütunu: dört haneli sayılar \kod{docs/kb/decisions/} altındaki
+karar dosyaları; H-, W- ile başlayanlar \kod{docs/plans/} altındaki deney planları ve özetleri.}
+
+\begin{uyari}
+Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kararlı kipte ölçüldü.
+\textit{Geliştirme haritası}: çalışırken baktığımız harita, yani son sınav sorusu değil.
+\textit{Kararlı kip}: ajan her adımda en olası bulduğu hareketi yapar, zar atmaz. 96–99 gibi
+aralıklar, aksi yazılmadıkça, aynı deneyin üç ayrı eğitim tekrarından (seed) en düşük ve en
+yüksek sonuçtur.
+\end{uyari}
+
+\subsection{İlk plandan gelenler}
+
+\kavram{\degisti}{Progressive Networks: kolonlar}
+\begin{benzetme}
+\textbf{Ne demek?} Her yeni göreve ayrı bir ağ (kolon) aç, eskisini dondur. Her ders için yeni
+bir defter açmak gibi: yeni ders eski defterin üstüne yazılmaz.
+\end{benzetme}
+\textbf{Plan:} Sistemin omurgası buydu. \textbf{Ne oldu:} İki kolon eğittik. Boş odadaki kolon
+40.000 adımda oturdu (ortalama ödül 0,958). FourRooms'taki 2 milyon adımda oturmadı (ortalama
+ödül 0,240'ta bitti). Ekim'de kolonların yerine becerileri koyduk. “Ayrı ağ ve dondurma” fikri
+yaşıyor; yalnız artık görev başına değil, beceri başına.
+
+\textbf{Nerede:} \kod{src/continual_learning/}, eski kayıtlar \kod{runs/pn4/}.
+
+\kavram{\denendi}{Yan (lateral) bağlantılar}
+\begin{benzetme}
+\textbf{Ne demek?} Yeni ağın, donmuş eski ağın ara katmanlarını okuyabilmesi. Yeni çırağın eski
+ustanın not defterine bakması gibi.
+\end{benzetme}
+\textbf{Plan:} Kolonlar arasında bilgi böyle taşınacaktı. \textbf{Ne oldu:} \kod{go_to_goal}
+becerisini üç şekilde onar kez eğittik. Sınavı geçmek için gereken ortanca adım sayısı:
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Bağlantısız & 190.464 adım\\
+\kod{open_door}'a bağlı & 178.176 adım\\
+Hiç eğitilmemiş bir ağa bağlı & 184.320 adım\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Yani dolu defterle boş defter arasında ölçülebilir fark çıkmadı.
+
+\textbf{Neden bıraktık:} Deneyin hassasiyetini de hesapladık: bağlantı gerçekten dörtte bir
+hızlandırsaydı, bu deney bunu on tekrardan sekizinde fark ederdi. Daha küçük bir etkiyi
+dışlamıyoruz ve yalnızca bir beceri çiftini denedik.
+
+\textbf{Nerede:} \kod{scripts/train_w7_lateral.py}, \kod{runs/v2/w7/}.
+
+\kavram{\denendi}{FourRooms görevi}
+\textbf{Ne demek?} Dört odalı, uzun yürüyüşlü bir harita. \textbf{Plan:} Boş odadan sonraki ikinci
+görev. \textbf{Ne oldu:} v1 burada tıkandı. Nedenini araştırmak yol haritasında vardı, hiç
+yapılmadı. Yeni müfredat anahtar–kapı–kutu ailesinden, çünkü bu görevlerin ortak alt işleri var ve
+yeniden kullanım ölçülebiliyor. \textit{(Geçme eşiğinde kaynaklar çelişiyor: belgeler 0,85, o
+günkü eğitim kodu 0,75 diyor. Sonucu değiştirmedi; ikisine de uzak kaldık.)}
+
+\kavram{\kullanildi}{Unutma ve dondurma}
+\begin{benzetme}
+\textbf{Ne demek?} Bir ağı yeni işe eğitince eski işi silinebilir: aynı tahtaya yeni dersi
+yazınca eski ders gider. Buna \textit{catastrophic forgetting} deniyor. Cevabımız laminatlamak:
+beceri sınavı geçince ağırlıkları kilitlenir. Çalışmaya devam eder, değişmez.
+\end{benzetme}
+\textbf{Plan:} Proposal'ın birinci hedefi. \textbf{Ne oldu:} Uygulandı; kolon yerine beceri
+donduruyoruz.
+
+\textbf{Sonuç:} Üç görev sırayla eklendi. Sistemimiz her aşamada Unlock'ta 100'de 98, DoorKey'de
+100'de 100 yaptı. Aynı sırayla eğitilen tek düz ağ ise beş denemenin beşinde de DoorKey'de 0'a,
+dördünde Unlock'ta 0'a indi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig2_retention.png}
+\caption*{\small\itshape Sol: Unlock, sağ: DoorKey. Yatay eksen, hangi görev eklendikten sonra
+ölçtüğümüz; dikey eksen, 100 haritadaki başarı. Mavi düz çizgi biz, turuncu kesik çizgi düz ağ.
+Üç işaret üç ayrı eğitim denemesi (düz ağın beş denemesinden üçü çizili). DoorKey henüz
+öğretilmediği için “after Unlock” sütununda DoorKey noktası yok. 43 numaralı düz ağ Unlock'ta
+22'ye düşüp sonra 91'e çıktı: UnlockPickup aşamasında ödül bulabilen tek deneme oydu, ama bu
+sırada DoorKey'i kaybetti. Etiketler rapordan geldiği için İngilizce.}
+\end{figure}
+
+\textbf{Dürüst not:} Donmuş beceri zaten unutamaz, tasarımımız böyle. Burada asıl ölçtüğümüz,
+tanıyıcı dahil bütün sistemin ayakta kalması.
+
+\textbf{Nerede:} \kod{src/skills/node.py}, \kod{runs/v2/w8_w4b_common_map.json}.
+
+\kavram{\denendi}{Autoencoder: “bu yeni mi?”}
+\begin{benzetme}
+\textbf{Ne demek?} Gördüğü sahneyi yeniden çizmeye çalışan bir ağ. Tanıdık sahneyi iyi çizer,
+yabancı sahnede hata yapar. Hata büyükse “bu yeni” deriz.
+\end{benzetme}
+\textbf{Plan:} Yeni görevi bu fark edecek, öğrenmeyi bu başlatacaktı. \textbf{Ne oldu:} Üç
+görevden birini eğitimde sakladık, sonra “bunu yeni diye işaretliyor mu?” diye baktık. Notu AUC
+ile verdik: 1 kusursuz, 0,5 yazı tura. İki kurulum denedik: bilinen her göreve ayrı bir
+autoencoder, ya da hepsi için tek ortak autoencoder.
+
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Saklanan görev & Görev başına autoencoder & Ortak autoencoder\\
+\midrule
+DoorKey & 0,99 & 0,99\\
+Unlock & 0,06–0,18 (tersine çalışıyor) & 0,53 (yazı tura)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Neden böyle:} Unlock'un bütün sahneleri öbür görevlerin içinde zaten var. Okuduğun bir
+kitabın tek bölümünü ayrıca basıp “bu yeni mi?” diye sormak gibi; tanıdık geliyor. En olası
+açıklama bu, ayrıca sınamadık. Önceden koyduğumuz ölçüt karşılanmadı, o yüzden hiçbir şeyi
+başlatmasına izin vermiyoruz. Yeni görevi biz haber veriyoruz.
+
+\textit{(Küçük çelişki: Draft Final “yenilik skoru gösterilir” diyor. Demo izleyicisinde böyle bir
+gösterge yok, yalnız eski Streamlit panelinde var.)}
+
+\textbf{Nerede:} \kod{src/task_detection/autoencoder.py}, \kod{novelty.py},
+\kod{runs/v2/ae_plan_gate.json}.
+
+\kavram{\degisti}{GRU: “bu hangisi?”}
+\begin{benzetme}
+\textbf{Ne demek?} Son gözlemleri sırayla okuyup “bu şu görev” diyen küçük bir ağ. Baştaki
+tamircimiz bu: önce kapıyı açar, sonra işin ne olduğuna karar verir.
+\end{benzetme}
+\textbf{Plan:} Yalnızca gözlem dizisine bakarak görevi tanımak. \textbf{Ne oldu:} İlk denemede
+tanıyıcıya alt becerilerin adlarını öğrettik. Unlock bölümü de anahtar almakla başladığı için “bu
+anahtar alma” deyip geçti. Görev doğru verilince 1,00 olan Unlock başarısı, görevi tanıyıcı
+seçince 0,16 çıktı.
+
+İki şeyi birlikte değiştirdik. Artık etiketler yalnızca üç ana görev. Karar da ortak açılış
+(\kod{unlock_door}) bittikten sonra veriliyor.
+
+\textbf{Ortak açılış şart mı?} Bu üç görevde evet. Unlock ile UnlockPickup'ın bazı haritaları
+kapı açılana kadar birebir aynı görünüyor. Ajan sadece olduğu yerde dönünce Unlock'u en fazla
+\%41, UnlockPickup'ı en fazla \%21 tanıdı.
+
+\textbf{Sonuç:} Üç görev eklendikten sonra 100 bölümde doğru tanıma: Unlock 96–99, DoorKey 100,
+UnlockPickup 97–100. İki uyarı var:
+\begin{itemize}
+\item Unlock'ta ortak açılış, 100 bölümün 98'inde işi zaten bitiriyor. Yani karar, iş bittikten
+sonra geliyor.
+\item Görev bölümün ortasında değişirse sistem bunu güvenilir biçimde anlamıyor (adımların
+\%47–57'sinde doğru). Bu özellik kapalı.
+\end{itemize}
+
+\textbf{Nerede:} \kod{src/task_detection/gru_identifier.py}, \kod{routing.py}.
+
+\kavram{\kullanildi}{Görev adını elle vermek}
+\textbf{Ne demek?} Ajana “şu an DoorKey'desin” demek. Bisikletin yan tekerlekleri.
+\textbf{Plan:} İlk aşamada ver, sonra kaldır. \textbf{Ne oldu:} 29 Kasım'a kadar en üst beceriyi
+elle verdik. Şimdi üç bilinen görevde tanıyıcı seçiyor. Elle verme yalnız kıyas için duruyor:
+eski görevlerde ikisi arasındaki fark 0 puan çıktı.
+
+\kavram{\degisti}{Option'lar ve “Dynamic Options”}
+\begin{benzetme}
+\textbf{Ne demek?} Option, başı ve sonu belli, çok adımlı bir hareket: “kapıya git” gibi. Birine
+tek tek adım değil, iş söylersin. “Dynamic” kısmı, her öğrenilen görevle listenin uzaması.
+\end{benzetme}
+\textbf{Plan:} Her donmuş kolon bir option olacaktı. \textbf{Ne oldu:} Her donmuş beceri bir
+option. Liste uzuyor, ama kendiliğinden değil: yeni işi ve parçalarını biz tanımlıyoruz. Var olan
+bir üst becerinin seçenekleri sonradan değişmiyor; yeni iş için yeni bir üst beceri açılıyor.
+
+\textbf{Sonuç:} Bir kere öğrenilen \kod{unlock_door}, hem DoorKey'de hem UnlockPickup'ta hiç
+değişmeden kullanılıyor. \textbf{Nerede:} \kod{src/skills/node.py}.
+
+\kavram{\degisti}{Meta-controller}
+\textbf{Ne demek?} Hangi option'ın çalışacağını seçen patron. \textbf{Plan:} Ayrı bir modül.
+\textbf{Ne oldu:} v1'deki patron hiç öğrenmiyordu; rastgelelik kapatılınca hep ilk seçeneği
+alıyordu. v2'de ayrı bir patron yok. Üst becerinin kendi ağı zaten “sıradaki kim?” sorusunu
+cevaplıyor. Ustabaşı da kadrolu bir eleman oldu; daha üst bir ustabaşı onu da çağırabiliyor.
+
+\textbf{Neden:} Seçenek listesi sürekli büyüyen tek bir patronu standart yöntemle eğitmek mümkün
+değildi. \textbf{Nerede:} eskisi \kod{src/options/meta_controller.py}, yenisi \kod{src/skills/}.
+
+\kavram{\degisti}{Task lifecycle manager}
+\textbf{Ne demek?} v1'de autoencoder, GRU, seçim ve hareketi sırayla yöneten orkestra şefi.
+\textbf{Plan:} Bütün modülleri birbirine bağlamak. \textbf{Ne oldu:} v1 hali tek katlıydı,
+üstelik GRU'nun cevabını hesaplayıp hiç kullanmıyordu. İşini üçe böldük:
+\begin{itemize}
+\item beceriyi çalıştıran: \kod{src/skills/executor.py}
+\item görevi seçen: \kod{src/task_detection/routing.py}
+\item “tanımla → eğit → dondur → kaydet” akışını yürüten: \kod{src/training/lifecycle.py}
+\end{itemize}
+
+\kavram{\yapilmadi}{Option'lar üzerinde planlama}
+\textbf{Ne demek?} Harekete geçmeden önce “önce şu, sonra bu” diye kafada plan kurmak.
+\textbf{Plan:} Proposal'da bile “vakit kalırsa” hedefiydi. \textbf{Ne oldu:} Başlanmadı;
+çekirdek sistem bütün vakti aldı. Gelecek iş listesinde.
+
+\kavram{\degisti}{Replay}
+\begin{benzetme}
+\textbf{Ne demek?} Eski görevlerin verisini saklayıp yeni eğitime karıştırmak. Eski sınav
+kâğıtlarını ara ara yeniden çözmek gibi.
+\end{benzetme}
+\textbf{Plan:} Proposal bunu açıkça dışladı. \textbf{Ne oldu:} Becerilerde hiç yok. Tanıyıcıyı ise
+her yeni görevden sonra, eski görevlerin bütün kayıtlarıyla yeniden eğitiyoruz. Bu Proposal'dan bir
+sapma ve raporda öyle yazıyor.
+
+\textbf{Neden:} Kayıtları azaltınca tanıma bozuldu. Görev başına 100 eski bölüm saklayınca
+Unlock'u doğru tanıma oranı 0,64–0,90'a, 25 bölümle 0,30–0,54'e düştü. Hepsi saklanınca
+0,97–0,99. \textbf{Nerede:} \kod{scripts/run_gru_incremental.py}.
+
+\kavram{\degisti}{Arayüz: Streamlit panelinden izleyiciye}
+\textbf{Ne demek?} Ajanın o an ne düşündüğünü gösteren ekran. \textbf{Plan:} Canlı bir Streamlit
+paneli. \textbf{Ne oldu:} Panel Mayıs'ta yapıldı, ama uydurma veriyle çalışıyordu. Sonradan gerçek
+sistemi oynatan bir canlı kip eklendi; açılıştaki demo kipi hâlâ v1 kavramlarını gösteriyor.
+Aralık'ta bunun yerine, kayıtlı bölümleri adım adım oynatan bir izleyici yaptık. Maç özeti gibi:
+canlı değil, ama istediğin karede durdurabiliyorsun.
+
+\textbf{Sonuç:} Dört sahne: tam sistem, tam derinlik, eski görevleri koruma, nerede başarısız. Çift
+tıklayınca açılıyor, kurulum istemiyor. \textbf{Nerede:} \kod{demo/viewer/index.html}; eski panel
+\kod{src/gui/app.py}.
+
+\subsection{v2 ile gelenler}
+
+Bunlar Proposal'da ya hiç yoktu ya da açık bırakılmıştı. Planı Ekim'deki v2 tasarımı koydu.
+
+\kavram{\kullanildi}{Beceri düğümü}
+\begin{benzetme}
+\textbf{Ne demek?} Bitiş çizgisi belli, küçük bir öğrenilmiş rutin. Her birinin beş bilgisi var:
+nerede başlayabilir, ne olunca bitti sayılır, en çok kaç adım sürebilir, davranışı (ağı) ve varsa
+kullanabileceği alt beceriler.
+\end{benzetme}
+Alt becerisi olmayan \textbf{temel beceri}dir (işçi): doğrudan hareket seçer. Alt becerisi olan
+\textbf{üst beceri}dir (ustabaşı): sıradaki beceriyi seçer.
+
+\textbf{Neden geldi:} v1'de her kat farklı bir parçadan yapılıyordu ve katların nasıl açılacağı
+belirsizdi. Artık tek parça var, kat sayısı serbest. \textbf{Sonuç:} 11 donmuş beceri. Sekizi üç
+görevde kullanılıyor, üçü aşağıdaki renk deneyinden kaldı. \textbf{Nerede:} \kod{src/skills/node.py};
+donmuş olanlar \kod{runs/v2/} altında, adlarıyla (örnek: \kod{runs/v2/1-1_unlock_door/}).
+
+\kavram{\kullanildi}{Ağaç değil, DAG}
+\begin{benzetme}
+\textbf{Ne demek?} Ağaçta herkesin tek patronu olur. DAG'da (döngüsüz grafik) aynı usta iki
+şantiyede çalışabilir. Tek yasak: kimse dönüp dolaşıp kendini çağıramaz.
+\end{benzetme}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[font=\footnotesize, text=gri, anchor=east] at (-0.6,4) {2. kat};
+  \node[font=\footnotesize, text=gri, anchor=east] at (-0.6,2) {1. kat};
+  \node[font=\footnotesize, text=gri, anchor=east] at (-0.6,0) {temel};
+  \node[ustabasi] (sd) at (2.6,4) {\kod{solve_doorkey}\\{\footnotesize DoorKey görevi}};
+  \node[ustabasi] (up) at (9.6,4) {\kod{unlock_pickup}\\{\footnotesize UnlockPickup görevi}};
+  \node[ustabasi] (ud) at (4.6,2) {\kod{unlock_door}\\{\footnotesize Unlock görevi}};
+  \node[isci] (gk) at (1.0,0) {\kod{get_key}\\{\footnotesize anahtarı al}};
+  \node[isci] (od) at (3.9,0) {\kod{open_door}\\{\footnotesize kapıyı aç}};
+  \node[isci] (gg) at (6.8,0) {\kod{go_to_goal}\\{\footnotesize yeşile yürü}};
+  \node[isci] (dh) at (9.7,0) {\kod{drop_held}\\{\footnotesize elindekini bırak}};
+  \node[isci] (pb) at (12.6,0) {\kod{pickup_box}\\{\footnotesize kutuyu al}};
+  \draw[ok] (sd) -- (ud); \draw[ok] (sd) -- (gg);
+  \draw[ok, ustacizgi, very thick] (up) -- (ud);
+  \draw[ok] (up) -- (dh); \draw[ok] (up) -- (pb);
+  \draw[ok] (ud) -- (gk); \draw[ok] (ud) -- (od);
+\end{tikzpicture}
+\caption*{\small\itshape Üç görevin kullandığı sekiz beceri (kalan üçü renk deneyinden). Turuncu:
+üst beceri (ustabaşı), mavi: temel beceri (işçi). Ok “çağırabilir” demek. \kod{unlock_door}'a iki
+ok geliyor: projenin yeniden kullanım fikri tam burada.}
+\end{figure}
+
+\textbf{Nereden çıktı:} Fikir eski: Nisan sonunda aynı becerinin birden çok üst beceriye
+yarayacağını fark ettik. Ama v1'de kurulmadı; tasarıma Ekim'deki v2 ile girdi. Hocanın bu konudaki
+onayı kayıtlı değil: \emir{hoca DAG fikrini onayladı mı?}
+
+\textbf{Nerede:} \kod{src/skills/node.py}, \kod{registry.py}.
+
+\kavram{\kullanildi}{Çalışma yığını}
+\begin{benzetme}
+\textbf{Ne demek?} “Şu an kim kimin adına çalışıyor?” listesi. Örnek: DoorKey ustabaşı → kapı
+açma ustabaşı → anahtar işçisi. Her adımda yukarıdan aşağı bakılır. Hedefine ulaşan ya da süresi
+dolan, altındakilerle birlikte listeden çıkar ve söz bir üsttekine döner.
+\end{benzetme}
+Ustabaşı, başarısız işçiyi sonsuza kadar çağırmasın diye her üst becerinin sınırlı sayıda seçim
+hakkı var. \textbf{Sonuç:} En derin yığınımız üç katlı. Tasarım sınır koymuyor, ama gerçek görevde
+dördüncü katı denemedik. \textbf{Nerede:} \kod{src/skills/executor.py}.
+
+\kavram{\kullanildi}{Maskeleme}
+\begin{benzetme}
+\textbf{Ne demek?} Menüde o an seçilemeyecek yemeklerin üstünü çizmek.
+\end{benzetme}
+İki türü var:
+\begin{itemize}
+\item \textbf{Gevşek maske (goal-only; asıl kullandığımız):} Yalnızca hedefi zaten gerçekleşmiş
+olanlar çizilir. Anahtar elindeyse “anahtarı al” çizilir. Ama anahtar yokken “kapıyı aç” menüde
+kalır; bunun boşa gideceğini ustabaşı kendisi öğrenir.
+\item \textbf{Sıkı maske (strict; yalnızca kontrol deneyi):} O an başlaması mümkün olmayanlar da
+çizilir. Bizim görevlerde menüde tek seçenek kalır, yani sırayı biz söylemiş oluruz.
+\end{itemize}
+
+\textbf{Sonuç (UnlockPickup):}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Maske} & \textbf{Öğrenen seçici} & \textbf{Rastgele seçici}\\
+\midrule
+Gevşek (500 yeni harita) & 486 başarı, ortalama 31 adım & 359–375 başarı, 139–148 adım\\
+Gevşek (50 ayrılmış harita) & 49 başarı & 35–40 başarı\\
+Sıkı (50 ayrılmış harita) & 49 başarı & 49 başarı\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Yani sırayı maske veriyorsa öğrenmenin katkısı yok; rastgele seçen de aynı notu alıyor. Öğrenme,
+sıra verilmediğinde işe yarıyor.
+
+\textbf{Nerede:} \kod{src/skills/executor.py}, \kod{src/envs/option_env.py}.
+
+\kavram{\kullanildi}{SMDP ve MaskablePPO}
+\begin{benzetme}
+\textbf{Ne demek?} PPO, deneme yanılmayla öğrenen standart algoritma. İşçi için bir adım, bir
+hareket. Ustabaşı için bir adım ise bir işçinin baştan sona bütün işi: saniyeleri değil, işleri
+sayar. Adımları farklı sürelerde biten bu kurguya SMDP deniyor. MaskablePPO da üstü çizili
+seçeneklere dokunmayan PPO.
+\end{benzetme}
+\textbf{Ödül:} Her beceri kendi bitiş çizgisinden ödül alır:
+\[
+\text{ödül} = \begin{cases} 1 - 0{,}9 \times \dfrac{\text{kullanılan adım}}{\text{süre sınırı}} & \text{başarırsa}\\[1ex] 0 & \text{başaramazsa}\end{cases}
+\]
+Yani hızlı bitirirse daha çok. Oyunun kendi ödülü kullanılmaz. \textbf{Sonuç:} Ekim'deki asıl
+eğitimde DoorKey ustabaşı, işçileri hazırken yaklaşık 49–56 bin oyun adımında öğrendi.
+\textbf{Nerede:} \kod{src/envs/option_env.py}, \kod{src/training/node_trainer.py}.
+
+\kavram{\kullanildi}{Kabul sınavı}
+\begin{benzetme}
+\textbf{Ne demek?} Ehliyet sınavı. Beceri hep aynı 50 haritada denenir ve en az 46'sını başarması
+gerekir. Bunu iki kez üst üste yapmalı; iki sınav arasında en az bir kez daha eğitilmiş olmalı.
+Geçen \textbf{STABLE} olur, sonra dondurulur (\textbf{FROZEN}).
+\end{benzetme}
+46 nereden geliyor? 45/50 de \%90 eder, ama yalnızca \%90 yetmiyor; bir de şansa karşı emniyet
+payı istiyoruz: “50 denemeye bakınca gerçek başarının \%80'in altında olması pek olası değil”
+diyebilmek. Bu hesabın adı Wilson alt sınırı. \textbf{Neden değişti:} v1 ortalama ödüle
+bakıyordu; o sayı yolun uzunluğuna göre oynuyordu.
+
+\textbf{Dikkat:} Sınavı geçmek kusursuzluk değil. Renk deneyi için eğitilen mavi anahtar becerisi
+(aşağıda, “Renge bakarak seçim”) sınavı geçti, başka 50 haritada 43 yaptı. \textbf{Nerede:}
+\kod{src/training/evaluation.py}.
+
+\kavram{\kullanildi}{Eğitim sırası}
+\textbf{Ne demek?} Önce harfler, sonra kelimeler, sonra cümleler; yani önce işçiler, sonra
+ustabaşları. \textbf{Ne oldu:} Sırayı, hedefleri ve kimin kimi kullanacağını biz yazıyoruz;
+eğitme, sınama ve dondurma otomatik. \textbf{Neden elle:} “Beceriler birleşiyor mu?” ile “ajan ne
+zaman büyüyeceğini biliyor mu?” sorularını ayırmak için. Birincisine baktık, ikincisi kapsam
+dışına çıktı. \textbf{Nerede:} \kod{scripts/train_*.py}.
+
+\kavram{\kullanildi}{Çalışma kipi: kararlı mı, zar atarak mı?}
+\begin{benzetme}
+\textbf{Ne demek?} Ağ her adımda hareketlere olasılık verir. \textbf{Kararlı kip} hep en olasıyı
+seçer. \textbf{Zar atan kip} olasılığa göre çeker.
+\end{benzetme}
+\textbf{Sorun:} Hafızası olmayan kararlı bir ajan kısır döngüye girebilir: sola dön, sağa dön,
+sola dön… Kapıda “önce siz buyurun” diye kilitlenen iki insan gibi. Ekim denetiminde donmuş
+becerilerin 39 kararlı başarısızlığının 39'u da böyle bir tekrardı. Kasım'da üç ana görevin en üst
+becerilerini 1.500 bölümde izledik: 13 başarısızlığın 13'ü döngüydü, 12'si \kod{get_key}'de.
+
+\textbf{Ne yaptık:} Bütün sistem kararlı kipte çalışıyor. Zar atmaya geçip geçmemek hâlâ açık bir
+soru. İki kipin sayılarını birbiriyle kıyaslamıyoruz. \textbf{Nerede:} \kod{src/skills/executor.py},
+\kod{runs/v2/execution_mode_audit.json}.
+
+\kavram{\degisti}{\kod{pickup_box} hikâyesi}
+İş basit görünüyor: kapı açıldı, öbür odaya geç, kutuyu al. Haftalarca süren belamız bu oldu.
+Her denemede becerinin \textit{kurulumunu}, yani tarifini değiştirdik: nereden başlar, hedefi ne,
+ne kadar süresi var.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Birinci kurulum:} Beceri hem kapıdan geçecek, hem anahtarı bırakacak, hem kutuyu
+alacaktı. 600 bin adımda oturmadı (başarı 0,24–0,40).
+\item \textbf{İkinci kurulum:} “Anahtarı bırak” işini ayırdık. O \kod{drop_held} oldu ve 30 bin
+adımda öğrendi. \kod{pickup_box} ise 1 milyon adımda yine kaldı (0,64–0,70).
+\item \textbf{Teşhis:} Az önce yere bırakılan anahtar işi bozuyordu. İkinci kurulumla eğitilen on
+modelden dördü kendimize koyduğumuz testte devir noktasında kalmıştı. Aynı denemelerde anahtarı
+haritadan silince bu dört modelin başarısı 0,88'den 0,985'e çıktı (zar atan kipte).
+\item \textbf{Üçüncü kurulum:} Eğitimin yarısını gerçek devir anından başlattık: kapı yeni
+açılmış, anahtar yeni bırakılmış. Bayrak koşucusunu, bayrağı eline aldığı noktadan çalıştırmak
+gibi. Bu kez kendimize ayrı bir test koymuştuk (zar atan kipte, 500 harita). On eğitimin yedisi
+geçti; kurulumu başarılı saymak için tam yedi gerekiyordu.
+\item \textbf{İstisna:} Normal kabul sınavını yine hiçbiri geçmedi. Yeni bir kural yazdık: o ayrı
+testi geçen ve üst becerisinin işi devrettiği noktadan kararlı kipte de çok iyi olan bir model,
+\textbf{yalnızca o üst beceri için} dondurulabilir. 500 haritanın 488'inde önceki beceriler işi
+devir noktasına kadar getirebildi; seçtiğimiz model bu 488'in 485'inde kutuyu aldı. Bu sayıyla
+modeli seçtik, yani bağımsız bir not değil.
+\end{enumerate}
+
+\begin{uyari}
+\textbf{Sonuç:} UnlockPickup hiyerarşisi 50 ayrılmış haritanın 49'unda başardı; 3 milyon adım
+eğitilen düz ağ 50'de 0. Üç dipnot: bizim tarafta elle yazılmış alt hedefler var, üç eğitim aynı
+davranışı verdiği için bu tek sonuç sayılır ve içinde istisnayla giren bir beceri var.
+\kod{pickup_box}'ı bulana kadar toplam yaklaşık 28,5 milyon adım harcadık.
+\end{uyari}
+
+\textbf{Nerede:} \kod{scripts/pickup_box_spec3.py}, \kod{runs/v2/0-4_pickup_box/}.
+
+\kavram{\denendi}{Renge bakarak seçim}
+\textbf{Ne demek?} Odada iki anahtar var, kapının rengine uyanı almak gerek. Sırayı ezberlemek
+yetmez, bakıp karar vermek lazım. \textbf{Ne oldu:} Yanlış anahtarı alınca geri dönüp
+değiştiremeyeceği bir deney kurduk. Bu deneyde ilk seçim 0,49–0,55 oranında doğru çıktı; yazı
+turadan farksız. Nedenini bilmiyoruz. \textbf{Anlamı:} Üst becerilerimizin \textbf{sırayı}
+bulduğunu gösterdik, \textbf{sahneye bakıp seçtiğini} gösteremedik. \textbf{Nerede:}
+\kod{scripts/train_choice_task.py}.
+
+\kavram{\kapsamdisi}{Otomatik büyüme}
+\textbf{Ne demek?} Ajanın “bu iş için yeni beceri lazım” deyip kendini büyütmesi.
+\textbf{Plan:} Baştan beri hedefti; Ekim sonunda da “bu dönemin işi” demiştik. \textbf{Ne oldu:}
+Akışı kurduk, ama düğmeye basan hep bizdik. DoorKey'i elle tanımlayıp iki yolu denedik. Hazır dört
+becerinin üstüne yeni bir ustabaşı 34–47 bin adımda yetişti (Kasım sonundaki ayrı bir deney: bu
+ustabaşı \kod{unlock_door}'u değil, dört alt beceriyi doğrudan seçebiliyordu; yukarıdaki 49–56
+binle doğrudan kıyaslanmaz). Aynı işi sıfırdan tek beceriyle öğrenmek 300–480 bin adım tuttu. İki
+yol da 100'de 100 yaptı. Ama o dört becerinin 612 bin adımlık eğitim maliyeti ilk sayıda yok.
+
+\textbf{Neden bıraktık:} Düğmeye basacak autoencoder sınavda kaldı; 1 Aralık'ta da hoca kapsamı
+daralttı. \textbf{Nerede:} \kod{src/training/lifecycle.py}.
+
+\kavram{\kapsamdisi}{Alt hedef keşfi}
+\textbf{Ne demek?} “Anahtarı almak faydalı bir ara hedef” bilgisini ajanın kendisinin bulması.
+\textbf{Ne oldu:} Yapmadık. Alt hedefleri biz yazıyoruz ve raporda bunu varsayım olarak
+söylüyoruz. Literatürde başlı başına bir araştırma alanı; hoca da bunun için vakit olmadığını
+söyledi.
+
+\kavram{\kullanildi}{Düz PPO kıyasları}
+\textbf{Ne demek?} “Bunca zahmete gerek var mıydı?” sorusunu sormanın yolu: hiyerarşisiz tek bir
+ağı (“düz ağ”) aynı işe eğitmek. Üç çeşidini denedik.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{4.5cm} Y p{2cm}@{}}
+\toprule
+\textbf{Kıyas} & \textbf{Sonuç} & \textbf{Kaynak}\\
+\midrule
+Her göreve ayrı düz ağ & Unlock ve DoorKey'i öğrendi. UnlockPickup'ta 3 milyon adım sonunda 50'de 0 & H-7, H-6\\
+Hafızalı düz ağ (LSTM) & UnlockPickup'ta yine 50'de 0; DoorKey'i öğrendi ama daha yavaş & W4a\\
+Görevleri sırayla öğrenen tek düz ağ & Yeni görev gelince eskilerden en az birini kaybetti & W4b\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Hiyerarşi daha mı ucuz?} Unlock ve DoorKey'i birlikte sayınca hayır: biz 0,56–0,77, düz
+ağ 0,65–0,90 milyon adım; aralıklar iç içe. UnlockPickup'ta yeni beceriler yaklaşık 2,4 milyon
+adım, düz ağ ise 3 milyonda hâlâ öğrenememişti. Bu hesapta tarifi ararken harcadığımız 28,5 milyon
+yok.
+
+\textbf{Eksik kalan:} Sıralı düz ağ adil bir rakip değil; unutmaya karşı hiçbir önlemi yok. EWC
+gibi önlemli bir yöntemle kıyas ilk yol haritamızdaydı, yapılmadı. \textbf{Nerede:}
+\kod{scripts/train_flat_*.py}.
+
+\kavram{\kullanildi}{Sınav haritaları (seed setleri)}
+\textbf{Ne demek?} Her harita bir numaradan (seed) üretiliyor. Çalıştığın soruyla sınav olursan
+notun şişer; o yüzden numaraları ayırdık.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{5.2cm} p{3.6cm} Y@{}}
+\toprule
+\textbf{Set} & \textbf{Benzetme} & \textbf{Ne için}\\
+\midrule
+Durdurma seti (50 harita) & Deneme sınavı & “Beceri oldu mu?” kararı\\
+Ayrılmış set (held-out, 50 harita) & Başka hocanın sorusu & Beceri için yazdığımız not\\
+Deney setleri (50–500 harita) & Ek alıştırma & Diğer bütün deneyler\\
+Final seti (200 harita) & Mühürlü zarf & Bir kere açılacak\\
+\bottomrule
+\end{tabularx}}
+
+İlk üçüne birden “geliştirme haritaları” diyoruz, çünkü çalışırken hepsine baktık. Zarf hâlâ
+kapalı; bu belgedeki ve raporlardaki hiçbir sayı ondan gelmiyor. \textbf{Nerede:}
+\kod{docs/protocols/final_test_v1.json}, \kod{scripts/eval_final.py}.
+
+\kavram{\kullanildi}{Bilgi tabanı, graphify ve iddia tablosu}
+Bunlar ajanın değil, bizim hafızamız:
+\begin{itemize}
+\item \textbf{Bilgi tabanı (\kod{docs/kb/}):} Geminin seyir defteri. Ne ölçtük, ne karar verdik,
+neden. Her karar bir dosya ve dayandığı deneye bağlı.
+\item \textbf{graphify:} Kodun haritası. “Bu parçayı kim kullanıyor?” sorusuna cevap verir. Herkes
+kendi bilgisayarında üretir.
+\item \textbf{İddia tablosu (\kod{claims.md}):} Rapordaki her sayının faturası: hangi dosyadan
+geldi. Faturası olmayan sayı rapora girmez.
+\end{itemize}
+
+% ======================= 5 =======================
+\newpage
+\section{Bugünkü sistem bir bölümde nasıl çalışır?}
+
+Demo izleyicisindeki gerçek bir DoorKey bölümü (harita 210000). Toplam 24 adım.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{doorkey_bolum.png}
+\caption*{\small\itshape Kırmızı üçgen ajan, açık gri gördüğü alan. Altta o an çalışan beceriler
+(ustabaşı → işçi) ve tanıyıcının tahmini var. Yüzdeler yuvarlak.}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.5em]
+\item \textbf{Adım 0, kapı çalınır.} Ajan hangi görevde olduğunu bilmiyor. Ortak açılış, yani
+\kod{unlock_door}, işe başlıyor ve \kod{get_key}'i seçiyor. Tanıyıcının ilk tahmini yanlış: \%63
+UnlockPickup.
+\item \textbf{Adım 2, fikir değişir (resimde yok).} Ajan iki adım atıp yeni kareler görünce
+DoorKey tahmini \%92'ye çıkıyor. Ama sistem karar vermek için açılışın bitmesini bekliyor; adım
+11'de tahmin neredeyse \%100 olsa da karar yok.
+\item \textbf{Adım 11, anahtar elde.} \kod{get_key} hedefine ulaştı ve listeden çıktı. Söz
+\kod{unlock_door}'a döndü, o da \kod{open_door}'u seçti.
+\item \textbf{Adım 18, kapı açık, karar anı.} Açılış bitti. Tanıyıcı DoorKey'den neredeyse emin
+(\%99,9; resimde yuvarlanıp \%100 görünüyor). Bu modelin güven eşiği 0,5: en yüksek olasılık
+bunun altındaysa karar verilmez. Göreve \kod{solve_doorkey} başlıyor. Kapı zaten açık olduğu için
+\kod{go_to_goal}'u seçiyor.
+\item \textbf{Adım 24, bitti.} Ajan yeşil karede. Kimse ona görevin adını söylemedi.
+\end{enumerate}
+
+Kendin görmek için: \kod{demo/viewer/index.html} dosyasına çift tıkla, birinci sahne, DoorKey.
+
+% ======================= 6 =======================
+\newpage
+\section{Neler çalışmadı ve ne öğrendik}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} Y Y p{1.4cm}@{}}
+\toprule
+\textbf{Ne denedik} & \textbf{Ne oldu} & \textbf{Ders} & \textbf{Kaynak}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ne denedik} & \textbf{Ne oldu} & \textbf{Ders} & \textbf{Kaynak}\\
+\midrule
+\endhead
+
+v1: önce Progressive Networks, sonra hiyerarşi & İkinci kolon oturmadı, arkasındaki her şey bekledi & Bağımsız işleri tek zincire dizme; asıl fikri en öne koy & 0001\\
+\addlinespace
+Yan bağlantılar & Ölçülebilir hızlanma yok & Kontrol grubu koy: boş bir ağa bağlanan da benzer sürede öğrendi & W7\\
+\addlinespace
+Autoencoder ile Unlock'u “yeni” diye yakalamak & Görev başına autoencoder tersine çalıştı: Unlock'u bilinenlerden daha tanıdık buldu & “Yeni görev” ile “yeni görüntü” aynı şey değil & 0019\\
+\addlinespace
+BlockedUnlockPickup: odada top varken eski becerileri kullanmak & Topu kapının önünden biz çektik, yine de \kod{unlock_pickup} 500'de 132; top hiç yokken 483 & Beceri yalnızca eğitimde gördüğü dünyaya dayanıklı & W2\\
+\addlinespace
+Bunu tamir etmek: topu daha uzağa bırakan iki beceri, topla eğitilmiş iki anahtar becerisi & Dördü de önceden koyduğumuz \%90 çıtasını geçemedi; en iyi \kod{unlock_pickup} sonucu 500'de 162 & Tek parçayı yamamak yetmedi; zincirin birkaç halkası topu tanımalı & W2, 0017\\
+\addlinespace
+Aynı beceriyle büyük oda & DoorKey 6×6'da 50/50, 8×8'de 18/50, 16×16'da 3/50 & 6×6 notu büyük odayı anlatmaz. Sebep süre sınırı mı, yol bulma mı, ayırmadık & ölçeklenme ölçümü\\
+\addlinespace
+Renge bakarak seçim & Yazı tura düzeyinde & “Sırayı öğrendi” ile “bakıp karar verdi” farklı iddialar & W3\\
+\addlinespace
+Bölüm ortasında görev değişimini fark etmek & Adımların \%47–57'sinde doğru, kapattık & Şimdilik bir bölümde tek görev olduğunu varsayıyoruz & 0018\\
+\addlinespace
+Geri çekilen planlar: otomatik büyüme; toplu görevi iki farklı hiyerarşiyle kurup kıyaslamak & Biri kapsamdan çıktı, öbürü ön şartı tutmadığı için hiç koşulmadı & Baştan ölçüt koymak, bir yolu zamanında bırakmayı kolaylaştırıyor & 0021, 0017\\
+\bottomrule
+\end{xltabular}}
+
+% ======================= 7 =======================
+\section{Nasıl çalıştık}
+
+\etiket{Plan ve uygulama ayrıydı.} Deney planlarını bir “danışman sohbeti” yazdı. Bu hocamız
+değil, yapay zekâyla yürütülen ayrı bir sohbet; kodu çalıştıramıyor. Claude Code oturumları planı
+önce koda ve eski kararlara karşı gözden geçirdi, sonra adım adım uyguladı. Plan ile ölçüm
+çelişirse ölçüm kazandı.
+
+\etiket{Geçme notu deneyden önce yazıldı.} “Kaç çıkarsa başarılı sayacağız?” sorusunu sonuçları
+görmeden cevapladık. İstisnayı da yazdık: \kod{pickup_box}'ı kurtaran kural, o becerinin bazı
+sonuçları görüldükten sonra konuldu ve kayıtta böyle geçiyor.
+
+\etiket{Kararlar deneyle verildi.} Yeni bir tasarım kararı önce “öneri” olarak yazılıyor, sonra
+onaylanıyor. Birkaç kez kod, karar dosyasından önce yazıldı; o da kayıtta duruyor. Olumsuz
+sonuçları silmedik, çünkü yarın birinin aynı duvara toslamasını önlüyorlar.
+
+\etiket{Aralık'ta hoca pusulayı düzeltti.} Mesajı kabaca şuydu: açık araştırma problemlerini
+çözecek vakit yok, çalışan bir şey gösterin. Bundan çıkan kapsam kararı: alt hedefleri elle yazmak
+kabul, alt hedef keşfi literatürden varsayım olarak alınacak, küçük bir demo arayüzü öncelikli,
+büyük haritalara sınırlı emek.
+
+% ======================= 8 =======================
+\section{Sırada ne var}
+
+\begin{itemize}
+\item \textbf{Final testi.} Mühürlü 200 harita bir kez açılacak. Önce hangi modellerin sınava
+gireceği kilitlenecek; ne çıkarsa rapora o girecek.
+\item \textbf{Demoya “yeni görev ekle” sahnesi.} Depoda yazılı planı yok: \emir{sahnenin kapsamı ve tarihi}.
+\item \textbf{Final Report:} 3 Ocak 2027. (Draft Final 19 Aralık'ta hazırdı, teslim tarihi 20 Aralık.)
+\item \textbf{Sunum:} Progress Report II'nin takvimine göre 10 Ocak 2027 Pazar yüklenecek.
+\item \textbf{Makale:} Proposal bir akademik makale hedefliyordu; Draft Final'da sözü geçmiyor.
+\emir{hâlâ hedef mi?}
+\end{itemize}
+
+Proje sonrasına kalanlar: otomatik büyüme, alt hedef keşfi, bölüm ortasında görev değişimi,
+unutmaya karşı önlemli adil bir rakip, topa ve büyük odaya dayanıklı beceriler, planlama.
+
+% ======================= 9 =======================
+\section{Sözlük}\label{sec:sozluk}
+
+{\small
+\rowcolors{2}{acik}{white}
+\begin{xltabular}{\linewidth}{@{}p{4.3cm} Y@{}}
+\toprule
+\textbf{Terim} & \textbf{Düz Türkçesi}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Terim} & \textbf{Düz Türkçesi}\\
+\midrule
+\endhead
+
+Adım & Ajanın oyunda yaptığı tek hareket; eğitim maliyetini de bununla sayıyoruz\\
+Ağırlık & Ağın öğrendiği sayılar; eğitim bunları değiştirir\\
+Ayrılmış set (held-out) & Becerinin eğitimde hiç görmediği 50 harita; raporlanan not buradan\\
+AUC & Yeniyi eskiden ayırma notu: 1 kusursuz, 0,5 yazı tura, 0'a yakınsa ters çalışıyor\\
+Autoencoder (AE) & Gördüğünü yeniden çizen ağ; kötü çizerse “bu yeni” der\\
+Beceri & Bitiş çizgisi belli, öğrenilmiş küçük rutin\\
+Bölüm (episode) & Bir haritada baştan sona tek deneme\\
+Catastrophic forgetting & Yeni işi öğrenirken eskisini silmek\\
+Claude Code & Kodu yazan ve deneyleri koşturan yapay zekâ kodlama aracı\\
+DAG & Aynı parçanın birden çok yerde kullanılabildiği, kendine dönmeyen grafik\\
+Devir noktası & Bir becerinin bitip sözü sıradakine bıraktığı an\\
+Dondurmak (FROZEN) & Ağırlıkları kilitlemek; beceri çalışır ama değişmez\\
+Durdurma seti & Kabul sınavının yapıldığı sabit 50 harita\\
+Düz ağ (flat PPO) & Hiyerarşisiz tek ağ; kıyas noktamız\\
+EWC & Unutmaya karşı başka bir yöntem: eski iş için önemli ağırlıkları değiştirmeyi cezalandırır\\
+Geliştirme haritası & Çalışırken baktığımız harita; final setinden olmayan hepsi\\
+Gevşek / sıkı maske & Gevşek: yalnız işi zaten bitmiş becerileri gizler. Sıkı: başlaması mümkün olmayanları da gizler\\
+GRU & Gözlemleri sırayla okuyan ağ; görevi tanıyan parça\\
+Harita (layout) & Anahtar, kapı ve kutunun belli bir yerleşimi; bir numaradan (seed) üretilir\\
+Kararlı / zar atan kip & Hep en olası hareketi seçmek / olasılığa göre çekmek\\
+Kolon & Progressive Networks'te bir göreve ayrılmış ağ\\
+Kurulum & Bir becerinin tarifi: nereden başlar, hedefi ne, ne kadar süresi var\\
+LSTM & Geçmişi hatırlayabilen ağ türü\\
+Maske & O an seçilemeyecek seçenekleri gizleyen liste\\
+MaskablePPO & Maskeye uyan PPO\\
+Meta-controller & v1'de hangi ağın çalışacağını seçen ayrı parça\\
+Müfredat & Görevlerin öğretilme sırası\\
+Option & Başı sonu belli, çok adımlı hareket; bizde her beceri bir option\\
+Ortak açılış & Her bölümün başında çalışan \kod{unlock_door}; tanıyıcıya bakacak zaman verir\\
+Ortanca (medyan) & Sıraya dizilen sonuçların tam ortadaki\\
+Ödül & Ajanın başarınca aldığı sayı; öğrenme bunu artırmaya çalışır\\
+PPO & Deneme yanılmayla öğrenen standart algoritma\\
+Progressive Networks (PN) & Her göreve ayrı ağ açıp eskileri donduran yöntem\\
+Replay & Eski veriyi saklayıp eğitimde yeniden kullanmak\\
+Seed & Rastgeleliği sabitleyen numara; hem harita hem eğitim denemesi için var\\
+SMDP & Adımları farklı süren karar problemi: ustabaşının gözünden dünya\\
+STABLE & Kabul sınavını geçmiş\\
+Streamlit & Python ile web paneli yapma aracı\\
+Üst beceri / temel beceri & Beceri seçen ustabaşı / hareket seçen işçi\\
+v1 / v2 & Mayıs'taki ilk tasarım / Ekim'de kurduğumuz bugünkü tasarım\\
+Wilson alt sınırı & “50 denemeye bakarak gerçek başarı en az kaçtır?” sorusuna temkinli cevap\\
+Yan (lateral) bağlantı & Yeni ağın donmuş ağın içini okuması\\
+Yığın (stack) & Şu an kimin kimin adına çalıştığının listesi\\
+\bottomrule
+\end{xltabular}}
+
+% ======================= 10 =======================
+\section{Nereye bakmalı}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}p{5.6cm} Y@{}}
+\toprule
+\textbf{Sorun} & \textbf{Aç}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sorun} & \textbf{Aç}\\
+\midrule
+\endhead
+
+Şu an neredeyiz? & \kod{docs/kb/status.md}\\
+Şu sayı nereden çıktı? & \kod{docs/kb/results.md}; rapor sayıları için \kod{reports/draft-final/claims.md}\\
+Neden böyle yaptık? & \kod{docs/kb/decisions/}\\
+Neye hâlâ karar vermedik? & \kod{docs/kb/open-questions.md}\\
+Tasarımın tam tarifi? & \kod{docs/ENS491_Target_Architecture_v2.md}\\
+Bir deney tam olarak nasıl yapıldı? & \kod{docs/plans/} (tarih sırasıyla)\\
+Sistemi çalışırken görmek istiyorum & \kod{demo/viewer/index.html} (depoyu indir, çift tıkla)\\
+Beceri kodu nerede? & \kod{src/skills/} ve \kod{src/envs/}\\
+Görev tanıma kodu nerede? & \kod{src/task_detection/}\\
+Donmuş beceriler ve sonuç dosyaları? & \kod{runs/v2/}\\
+Son raporun metni? & \kod{reports/draft-final/} (Word ve PDF ders klasöründe, depoda değil)\\
+v1'in son hali? & git etiketi \kod{pre-v2} (24 Mayıs 2026)\\
+Bu belgedeki DoorKey resmini yeniden üretmek & \kod{docs/hikaye/img/make_figures.py}\\
+Bu PDF'i yeniden üretmek & \kod{docs/hikaye/hikaye.tex} (\kod{xelatex} ile iki kez)\\
+\bottomrule
+\end{xltabular}}
+
+\vspace{1em}
+{\small\textbf{Bu belgenin kaynakları:} bilgi tabanı ve karar dosyaları, Proposal (18 Nisan),
+Progress Report I (24 Mayıs), Progress Report II (15 Kasım), Draft Final Report (20 Aralık), v2
+tasarım belgesi, \kod{docs/plans/}, git geçmişi ve takımın toplantı notları (7 Nisan).}
+
+\end{document}
