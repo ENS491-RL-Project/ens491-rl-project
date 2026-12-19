@@ -21,7 +21,26 @@ Target: finished during Sunday 2026-12-20.
   (outside the repo, like PR-II). Build: `python docx_source/build_docx.py <PR-I docx> <out.docx> figures`,
   then open in Word to fill the table of contents.
 
-Next: Emir reviews; Phase 4 (demo wording) only on his go.
+## Next step
+
+Decisions by Emir, 2026-12-19 (after PR 45 was opened). Do them in this order:
+
+1. **Retention stays one of the three findings, with an honest heading and first sentence:**
+   "Adding tasks does not break the earlier ones end to end." In the same paragraph: skills cannot
+   forget by construction; of the two old tasks, Unlock is finished by the opening skill before
+   recognition and DoorKey is easy to recognise; the flat comparison is what makes the result
+   informative. (Section 4.2 heading and first paragraph; check the Executive Summary, Table 3 and
+   Section 8 match.)
+2. **Add A8 to the assumptions list (Section 3.6):** "Every known task starts with the same opening
+   skill." Keep it as a limit in Section 8 as well.
+3. **Rebuild the docx** (`docx_source/build_docx.py`, then open in Word to fill the TOC; check page count).
+4. **One more reader-test round** (two fresh readers, text extracted from the built docx only) for the
+   round-6 fixes and items 1–2; repeat until no undefined term is reported. Record in `reader_test.md`.
+5. **Phase 4 before the draft is uploaded** (separate branch `demo/wording`, own PR): verify the SHA of
+   `..\demo_handoff\index.html`, copy it to `demo/viewer/index.html`, update
+   `docs/plans/2026-12-19_demo_viewer.md` as in the brief, so Figure 4 matches the viewer in the repo.
+6. **Update PR 45** (description: reader-test result, decisions above), copy the final docx/PDF to
+   `ENS 491/Reports/4-Draft Final Report/`, report to Emir in Turkish, and stop.
 
 ## Open [EMIR: ...] items
 None in the text. Two framing questions for Emir in `reader_test.md` (Verdict).
