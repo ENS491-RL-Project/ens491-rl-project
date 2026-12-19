@@ -1,6 +1,6 @@
 # 0007 — Automatic hierarchy growth stays in scope for ENS492
 
-Status: Accepted
+Status: Superseded by [0021](0021-mvp-scope.md) (2026-12-19)
 Date: 2026-10 (late)   Approved by: Emir   Source: Emir's statement; v2 §8 Phase B; supervisor notes 7 Apr (unbounded hierarchy)
 Reviewed by Emir: yes — his statement, 2026-10
 

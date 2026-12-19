@@ -1,8 +1,8 @@
 # 0017 — How W2 reuses the Unlock skills when a ball lies in the room
 
-Status: Proposed
-Date: 2026-11-29   Approved by: —   Source: A5 probes, 2026-11-29 ([oracle](../../plans/2026-11-29_A5_transfer_probe_plan.md), [learned handoff](../../plans/2026-11-29_A5_learned_handoff_plan.md))
-Reviewed by Emir: no
+Status: Closed 2026-12-19 — no option passed its gate; not pursued under [0021](0021-mvp-scope.md)
+Date: 2026-11-29   Approved by: Emir   Source: A5 probes, 2026-11-29 ([oracle](../../plans/2026-11-29_A5_transfer_probe_plan.md), [learned handoff](../../plans/2026-11-29_A5_learned_handoff_plan.md))
+Reviewed by Emir: yes — 2026-12-19, accepted on the advisor chat's recommendation (Emir delegated the call)
 
 ## Problem
 The frozen `get_key` (and so `unlock_door`, `unlock_pickup`) fails once a ball lies in the room:
@@ -55,7 +55,7 @@ ball-aware Unlock library (key, door, drop, and the selectors above them), coste
 Scope decision (user, 2026-12-07): W2 is closed as a negative result for the existing library; option 3 as a
 ball-aware library is not built. No candidate reached H2 / H5 ≥ 0.90 on all three maker seeds (best H5 0.32 over 500,
 0.34 given a successful maker). Full table with sources: [W2 close-out](../../plans/2026-12-08_W2_closeout.md).
-The Status line is unchanged; Emir confirms or reopens.
+Closed 2026-12-19 under [0021](0021-mvp-scope.md); the options and results above stay as the record of a negative result.
 
 ## Affects
 W2 ([open-questions](../open-questions.md), Does reuse pay?); the `move_blocker` spec in

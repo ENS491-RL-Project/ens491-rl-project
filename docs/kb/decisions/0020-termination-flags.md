@@ -1,8 +1,8 @@
 # 0020 — Skill success, budget and base termination set `terminated`; success read from info
 
-Status: Proposed
-Date: 2026-11-29   Approved by: —   Source: review fixes, commit a6e62b6 (implemented before this file was written)
-Reviewed by Emir: no
+Status: Accepted 2026-12-19
+Date: 2026-11-29   Approved by: Emir   Source: review fixes, commit a6e62b6 (implemented before this file was written)
+Reviewed by Emir: yes — 2026-12-19, accepted on the advisor chat's recommendation (Emir delegated the call)
 
 ## Decision (as implemented, awaiting acceptance)
 - `SubgoalEnv` and `OptionEnv`: goal reached, an exhausted skill budget (timeout, `max_decisions`, no
@@ -35,6 +35,16 @@ for training seed 42. The overnight pilot missed its advance criterion of at lea
 48/50 on every seed despite passing the median-step criterion. This uses one historical
 reference and leaves the separate 48-episode pool question open.
 [Plan and results](../../plans/2026-12-08_0020_get_key_retrain_plan.md)
+
+## Accepted with
+- The 11 frozen nodes were trained under the old flags. Evaluation does not read the flags and
+  `eval_regression` reproduces them exactly, so no recorded result changes. Nodes trained from `a6e62b6`
+  on use the new flags; a parent trained under the new flags over children trained under the old flags
+  is allowed (children execute frozen).
+- The retrain pilot missed 48/50 on one seed (44/50). Against a single-seed historical reference this
+  does not separate the two flag settings either way; recorded, not used as evidence for or against.
+- 48-episode pools on 4-env nodes: accepted as a recorded deviation from v2 §5.3; no frozen node is retrained.
+- Process deviation: implemented before this file was written, against CLAUDE.md's 🔒 rule. Recorded here.
 
 ## Affects
 `src/envs/subgoal_env.py`, `src/envs/option_env.py`, v2 §5.1 / §6 (🔒 area), `src/training/node_trainer.py`.

@@ -1,6 +1,6 @@
 # 0005 — Tasks are declared by hand in a fixed bottom-up order (growth Phase A)
 
-Status: Accepted as Phase A only — moving to Phase B is required (0007)
+Status: Accepted as Phase A only — Phase B not required for ENS492 ([0021](0021-mvp-scope.md))
 Date: 2026-10-01   Approved by: Emir (2026-11-12)   Source: v2 §8; chat 'Architecture policy training setup' (6 Oct); SUPERVISOR_QUESTIONS Q1, Q6
 Reviewed by Emir: yes — 2026-11-12
 
