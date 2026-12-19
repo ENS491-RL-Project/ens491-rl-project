@@ -8,7 +8,7 @@ Bu belge bizim için: beş kişilik takım, Şubat 2026'dan 19 Aralık 2026'ya k
 
 ## 1. Tek paragrafta proje
 
-Öğrendiğini unutmayan, eski becerilerini yeni işlerde yapı taşı olarak kullanan ve önündeki işin hangisi olduğunu kendisi anlayan bir ajan istedik. Bugün elimizde dondurulmuş 11 beceriden oluşan bir kütüphane var; üst beceriler alttakileri sırayla çağırarak üç görevi (Unlock, DoorKey, UnlockPickup) yürütüyor. Bölüm başında görevin adını ajana söylemiyoruz; bir tanıyıcı ağ, 100 bölümün 96–100'ünde doğru görevi buluyor. Yeni görev eklenince eski görevlerin başarısı düşmedi; aynı sırayla eğitilen tek bir düz ağ ise her denemede eski görevlerden en az birini kaybetti. Ama alt hedefleri ve hangi becerinin hangisini kullanacağını biz elle yazdık; odaya top girince ya da oda büyüyünce sistem tökezliyor ve son sınav (final testi) henüz yapılmadı.
+Öğrendiğini unutmayan, eski becerilerini yeni işlerde yapı taşı olarak kullanan ve önündeki işin hangisi olduğunu kendisi anlayan bir ajan istedik. Bugün elimizde dondurulmuş 11 beceriden oluşan bir kütüphane var (sekizi bu üç görevde kullanılıyor, üçü bir yan deneyden kaldı); üst beceriler alttakileri sırayla çağırarak üç görevi (Unlock, DoorKey, UnlockPickup) yürütüyor. Bölüm başında görevin adını ajana söylemiyoruz; bir tanıyıcı ağ, 100 bölümün 96–100'ünde doğru görevi buluyor. Yeni görev eklenince eski görevlerin başarısı düşmedi; aynı sırayla eğitilen tek bir düz ağ ise her denemede eski görevlerden en az birini kaybetti. Ama alt hedefleri ve hangi becerinin hangisini kullanacağını biz elle yazdık; odaya top girince ya da oda büyüyünce sistem tökezliyor ve son sınav (final testi) henüz yapılmadı.
 
 Oyun alanımız **MiniGrid**: küçük kareli odalar. Ajan (kırmızı üçgen) haritanın tamamını değil, önündeki 7×7 karelik alanı görür.
 
@@ -24,7 +24,7 @@ Oyun alanımız **MiniGrid**: küçük kareli odalar. Ajan (kırmızı üçgen) 
 flowchart TD
     A["Bölüm başlar<br/>(görevin adı söylenmez)"] --> B["Ortak açılış:<br/>unlock_door becerisi çalışır<br/>(anahtarı al, kapıyı aç)"]
     B -- "son 20 gözlem" --> C["Tanıyıcı (GRU):<br/>bu hangi görev?"]
-    C --> E["Unlock ise<br/>unlock_door"]
+    C --> E["Unlock ise<br/>unlock_door<br/>(çoğu zaman açılış işi zaten bitirmiştir)"]
     C --> F["DoorKey ise<br/>solve_doorkey"]
     C --> G["UnlockPickup ise<br/>unlock_pickup"]
     E --> H["Dondurulmuş alt beceriler<br/>sırayla çalışır"]
@@ -35,10 +35,10 @@ flowchart TD
     subgraph K["Kütüphane nasıl büyür (bölüm dışında, eğitim zamanı)"]
         N["Yeni görevi<br/>elle tanımlarız"] --> O["Eksik beceriler<br/>eğitilir"] --> P["Sınavı geçen<br/>dondurulur"] --> Q["Kütüphaneye girer,<br/>GRU yeniden eğitilir"]
     end
-    Q -. "yeni yapı taşı" .-> H
+    Q -. "yeni beceri, sonraki görevlerde<br/>alt beceri olarak seçilebilir" .-> H
 ```
 
-**Resmi okuyalım.** Bir tamirci düşün. Kapıyı çalıyor, içeri girene kadar işin ne olduğunu bilmiyor. Önce her evde yaptığı şeyi yapar: kapıyı açar. Bu sırada etrafa bakar ve "ha, bu şu iş" der. Sonra o işin ustabaşını çağırır. Ustabaşı kendi eliyle iş yapmaz; elindeki işçilerden sıradakini seçer. İşçi işini bitirince söz yine ustabaşına döner.
+**Resmi okuyalım.** Bir tamirci düşün. Kapıyı çalıyor, içeri girene kadar işin ne olduğunu bilmiyor. Önce her evde yaptığı şeyi yapar: kapıyı açar. Bu sırada etrafa bakar (tanıyıcı ajanın son 20 karede gördüklerini okur) ve "ha, bu şu iş" der. Sonra o işin ustabaşını çağırır. İş Unlock ise, kapıyı açmak işin kendisidir; ustabaşı çağrıldığında genellikle iş çoktan bitmiştir. Ustabaşı kendi eliyle iş yapmaz; elindeki işçilerden sıradakini seçer. İşçi işini bitirince söz yine ustabaşına döner.
 
 Ayrı duran kutu ise atölye. Yeni bir iş çıkınca eksik işçiyi yetiştiririz. Sınavdan geçerse laminatlarız (bir daha kimse üstüne yazamaz) ve rafa koyarız.
 
@@ -47,19 +47,13 @@ Ayrı duran kutu ise atölye. Yeni bir iş çıkınca eksik işçiyi yetiştirir
 ## 3. Zaman çizelgesi
 
 ```mermaid
-timeline
-    title Şubat - Aralık 2026
-    section İlk tasarım (v1)
-        Şubat - Nisan : Literatür taraması : 18 Nisan Proposal
-        Mayıs : İlk kod, Progressive Networks : 24 Mayıs Progress Report I
-        Haziran - Eylül : Kod neredeyse durdu
-    section Yeni tasarım (v2)
-        Ekim : 1-2 Ekim beceri düğümleri ve üç katlı DoorKey : Kutu alma becerisi iki kez sınavda kaldı
-        Kasım ortası : Bilgi tabanı, UnlockPickup, yan bağlantı deneyi : 15 Kasım Progress Report II
-        Kasım sonu : 29 Kasım GRU görev seçiyor, AE testi, top deneyleri
-    section Toparlama
-        Aralık başı : 1 Aralık hoca toplantısı, kapsam küçüldü : 7 Aralık unutma testi
-        Aralık sonu : 19 Aralık demo izleyicisi : 20 Aralık Draft Final teslim tarihi
+flowchart TD
+    A["<b>Şubat – Nisan</b><br/>Literatür, plan<br/>18 Nisan: Proposal"] --> B["<b>Mayıs</b><br/>v1 kodu, Progressive Networks<br/>24 Mayıs: Progress Report I"]
+    B --> C["<b>Haziran – Eylül</b><br/>Kod neredeyse durdu"]
+    C --> D["<b>Ekim</b><br/>v2: beceri düğümleri, üç katlı DoorKey<br/>pickup_box sınavda takıldı"]
+    D --> E["<b>Kasım ortası</b><br/>Bilgi tabanı, UnlockPickup, yan bağlantı deneyi<br/>15 Kasım: Progress Report II"]
+    E --> F["<b>Kasım sonu</b><br/>GRU görev seçiyor; AE ve top deneyleri"]
+    F --> G["<b>Aralık</b><br/>1 Aralık hoca toplantısı, kapsam küçüldü<br/>Unutma testi, demo izleyicisi, Draft Final"]
 ```
 
 **Şubat – Nisan: plan.** Progressive Networks'ün (her görev için ayrı ağ) unutmayı çözeceğine inanıyorduk. Üstüne de bu ağları seçen bir "meta-controller" koyacaktık. 18 Nisan'da Proposal'ı yazdık. Hoca 7 Nisan'da kat sayısı sınırsız bir hiyerarşiyi öncelik olarak istemişti. 28 Nisan'da da "önce hiyerarşi, Progressive Networks sonra kolay eklenir" dedi. Biz ise çok katlı hiyerarşiyi "vakit kalırsa" bölümüne koyduk. Bu bize pahalıya patladı.
@@ -91,7 +85,7 @@ timeline
 | Unutma ve dondurma | ✅ | Donan beceri değişmez, dolayısıyla unutmaz | [0006](../kb/decisions/0006-claim-compose-and-reuse.md), [W8](../plans/2026-12-08_W8_summary.md) |
 | Autoencoder: "bu yeni mi?" | 🧪 | Yeni görüneni yakalıyor, tanıdık görünen yeniyi kaçırıyor | [0019](../kb/decisions/0019-ae-threshold-and-trigger-gate.md) |
 | GRU: "bu hangisi?" | 🔄 | Görevi tanıyor, ama önce kapının açılması gerekiyor | [0018](../kb/decisions/0018-gru-root-selection.md), [deney](../plans/2026-11-29_GRU_top_tasks.md) |
-| Görev adını elle vermek | ✅ | Önce verdik, sonra bıraktık; plan buydu | Proposal §3, [0018](../kb/decisions/0018-gru-root-selection.md) |
+| Görev adını elle vermek | ✅ | Plandaki gibi kullanıldı: önce verdik, sonra kaldırdık | Proposal §3, [0018](../kb/decisions/0018-gru-root-selection.md) |
 | Option'lar, "Dynamic Options" | 🔄 | Her beceri bir option; liste elle büyüyor | [v2 §2, §8](../ENS491_Target_Architecture_v2.md) |
 | Meta-controller | 🔄 | Ayrı parça olmaktan çıktı, üst becerinin kendisi oldu | [0001](../kb/decisions/0001-v1-to-v2-redesign.md) |
 | Task lifecycle manager | 🔄 | İşi üç ayrı parçaya bölündü | [v2 §10](../ENS491_Target_Architecture_v2.md) |
@@ -115,14 +109,14 @@ timeline
 | Sınav haritaları (seed setleri) | ✅ | Dört ayrı harita seti; sonuncusu hâlâ kapalı | [0015](../kb/decisions/0015-final-test-set.md) |
 | Bilgi tabanı, graphify, iddia tablosu | ✅ | Takımın hafızası | [0008](../kb/decisions/0008-graphify-code-graph.md), [0010](../kb/decisions/0010-decide-empirically.md) |
 
-Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kararlı kipte ölçüldü. *Geliştirme haritası*: çalışırken baktığımız harita, yani son sınav sorusu değil. *Kararlı kip*: ajan her adımda en olası bulduğu hareketi yapar, zar atmaz.
+Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kararlı kipte ölçüldü. *Geliştirme haritası*: çalışırken baktığımız harita, yani son sınav sorusu değil. *Kararlı kip*: ajan her adımda en olası bulduğu hareketi yapar, zar atmaz. 96–99 gibi aralıklar, aksi yazılmadıkça, aynı deneyin üç ayrı eğitim tekrarından (seed) en düşük ve en yüksek sonuçtur.
 
 ### 4.1 İlk plandan gelenler
 
 #### 🔄 Progressive Networks: kolonlar
 **Ne demek?** Her yeni göreve ayrı bir ağ (kolon) aç, eskisini dondur. Her ders için yeni bir defter açmak gibi: yeni ders eski defterin üstüne yazılmaz.
 
-**Plan:** Sistemin omurgası buydu. **Ne oldu:** İki kolon eğittik. Boş odadaki kolon 40.000 adımda oturdu (ortalama ödül 0,958). FourRooms'taki 2 milyon adımda oturmadı (0,240'ta bitti). Ekim'de kolonların yerine becerileri koyduk. "Ayrı ağ ve dondurma" fikri yaşıyor; yalnız artık görev başına değil, beceri başına.
+**Plan:** Sistemin omurgası buydu. **Ne oldu:** İki kolon eğittik. Boş odadaki kolon 40.000 adımda oturdu (ortalama ödül 0,958). FourRooms'taki 2 milyon adımda oturmadı (ortalama ödül 0,240'ta bitti). Ekim'de kolonların yerine becerileri koyduk. "Ayrı ağ ve dondurma" fikri yaşıyor; yalnız artık görev başına değil, beceri başına.
 
 **Nerede:** `src/continual_learning/`, eski kayıtlar `runs/pn4/`.
 
@@ -131,7 +125,7 @@ Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kara
 
 **Plan:** Kolonlar arasında bilgi böyle taşınacaktı. **Ne oldu:** `go_to_goal` becerisini üç şekilde onar kez eğittik. Sınavı geçmek için gereken ortanca adım sayısı: bağlantısız 190.464, `open_door`'a bağlı 178.176, hiç eğitilmemiş bir ağa bağlı 184.320. Yani dolu defterle boş defter arasında ölçülebilir fark çıkmadı.
 
-**Neden bıraktık:** Dörtte birlik bir hızlanma olsaydı bu deney onu on seferin sekizinde yakalardı. Daha küçük bir etkiyi dışlamıyoruz ve yalnızca bir beceri çiftini denedik.
+**Neden bıraktık:** Deneyin hassasiyetini de hesapladık: bağlantı gerçekten dörtte bir hızlandırsaydı, bu deney bunu on tekrardan sekizinde fark ederdi. Daha küçük bir etkiyi dışlamıyoruz ve yalnızca bir beceri çiftini denedik.
 
 **Nerede:** `scripts/train_w7_lateral.py`, `runs/v2/w7/`.
 
@@ -147,7 +141,7 @@ Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kara
 
 ![Görev eklendikçe eski görevlerin başarısı](../../reports/draft-final/figures/fig2_retention.png)
 
-*Sol: Unlock, sağ: DoorKey. Yatay eksen, hangi görev eklendikten sonra ölçtüğümüz; dikey eksen, 100 haritadaki başarı. Mavi düz çizgi biz, turuncu kesik çizgi düz ağ. Üç işaret üç ayrı eğitim denemesi (düz ağın beş denemesinden üçü çizili).*
+*Sol: Unlock, sağ: DoorKey. Yatay eksen, hangi görev eklendikten sonra ölçtüğümüz; dikey eksen, 100 haritadaki başarı. Mavi düz çizgi biz, turuncu kesik çizgi düz ağ. Üç işaret üç ayrı eğitim denemesi (düz ağın beş denemesinden üçü çizili). DoorKey henüz öğretilmediği için "after Unlock" sütununda DoorKey noktası yok. 43 numaralı düz ağ Unlock'ta 22'ye düşüp sonra 91'e çıktı: UnlockPickup aşamasında ödül bulabilen tek deneme oydu, ama bu sırada DoorKey'i kaybetti. Etiketler rapordan geldiği için İngilizce.*
 
 **Dürüst not:** Donmuş beceri zaten unutamaz, tasarımımız böyle. Burada asıl ölçtüğümüz, tanıyıcı dahil bütün sistemin ayakta kalması.
 
@@ -156,7 +150,7 @@ Aşağıdaki sonuçlar, aksi yazılmadıkça, geliştirme haritalarında ve kara
 #### 🧪 Autoencoder: "bu yeni mi?"
 **Ne demek?** Gördüğü sahneyi yeniden çizmeye çalışan bir ağ. Tanıdık sahneyi iyi çizer, yabancı sahnede hata yapar. Hata büyükse "bu yeni" deriz.
 
-**Plan:** Yeni görevi bu fark edecek, öğrenmeyi bu başlatacaktı. **Ne oldu:** Üç görevden birini eğitimde sakladık, sonra "bunu yeni diye işaretliyor mu?" diye baktık. Notu AUC ile verdik: 1 kusursuz, 0,5 yazı tura. DoorKey saklanınca 0,99. Unlock saklanınca, bilinen her göreve ayrı autoencoder ile 0,06–0,18, tek ortak autoencoder ile 0,53.
+**Plan:** Yeni görevi bu fark edecek, öğrenmeyi bu başlatacaktı. **Ne oldu:** Üç görevden birini eğitimde sakladık, sonra "bunu yeni diye işaretliyor mu?" diye baktık. Notu AUC ile verdik: 1 kusursuz, 0,5 yazı tura. İki kurulum denedik: bilinen her göreve ayrı bir autoencoder, ya da hepsi için tek ortak autoencoder. DoorKey saklanınca ikisi de 0,99. Unlock saklanınca görev başına autoencoder ile 0,06–0,18 (tersine çalışıyor), ortak autoencoder ile 0,53 (yazı tura).
 
 **Neden böyle:** Unlock'un bütün sahneleri öbür görevlerin içinde zaten var. Okuduğun bir kitabın tek bölümünü ayrıca basıp "bu yeni mi?" diye sormak gibi; tanıdık geliyor. En olası açıklama bu, ayrıca sınamadık. Önceden koyduğumuz ölçüt karşılanmadı, o yüzden hiçbir şeyi başlatmasına izin vermiyoruz. Yeni görevi biz haber veriyoruz.
 
@@ -244,7 +238,7 @@ flowchart TD
 
 *Üç görevin kullandığı sekiz beceri. Ok "çağırabilir" demek. `unlock_door`'a iki ok geliyor: projenin yeniden kullanım fikri tam burada.*
 
-**Nereden çıktı:** Nisan başında katmanlı bir düzen seçmiştik. Nisan sonunda aynı becerinin birden çok üst beceriye yaradığını görünce grafiğe döndük. Hocanın bu konudaki onayı kayıtlı değil: [EMIR: hoca DAG fikrini onayladı mı?]
+**Nereden çıktı:** Fikir eski: Nisan sonunda aynı becerinin birden çok üst beceriye yarayacağını fark ettik. Ama v1'de kurulmadı; tasarıma Ekim'deki v2 ile girdi. Hocanın bu konudaki onayı kayıtlı değil: [EMIR: hoca DAG fikrini onayladı mı?]
 
 **Nerede:** `src/skills/node.py`, `registry.py`.
 
@@ -274,14 +268,14 @@ Yani sırayı maske veriyorsa öğrenmenin katkısı yok; rastgele seçen de ayn
 #### ✅ SMDP ve MaskablePPO
 **Ne demek?** PPO, deneme yanılmayla öğrenen standart algoritma. İşçi için bir adım, bir hareket. Ustabaşı için bir adım ise bir işçinin baştan sona bütün işi: saniyeleri değil, işleri sayar. Adımları farklı sürelerde biten bu kurguya SMDP deniyor. MaskablePPO da üstü çizili seçeneklere dokunmayan PPO.
 
-**Ödül:** Her beceri kendi bitiş çizgisinden ödül alır, hızlı bitirirse daha çok. Oyunun kendi ödülü kullanılmaz. **Sonuç:** DoorKey ustabaşı, işçileri hazırken yaklaşık 49–56 bin oyun adımında öğrendi. **Nerede:** `src/envs/option_env.py`, `src/training/node_trainer.py`.
+**Ödül:** Her beceri kendi bitiş çizgisinden ödül alır: başarırsa 1 − 0,9 × (kullandığı adım / süre sınırı), başaramazsa 0. Yani hızlı bitirirse daha çok. Oyunun kendi ödülü kullanılmaz. **Sonuç:** Ekim'deki asıl eğitimde DoorKey ustabaşı, işçileri hazırken yaklaşık 49–56 bin oyun adımında öğrendi. **Nerede:** `src/envs/option_env.py`, `src/training/node_trainer.py`.
 
 #### ✅ Kabul sınavı
 **Ne demek?** Ehliyet sınavı. Beceri hep aynı 50 haritada denenir ve en az 46'sını başarması gerekir. Bunu iki kez üst üste yapmalı; iki sınav arasında en az bir kez daha eğitilmiş olmalı. Geçen **STABLE** olur, sonra dondurulur (**FROZEN**).
 
-46 nereden geliyor? En az %90 başarı istiyoruz, bir de şansa karşı emniyet payı: "50 denemeye bakınca gerçek başarının %80'in altında olması pek olası değil" diyebilmek. Bu hesabın adı Wilson alt sınırı. **Neden değişti:** v1 ortalama ödüle bakıyordu; o sayı yolun uzunluğuna göre oynuyordu.
+46 nereden geliyor? 45/50 de %90 eder, ama yalnızca %90 yetmiyor; bir de şansa karşı emniyet payı istiyoruz: "50 denemeye bakınca gerçek başarının %80'in altında olması pek olası değil" diyebilmek. Bu hesabın adı Wilson alt sınırı. **Neden değişti:** v1 ortalama ödüle bakıyordu; o sayı yolun uzunluğuna göre oynuyordu.
 
-**Dikkat:** Sınavı geçmek kusursuzluk değil. Renk deneyindeki mavi anahtar becerisi sınavı geçti, başka 50 haritada 43 yaptı. **Nerede:** `src/training/evaluation.py`.
+**Dikkat:** Sınavı geçmek kusursuzluk değil. Renk deneyi için eğitilen mavi anahtar becerisi (aşağıda, "Renge bakarak seçim") sınavı geçti, başka 50 haritada 43 yaptı. **Nerede:** `src/training/evaluation.py`.
 
 #### ✅ Eğitim sırası
 **Ne demek?** Önce harfler, sonra kelimeler, sonra cümleler; yani önce işçiler, sonra ustabaşları. **Ne oldu:** Sırayı, hedefleri ve kimin kimi kullanacağını biz yazıyoruz; eğitme, sınama ve dondurma otomatik. **Neden elle:** "Beceriler birleşiyor mu?" ile "ajan ne zaman büyüyeceğini biliyor mu?" sorularını ayırmak için. Birincisine baktık, ikincisi kapsam dışına çıktı. **Nerede:** `scripts/train_*.py`.
@@ -296,21 +290,23 @@ Yani sırayı maske veriyorsa öğrenmenin katkısı yok; rastgele seçen de ayn
 #### 🔄 `pickup_box` hikâyesi
 İş basit görünüyor: kapı açıldı, öbür odaya geç, kutuyu al. Haftalarca süren belamız bu oldu.
 
+Her denemede becerinin *kurulumunu*, yani tarifini değiştirdik: nereden başlar, hedefi ne, ne kadar süresi var.
+
 1. **Birinci kurulum:** Beceri hem kapıdan geçecek, hem anahtarı bırakacak, hem kutuyu alacaktı. 600 bin adımda oturmadı (başarı 0,24–0,40).
 2. **İkinci kurulum:** "Anahtarı bırak" işini ayırdık. O `drop_held` oldu ve 30 bin adımda öğrendi. `pickup_box` ise 1 milyon adımda yine kaldı (0,64–0,70).
-3. **Teşhis:** Az önce yere bırakılan anahtar işi bozuyordu. Anahtarı haritadan silince, testi geçemeyen modellerin başarısı 0,88'den 0,985'e çıktı (zar atan kipte).
+3. **Teşhis:** Az önce yere bırakılan anahtar işi bozuyordu. İkinci kurulumla eğitilen on modelden dördü kendimize koyduğumuz testte devir noktasında kalmıştı. Aynı denemelerde anahtarı haritadan silince bu dört modelin başarısı 0,88'den 0,985'e çıktı (zar atan kipte).
 4. **Üçüncü kurulum:** Eğitimin yarısını gerçek devir anından başlattık: kapı yeni açılmış, anahtar yeni bırakılmış. Bayrak koşucusunu, bayrağı eline aldığı noktadan çalıştırmak gibi. Bu kez kendimize ayrı bir test koymuştuk (zar atan kipte, 500 harita). On eğitimin yedisi geçti; kurulumu başarılı saymak için tam yedi gerekiyordu.
-5. **İstisna:** Normal kabul sınavını yine hiçbiri geçmedi. Yeni bir kural yazdık: o ayrı testi geçen ve üst becerisinin işi devrettiği noktadan kararlı kipte de çok iyi olan bir model, **yalnızca o üst beceri için** dondurulabilir. Seçtiğimiz model devir noktasından 488'de 485 yaptı. Bu sayıyla modeli seçtik, yani bağımsız bir not değil.
+5. **İstisna:** Normal kabul sınavını yine hiçbiri geçmedi. Yeni bir kural yazdık: o ayrı testi geçen ve üst becerisinin işi devrettiği noktadan kararlı kipte de çok iyi olan bir model, **yalnızca o üst beceri için** dondurulabilir. 500 haritanın 488'inde önceki beceriler işi devir noktasına kadar getirebildi; seçtiğimiz model bu 488'in 485'inde kutuyu aldı. Bu sayıyla modeli seçtik, yani bağımsız bir not değil.
 
 **Sonuç:** UnlockPickup hiyerarşisi 50 ayrılmış haritanın 49'unda başardı; 3 milyon adım eğitilen düz ağ 50'de 0. Üç dipnot: bizim tarafta elle yazılmış alt hedefler var, üç eğitim aynı davranışı verdiği için bu tek sonuç sayılır ve içinde istisnayla giren bir beceri var. `pickup_box`'ı bulana kadar toplam yaklaşık 28,5 milyon adım harcadık.
 
 **Nerede:** `scripts/pickup_box_spec3.py`, `runs/v2/0-4_pickup_box/`.
 
 #### 🧪 Renge bakarak seçim
-**Ne demek?** Odada iki anahtar var, kapının rengine uyanı almak gerek. Sırayı ezberlemek yetmez, bakıp karar vermek lazım. **Ne oldu:** Yanlış seçimin telafisi olmayan deneyde ilk seçim 0,49–0,55 oranında doğru çıktı; yazı turadan farksız. Nedenini bilmiyoruz. **Anlamı:** Üst becerilerimizin **sırayı** bulduğunu gösterdik, **sahneye bakıp seçtiğini** gösteremedik. **Nerede:** `scripts/train_choice_task.py`.
+**Ne demek?** Odada iki anahtar var, kapının rengine uyanı almak gerek. Sırayı ezberlemek yetmez, bakıp karar vermek lazım. **Ne oldu:** Yanlış anahtarı alınca geri dönüp değiştiremeyeceği bir deney kurduk. Bu deneyde ilk seçim 0,49–0,55 oranında doğru çıktı; yazı turadan farksız. Nedenini bilmiyoruz. **Anlamı:** Üst becerilerimizin **sırayı** bulduğunu gösterdik, **sahneye bakıp seçtiğini** gösteremedik. **Nerede:** `scripts/train_choice_task.py`.
 
 #### ⏸ Otomatik büyüme
-**Ne demek?** Ajanın "bu iş için yeni beceri lazım" deyip kendini büyütmesi. **Plan:** Baştan beri hedefti; Ekim sonunda da "bu dönemin işi" demiştik. **Ne oldu:** Akışı kurduk, ama düğmeye basan hep bizdik. DoorKey'i elle tanımlayıp iki yolu denedik. Hazır dört becerinin üstüne yeni bir ustabaşı 34–47 bin adımda yetişti. Aynı işi sıfırdan tek beceriyle öğrenmek 300–480 bin adım tuttu. İki yol da 100'de 100 yaptı. Ama o dört becerinin 612 bin adımlık eğitim maliyeti ilk sayıda yok.
+**Ne demek?** Ajanın "bu iş için yeni beceri lazım" deyip kendini büyütmesi. **Plan:** Baştan beri hedefti; Ekim sonunda da "bu dönemin işi" demiştik. **Ne oldu:** Akışı kurduk, ama düğmeye basan hep bizdik. DoorKey'i elle tanımlayıp iki yolu denedik. Hazır dört becerinin üstüne yeni bir ustabaşı 34–47 bin adımda yetişti (Kasım sonundaki ayrı bir deney: bu ustabaşı `unlock_door`'u değil, dört alt beceriyi doğrudan seçebiliyordu; yukarıdaki 49–56 binle doğrudan kıyaslanmaz). Aynı işi sıfırdan tek beceriyle öğrenmek 300–480 bin adım tuttu. İki yol da 100'de 100 yaptı. Ama o dört becerinin 612 bin adımlık eğitim maliyeti ilk sayıda yok.
 
 **Neden bıraktık:** Düğmeye basacak autoencoder sınavda kaldı; 1 Aralık'ta da hoca kapsamı daralttı. **Nerede:** `src/training/lifecycle.py`.
 
@@ -360,9 +356,9 @@ Demo izleyicisindeki gerçek bir DoorKey bölümü (harita 210000). Toplam 24 ad
 *Kırmızı üçgen ajan, açık gri gördüğü alan. Altta o an çalışan beceriler (ustabaşı → işçi) ve tanıyıcının tahmini var. Yüzdeler yuvarlak.*
 
 1. **Adım 0, kapı çalınır.** Ajan hangi görevde olduğunu bilmiyor. Ortak açılış, yani `unlock_door`, işe başlıyor ve `get_key`'i seçiyor. Tanıyıcının ilk tahmini yanlış: %63 UnlockPickup.
-2. **Adım 2, fikir değişir.** Ajan iki adım atıp yeni kareler görünce DoorKey tahmini %92'ye çıkıyor. Ama sistem karar vermek için açılışın bitmesini bekliyor.
+2. **Adım 2, fikir değişir (resimde yok).** Ajan iki adım atıp yeni kareler görünce DoorKey tahmini %92'ye çıkıyor. Ama sistem karar vermek için açılışın bitmesini bekliyor; adım 11'de tahmin neredeyse %100 olsa da karar yok.
 3. **Adım 11, anahtar elde.** `get_key` hedefine ulaştı ve listeden çıktı. Söz `unlock_door`'a döndü, o da `open_door`'u seçti.
-4. **Adım 18, kapı açık, karar anı.** Açılış bitti. Tanıyıcı DoorKey'den neredeyse emin (%99,9), gereken güven eşiğinin çok üstünde. Göreve `solve_doorkey` başlıyor. Kapı zaten açık olduğu için `go_to_goal`'u seçiyor.
+4. **Adım 18, kapı açık, karar anı.** Açılış bitti. Tanıyıcı DoorKey'den neredeyse emin (%99,9; resimde yuvarlanıp %100 görünüyor). Bu modelin güven eşiği 0,5: en yüksek olasılık bunun altındaysa karar verilmez. Göreve `solve_doorkey` başlıyor. Kapı zaten açık olduğu için `go_to_goal`'u seçiyor.
 5. **Adım 24, bitti.** Ajan yeşil karede. Kimse ona görevin adını söylemedi.
 
 Kendin görmek için: `demo/viewer/index.html` dosyasına çift tıkla, birinci sahne, DoorKey.
@@ -415,14 +411,17 @@ Proje sonrasına kalanlar: otomatik büyüme, alt hedef keşfi, bölüm ortasın
 |---|---|
 | Adım | Ajanın oyunda yaptığı tek hareket; eğitim maliyetini de bununla sayıyoruz |
 | Ağırlık | Ağın öğrendiği sayılar; eğitim bunları değiştirir |
+| Ayrılmış set (held-out) | Becerinin eğitimde hiç görmediği 50 harita; raporlanan not buradan |
 | AUC | Yeniyi eskiden ayırma notu: 1 kusursuz, 0,5 yazı tura, 0'a yakınsa ters çalışıyor |
 | Autoencoder (AE) | Gördüğünü yeniden çizen ağ; kötü çizerse "bu yeni" der |
 | Beceri | Bitiş çizgisi belli, öğrenilmiş küçük rutin |
 | Bölüm (episode) | Bir haritada baştan sona tek deneme |
+| Claude Code | Kodu yazan ve deneyleri koşturan yapay zekâ kodlama aracı |
 | Catastrophic forgetting | Yeni işi öğrenirken eskisini silmek |
 | DAG | Aynı parçanın birden çok yerde kullanılabildiği, kendine dönmeyen grafik |
 | Devir noktası | Bir becerinin bitip sözü sıradakine bıraktığı an |
 | Dondurmak (FROZEN) | Ağırlıkları kilitlemek; beceri çalışır ama değişmez |
+| Durdurma seti | Kabul sınavının yapıldığı sabit 50 harita |
 | Düz ağ (flat PPO) | Hiyerarşisiz tek ağ; kıyas noktamız |
 | EWC | Unutmaya karşı başka bir yöntem: eski iş için önemli ağırlıkları değiştirmeyi cezalandırır |
 | Geliştirme haritası | Çalışırken baktığımız harita; final setinden olmayan hepsi |
@@ -437,6 +436,8 @@ Proje sonrasına kalanlar: otomatik büyüme, alt hedef keşfi, bölüm ortasın
 | MaskablePPO | Maskeye uyan PPO |
 | Meta-controller | v1'de hangi ağın çalışacağını seçen ayrı parça |
 | Müfredat | Görevlerin öğretilme sırası |
+| Ortanca (medyan) | Sıraya dizilen sonuçların tam ortadaki |
+| Ödül | Ajanın başarınca aldığı sayı; öğrenme bunu artırmaya çalışır |
 | Option | Başı sonu belli, çok adımlı hareket; bizde her beceri bir option |
 | Ortak açılış | Her bölümün başında çalışan `unlock_door`; tanıyıcıya bakacak zaman verir |
 | PPO | Deneme yanılmayla öğrenen standart algoritma |
