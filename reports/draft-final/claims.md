@@ -1,0 +1,217 @@
+# Draft Final Report: claims table
+
+Every number the report uses, one row each. A number with no row does not enter the report.
+The **Sentence** column is filled in during Phase 3 (drafting), with the section it appears in.
+
+**Cut-off:** `main` @ `bb240b9` (2026-12-19, after PR 44). Every number below was re-read from its
+source file on 2026-12-19; rows carried over from `reports/progress2/claims.md` keep their old ID in
+brackets.
+
+**Conventions.** Mode is written per row: `A` = deterministic (argmax) action choice, `S` = sampled.
+A and S never share a comparison. Where the mode is not a field of the result file, the column
+*Mode source* names where it was looked up (script or default), never inferred. "Dev" = development
+layouts; **no number here comes from the reserved final test set (decision 0015), which is unopened.**
+Layout (env seed) ranges are given because two results on different ranges must not be compared as
+if paired.
+
+---
+
+## 0. Repo state and scope
+
+| ID | Value | What it is | Source (file → field) | Sentence |
+|---|---|---|---|---|
+| R1 | `bb240b9` | `main` commit read | `git log -1 origin/main` | Appendix |
+| R2 | 11 frozen nodes | frozen skills in the registry | `runs/v2/regression.json` → `rows[*].status == "frozen"` (11 rows) | §3, §4 |
+| R3 | 3 recognisable top-level tasks (Unlock, DoorKey, UnlockPickup) | GRU labels = registered roots | decision 0018 "Decision"; `gru_top_tasks_summary.json` → `tasks` | §3, A6 |
+| R4 | dependency closures 3 / 5 / 8 nodes | nodes the Unlock / DoorKey / UnlockPickup roots use | `docs/plans/2026-12-08_W8_summary.md` (matrix paragraph) | §3 (figure caption) |
+| R5 | cpu | device of every training run read here | every training JSON → `device` | §2.2 |
+| R6 | MVP scope set at the supervisor meeting of 2026-12-01, recorded 2026-12-19 | re-scope | decision 0021 → `Source`, `Status` | §7 |
+
+## 1. Acceptance rule and evaluation seeds (Methodology)
+
+| ID | Value | What it is | Source | Sentence |
+|---|---|---|---|---|
+| M1 | ≥ 0.90 success and Wilson 95 % lower bound ≥ 0.80, two consecutive 50-episode evaluations, ≥ 1 policy update apart, A | acceptance rule (stabilisation) | CLAUDE.md "Stabilization"; decision 0004; every meta → `criterion` | §3 |
+| M2 | 46/50 | smallest count that passes the Wilson bound | [L15] PR-II ledger | §3 (if needed) |
+| M3 | stopping seeds 10000–10049; held-out 20000–20049 (50 episodes, A) | the two fixed seed sets of every node | [L15]; `regression.json` → `seed_base` 20000 | §3 |
+| M4 | reward 1 − 0.9·steps/timeout on success, else 0, from the skill's own goal | reward | CLAUDE.md "Reward"; v2 §2 | §3 |
+| M5 | 147-dim observation (7×7×3 partial view, normalised) | policy input | CLAUDE.md "Observations" | §3 |
+| M6 | primitive network 147→64→64 MLP | size | CLAUDE.md "Stack" | §2.2, §3 |
+| M7 | PPO for primitives; masked PPO for composites; one composite step = one whole child execution | training | CLAUDE.md "Training" | §3 |
+| M8 | per composite, at most `max_decisions` own choices per run | selection cap | CLAUDE.md "Hierarchy"; decision 0009 | §3 |
+| M9 | goal-only mask: a skill is available while its goal is not yet reached | default mask | CLAUDE.md "Masking is goal-only" | §3, §4.2 |
+| M10 | strict mask: additionally only skills whose start condition holds | strict mask (control) | W1b-1 summary (C1 arms); PR-II ledger §4 | §4.2 |
+| M11 | composite PPO: `n_steps` 64, 8 envs, lr 3e-4, γ 0.99, clip 0.2, ent 0.01 | hyperparameters (growth composite as example) | `growth_plan_s42/report.json` → `ppo`, `n_envs` | Appendix |
+
+## 2. Reuse (Section 4, finding 1)
+
+| ID | Value | Mode | Source (file → field) | Sentence |
+|---|---|---|---|---|
+| U1 [N6] | UnlockPickup skill: held-out 49/50, each of 3 seeds | A | `w1b_unlock_pickup_s{43,44,45}.json` → `arms.learned` (49, 50) | §1, §4.2 |
+| U2 [N17, F1] | flat PPO on UnlockPickup: 0/50 on the same held-out seeds, 3 seeds, after 3,000,320 env steps each, not accepted (censored) | A (held-out rule) | `flat_unlockpickup_ppo_s*.json` → `report.heldout.successes` = 0, `report.steps_trained` = 3,000,320 | §1, §4.2 |
+| U3 [N5] | fresh 486/500 = 0.972 (Wilson 0.954–0.983), mean 31.05 steps, 14 timeouts, identical on each seed; layouts 54000–54499 | A | `w1b_unlock_pickup_s*_fresh.json` → `fresh` | §4.2 |
+| U4 [N9] | random choice among available skills, fresh: 359 / 375 / 359 of 500; mean 148.4 / 139.4 / 146.8 steps | A for frozen children; selector random | same → `random_over_available_control` | §1, §4.2 |
+| U5 [N8] | random choice under the strict mask: 49/50 held-out (ties learned), all 3 seeds | A children | `w1b_unlock_pickup_s*.json` → `arms.random_strict_mask` | §4.2 |
+| U6 | random over available, held-out: 40 / 39 / 35 of 50 | A children | same → `arms.random_over_available` | Appendix table |
+| U7 [N7] | the three selectors act identically (same held-out and fresh episodes): one result, not three | — | W1b-1 summary "The three seeds are one result" | §4.2 (same paragraph as U1/U3) |
+| U8 [N4] | accepted after 1,536 decisions (2 policy updates) on each seed | — | `w1b_unlock_pickup_s*.json` → `decisions_to_stable`; W1b-1 summary table | §4.2 |
+| U9 [N2] | `pickup_box` admitted under the exception rule (decision 0014): never met the acceptance rule in training; chosen on argmax hand-over rate 485/488 measured on the selection range 53000–53499 (a selection figure); held-out 41/50 | A | `0-4_pickup_box/meta.json` → `acceptance`; `regression.json` → `{0,4} pickup_box` 41/50 | §4.2 (same paragraph as U1) |
+| U10 [N16] | `unlock_door` (learned on Unlock) is a child of both DoorKey and UnlockPickup skills, unchanged | — | `2-1_solve_doorkey/meta.json`, `2-2_unlock_pickup/meta.json` → `children` | §4.2 |
+| U11 [N10] | the 2.8 % fresh loss lies before the hand-over to `pickup_box` (inference: gate shows every episode reaching the hand-over succeeded, 48/48, 49/49) | A | W1b-1 summary; `w1b_unlock_pickup_gate.json` | Appendix |
+| U12 [K1, L9] | DoorKey skill: held-out 50/50 on 3 seeds; depth 3 (root → `unlock_door` → primitive) | A | `solve_doorkey_h68_s*.json` → `composite.heldout`; `regression.json` (recorded 1.0, now 1.0) | §4.2 |
+| U13 [M1/M2 of PR-II] | DoorKey learned vs random among available: 50/50 at 14.24 steps vs 0.82–0.92 at 113–143 steps (held-out, 3 seeds) | A children | PR-II ledger §4 rows M1, M2 (`solve_doorkey_s*.json` → `arms`) | Appendix table |
+| U14 | regression: all 11 frozen nodes re-scored on held-out, scores unchanged from their recorded values (pickup_box has no recorded value; now 41/50) | A | `runs/v2/regression.json` → `recorded`, `now` | §4.2 / Appendix |
+| U15 | frozen library held-out scores: get_key 50, open_door 50, go_to_goal 46, get_key_yellow 47, get_key_blue 43, open_door_tk 47, drop_held 50, pickup_box 41, unlock_door 49, solve_doorkey 50, unlock_pickup 49 (of 50) | A | `regression.json` → `successes` | Appendix table |
+| U16 [L11] | below 0.90 on held-out although accepted on stopping seeds: get_key_blue 43/50; pickup_box 41/50 never met the rule | A | [P14] PR-II ledger | Appendix (one sentence explains) |
+| U17 [W4a] | flat PPO with memory (LSTM) on UnlockPickup: not accepted on 3/3, held-out 0/50 | A | `docs/kb/status.md` W4a row; `flat_unlockpickup_rppo_s*.json` | §4.2 (optional, one clause) |
+
+### 2b. Growth from a declared task (DoorKey, composite-first)
+
+| ID | Value | Mode | Source | Sentence |
+|---|---|---|---|---|
+| G1 | composite-first DoorKey skill on 4 frozen children: accepted; own env steps 33,741 / 44,600 / 46,945; wall 8.8 / 14.2 / 12.8 s (seeds 42 / 43 / 44) | — | `growth_plan_s{42,43,44}/report.json` → `tasks.composite_first.record.attempts[0].report.env_steps_own`, `wall_seconds` | §4.2 |
+| G2 | fresh 100/100 on every seed, layouts 152000–152099 | A (deterministic composite evaluation: `node_trainer` default; CLAUDE.md "deterministic evaluations") | same → `tasks.composite_first.fresh` | §4.2 |
+| G3 | primitive-first arm (one new primitive for DoorKey): own 480,000 / 300,000 / 300,000 env steps, 278.6 / 178.4 / 172.2 s; fresh 100/100 each | A | same → `tasks.primitive_first` | §4.2 |
+| G4 | three-seed mean physical cost incl. stopping evaluations: composite-first 51,255, primitive-first 624,627 | — | B3 audit, paragraph 2; `growth_own_costs.json` | Appendix cost table |
+| G5 | composite-first cost excludes the frozen library it reuses (children 611,817 env steps) | — | report.json → `env_steps_children` | §4.2 (same sentence as G1) |
+
+## 3. Retention (Section 4, finding 2)
+
+All rows: 100 dev layouts per task, 210000–210099, the same for both systems ("common map").
+Routed hierarchy mode: A — `src/task_detection/routing.py` builds `Executor(root)`, whose default
+`execution_mode` is `DETERMINISTIC` (`src/skills/executor.py` line 73). Flat mode: A —
+`scripts/train_flat_sequential.py` docstring line 9 ("scored deterministically on 100 fixed").
+
+| ID | Value | Source (file → field) | Sentence |
+|---|---|---|---|
+| T1 | routed hierarchy, Unlock: 98 / 98 / 98 per 100 at stages 1, 2 and 3 (training seeds 42 / 43 / 44) | `w8_w4b_common_map.json` → `rows[*].routed_successes` | §1, §4.3, Fig. |
+| T2 | routed hierarchy, DoorKey: 100 / 100 / 100 at stages 2 and 3 | same | §1, §4.3, Fig. |
+| T3 | routed hierarchy, UnlockPickup at stage 3: 98 / 98 / 94; supplied root 98 / 98 / 98 | same | §4.3 |
+| T4 | old-task rows: 9/9 within 5 points of the supplied-root run; worst gap 0 points | same → `passed_old_task_rows`, `worst_old_task_gap_pp` | §4.3 |
+| T5 | flat sequential PPO, Unlock: stage 1 88 / 96 / 96; stage 2 82 / 22 / 75; stage 3 0 / 91 / 0 | `w4b_sequential_s{42,43,44}.json` → `stages[*].matrix.unlock.successes` | §1, §4.3, Fig. |
+| T6 | flat, DoorKey: stage 2 100 / 68 / 96; stage 3 0 / 0 / 0 | same → `matrix.doorkey` | §1, §4.3, Fig. |
+| T7 | flat, UnlockPickup at stage 3: 0 / 81 / 0 | same → `matrix.unlockpickup` | §4.3 (must be explained) |
+| T8 | flat seed 43's DoorKey stage was not accepted: 1,501,184 env steps (budget), score 68 | `w4b_sequential_s43.json` → `stages[1].stable` = false, `steps_trained` | §4.3 (same paragraph as T6) |
+| T9 | flat UnlockPickup stage: 3,000,320 env steps, not accepted, all seeds | same → `stages[2]` | §4.3 |
+| T10 | flat seeds 45, 46 (reported separately): stage 3 Unlock 0 / 0, DoorKey 0 / 0 | `w4b_sequential_s{45,46}.json` | Appendix table |
+| T11 | flat stage-1 Unlock accepted 5/5 seeds; DoorKey 4/5 | status.md "Local unattended follow-up"; B3 table | Appendix |
+| T12 | flat stage 4 (Blocked) exists; seed 43 Unlock 56, UnlockPickup 64, Blocked 74; others 0 | `w4b_sequential_s*.json` → `stages[3]` | not used in body (hierarchy has no stage 4) |
+| T13 | collapse probe: from the accepted DoorKey weights of seeds 42/44/45/46, 1M steps on unrewarded UnlockPickup → DoorKey < 0.20 in 4/4 at lr 3e-4; at lr 3e-5 DoorKey kept ≥ 0.80 in 0/4 (best 0.60, seed 46) | A (same scorer, 100 layouts from 210000) | `docs/plans/2026-12-08_W4b_collapse_probe_plan.md` "Result"; `runs/v2/baselines/w4b_probe/*.json` → `after_matrix` | §4.3 |
+| T14 | the probe's reading: collapse under an unrewarded new task; seed 43 kept Unlock because its new task gave reward (UnlockPickup 81) | probe plan "Reading" | §4.3 |
+| T15 | hierarchy skills are frozen: the skill layer cannot change by construction; what varies across stages is only the recogniser checkpoint | decision 0022; W8 summary protocol | §4.3 (caveat, same paragraph) |
+| T16 | in Unlock the shared opening finishes the task before root selection: 98/100 (`solved_by_observer`) at every stage and seed | `w8_w4b_common_map.json` → `rows[*].solved_by_observer` | §4.3, §4.4 (same paragraph as T1) |
+| T17 | the hierarchy column includes recognition; the flat arm is given the task directly | W8 summary "Matched W8 and W4(b)" | §4.3 |
+| T18 | archived W8 matrix (layouts 127000–127099): same 9/9, gap 0; fresh replication 211000–211099: 900 paired comparisons identical, Unlock 98, DoorKey 100 | `w8_matrix.json`; `w8_calibrated_fresh.json`; W8 summary | Appendix |
+
+## 4. Recognition (Section 4, finding 3)
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| K1 | GRU (recogniser trained on all three tasks at once), correct task: Unlock 0.96 / 0.98 / 0.98, DoorKey 1.00, UnlockPickup 0.97 / 0.97 / 0.96 (100 episodes per task, layouts 99000–99099, seeds 42 / 43 / 44) | `gru_top_tasks_summary.json` → `arms.common_unlock[*].tasks[*].classification_accuracy` | §4.4 |
+| K2 | after three tasks added in sequence (stage 3, common map): correct task Unlock 98 / 96 / 99, DoorKey 100 / 100 / 100, UnlockPickup 100 / 100 / 97 per 100 | `w8_w4b_common_map.json` → stage-3 rows `correct_identity` | §1, §4.4 |
+| K3 | recognition waits for the shared opening: mean steps to decision ≈ 14.1 (Unlock), 8.7 (DoorKey), 14.7 (UnlockPickup) | `gru_top_tasks_summary.json` → `mean_recognition_steps` | §4.4 |
+| K4 | the shared opening is the frozen `unlock_door` skill run on every task until the decision | decision 0018 "Decision" | §3, §4.4 |
+| K5 | without the shared opening (agent only turns in place): correct task Unlock 0.41 / 0.01 / 0.00, UnlockPickup 0.03 / 0.04 / 0.21; DoorKey 1.00 | `gru_top_tasks_summary.json` → `arms.rotation` | §4.4 |
+| K6 | first pilot with sub-skill labels: routed Unlock success 0.16 vs supplied 1.00 (50 episodes) | decision 0018 "Why" | not used / Appendix |
+| K7 | routed task success matches supplied-root within 0.01 | GRU_top_tasks plan "Results" table | §4.4 |
+| K8 | GRU is retrained after each new task with all stored data of earlier tasks (full replay); bounded replay (100 / 25 old episodes per task) gave Unlock identity 0.64–0.90 / 0.30–0.54 and missed the criteria | decision 0022 | §3 (A7), §4.4 |
+| K9 | in-episode switching recognition: stable-segment identity 0.474 / 0.523 / 0.565, gated off | decision 0018 "Evidence" | §4.4 limit, §8 |
+| K10 | GRU: hidden size 64, window N = 20, confidence 0.6 | GRU_top_tasks plan "Fixed protocol" | §3 / Appendix |
+| K11 | stage-3 Unlock identity 2 / 4 / 4 points below stage 1 (archived matrix) | W8 summary, paragraph after first table | Appendix |
+
+## 5. Tested and dropped: Progressive-Network lateral connection
+
+`go_to_goal`, 10 training seeds per arm, metric = env steps to acceptance (A rule).
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| P1 [V1–V3] | median steps to acceptance: no lateral 190,464; lateral from frozen `open_door` 178,176 (9/10 accepted); lateral from an untrained network 184,320 | `docs/plans/2026-11-15_W7_summary.md` Results; `runs/v2/w7/w7_lateral.json` | §4.5 |
+| P2 [V4] | one-sided exact Wilcoxon signed-rank on paired seeds: lateral vs none p = 0.469, median ratio 0.977; lateral vs untrained p = 0.354 (rule: p < 0.05 and ratio ≤ 0.80) | W7 summary test table | §4.5 |
+| P3 [V5] | would have detected a 25 % reduction 8 times in 10 (30 %: 19 in 20) | W7 summary "What the design could have seen" | §4.5 |
+
+## 6. Partial result: autoencoder novelty
+
+Fixed threshold mean + 2 sd on known-task data; 100 test episodes per task (layouts 126000–126099), three training seeds.
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| N1 | DoorKey held out: AUC 0.992–0.998 (shared and per-task AE, original scenes) | `runs/v2/ae_plan_s{42,43,44}/report.json` → `rows[withheld=doorkey, variant=original].auc`; decision 0019 | §4.6 |
+| N2 | Unlock held out: per-task AE AUC 0.06–0.18 (0.177 / 0.156 / 0.060), shared AE 0.53; novel recall 0.06 at a 0.01 false-alarm rate | same → `withheld=unlock, variant=original` (`auc`, `tpr`, `fpr`) | §4.6 |
+| N3 | UnlockPickup held out: AUC 0.971–0.974 | same | Appendix |
+| N4 | pre-set gate (AUC ≥ 0.90, known FPR ≤ 0.05, novel TPR ≥ 0.80 over every fold, variant, seed): not met, both strategies | `runs/v2/ae_plan_gate.json` → `accepted: false`; decision 0019 | §4.6 |
+| N5 | scenes with a ball raise known-task false alarms (FPR 0.53–0.95) | same reports, `ball_near` / `ball_far` rows | §4.6 (one clause) |
+| N6 | Unlock scenes are contained in DoorKey/UnlockPickup scenes, so a held-out Unlock looks familiar (inverted AUC) | decision 0019 "Known limit" | §4.6 (as the explanation the decision records; not separately tested) |
+
+## 7. Where the system stops
+
+| ID | Value | Mode | Source | Sentence |
+|---|---|---|---|---|
+| B1 | ball moved by the environment (oracle): `get_key` 201/500, `unlock_door` 160/500, `unlock_pickup` 132/500; ball removed, same layouts: 491/500, 491/500, 483/500 | A (frozen) | `docs/plans/2026-12-08_W2_closeout.md` table; `runs/v2/a5_transfer_probe.json` | §4.7 |
+| B2 | after a learned `move_blocker` (493/480/483 of 500 succeed): `unlock_pickup` 0 / 2 / 1 of 500 | A | W2 closeout; `a5_learned_handoff.json` | §4.7 |
+| B3 | three repair attempts (two ball-clearing variants, one ball-tolerant key skill) all missed the pre-set bar (≥ 0.90 after the hand-over); best 0.32 | A | W2 closeout "Acceptance bar"; decision 0017 Closed | §4.7 |
+| B4 | flat PPO on BlockedUnlockPickup: 0/50 held-out after 3,000,320 env steps, 3 seeds | A | [F2] `flat_blocked_ppo_s*.json` | §4.7 |
+| S1 | DoorKey skill, bigger rooms, root supplied: 6x6 50/50, 8x8 18/50, 16x16 3/50 (layouts 212000–212049) | A (`execution: "deterministic, root supplied"`) | `runs/v2/scaling_probe_doorkey.json` | §1, §4.7 |
+| S2 | failures by active skill, 8x8: `go_to_goal` 22, `get_key` 7, `open_door` 3; 16x16: `get_key` 29, `go_to_goal` 17, `open_door` 1 | A | same → `failures_by_active_skill` | §4.7 |
+| S3 | causes on big rooms not separated (time limits tuned to 6x6 vs navigation) | — | demo viewer plan, scene 4 caveat | §4.7 |
+
+## 8. Cost (only what B3 supports)
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| C1 [N12] | UnlockPickup hierarchy, new nodes, per run: 2,374,637–2,379,430 env steps (2.79M with the reused `unlock_door`) | W1b-1 summary "Cost" | §4.8, Appendix |
+| C2 | flat UnlockPickup: > 3,000,320 per run (censored); ratio ≥ 3,000,320 / 2,379,430 = 1.26, "at least about 1.3×" | B3 audit "What it does not support", last bullet | §4.8 |
+| C3 | through DoorKey: hierarchy 561,756–570,536 (re-measured) / 773,955 (as built) vs flat 650,000–900,000: no reuse advantage | B3 limited comparison; [K6, K5, K8] | §4.8 |
+| C4 | sequential flat cumulative IQM: Unlock 644,467; DoorKey 1,018,764 (lower bound); UnlockPickup 4,597,484 (lower bound) | B3 table; `b3_w4b_cost_summary.json` | Appendix |
+| C5 | research cost of `pickup_box` ≈ 28.5M env steps (28,549,749) | [P7]; W1b-1 summary | §4.8 (cost of finding the recipe) |
+| C6 | what B3 does not support: matched five-seed curve; like-for-like totals; anything on Blocked | B3 "What it does not support" | §4.8 |
+
+## 9. Compute and carbon estimate (Section 4 closing paragraph)
+
+Process-hours from recorded `wall_seconds`; runs often ran in parallel, so not machine-hours. A lower
+bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kept only in
+`runs/training/` are not counted. **Energy was not measured.**
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| E1 [X7, N18] | through PR-II: 92,909.5 s = 25.8 h | PR-II ledger X7/N18 | Appendix |
+| E2 | since PR-II, training runs with recorded wall time: sequential flat 5 seeds × 4 stages 13,880.4 s; growth pilots 665.0 s; `move_blocker` ×9 1,437.2 s; `get_key_b` ×3 767.4 s; `get_key` retrain ×3 245.9 s; recurrent flat ×6 19,621.8 s; robust key ×3 1,027.6 s; total 37,645.3 s = 10.5 h | each `runs/v2/<file>.json` → `wall_seconds` (or `report.wall_seconds`) | Appendix |
+| E3 | total recorded ≈ 36.3 h (130,554.8 s) | E1 + E2 | §4.9 |
+| E4 | assumed 90 W per process → ≈ 3.3 kWh (3.26); × 0.4 kg CO₂/kWh (Proposal / PR-I factor) → ≈ 1.3 kg CO₂e (1.31) — an estimate, labelled as such | PR-II `content.py` line 684 (assumptions); arithmetic here | §4.9 |
+| E5 | per functional unit: composite-first DoorKey skill 8.8–14.2 s vs primitive-first 172–279 s (same task, same library); UnlockPickup ≥ 1.26× fewer env steps than flat (C2) | G1, G3, C2 | §4.9 |
+| E6 | Proposal estimate 10–30 GPU-hours, 1.5–4.5 kWh per full run | [X11] | §4.9 |
+
+## 10. Demo
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| D1 | recorded-run viewer, four scenes (full system, full depth, retention, where it fails); opens by double-click, no server | `docs/plans/2026-12-19_demo_viewer.md` | §4.10 |
+| D2 | 5,121 recorded frames | same, "Reproduction" | not used |
+| D3 | layouts 210000–210002 (system and flat), 210000 (supplied-root scenes), 212000–212049 (probe) | same, "Seeds and checkpoints" | Appendix |
+
+## 11. Team, dates
+
+| ID | Value | Source | Sentence |
+|---|---|---|---|
+| Z1 | cover: title, five members with IDs, supervisor Zeki Doruk Erden | PR-II docx cover (built from PR-I's cover by `build_docx.py`, not from `content.py`) | title page |
+| Z2 | Draft Final due Sunday 2026-12-20; Final 2027-01-03 | `docs/kb/status.md` Course reports; [P13] | title page date, §7 |
+| Z3 | v2 redesign: H-0 on 2026-10-01, depth-3 DoorKey frozen 2026-10-02 | status.md roadmap H-0…H-6 | §7 |
+
+---
+
+## Disagreements and qualifications found (for Emir)
+
+1. **Flat seed 43 reached 81/100 on UnlockPickup in the sequential run** (T7, stage 3, not accepted),
+   while the standalone flat runs score 0/50 (U2). Not a contradiction (different start weights, layout
+   set and score), but an outside reader will see both; the retention paragraph must say that seed 43
+   kept Unlock *because* its new task gave reward (T14), and the reuse paragraph keeps "0 of 50" tied to
+   the standalone runs.
+2. **Flat seed 43's DoorKey 68 was never accepted** (T8, budget-limited at 1.5M). The one-page story's
+   "drops DoorKey from 68 to 0" is correct but needs this clause next to it.
+3. **AE "Unlock held out AUC 0.06–0.18" is the per-task AE only**; the shared AE gives 0.53 (N2). Both
+   fail; the report names both.
+4. **Recognition 96–100 %** holds in both sources (K1 all-at-once training, K2 after sequential
+   addition with replay). The report quotes K2 for the system claim and K1 for the method.
+5. **Title page source:** names are not in `content.py`; they are on the PR-I/PR-II docx cover that
+   `build_docx.py` copies. Same content, different file than the brief says.
+6. **"pickup_box held-out 41/50" vs the 485/488 hand-over figure**: the second is a selection figure
+   (U9); both appear only with that clause.
