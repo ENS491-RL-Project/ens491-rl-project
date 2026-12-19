@@ -1,0 +1,48 @@
+2.3.4 The Choice Task: No Choice Learned
+
+To escape the masking problem, a task was built in which two children are valid at the same
+decision and the right one depends on what the agent sees: a DoorKey variant with a yellow
+and a blue key, a door of one of the two colours each episode, and colour-specific key primitives.
+Three seeds under each of two masks were trained for 100 policy updates. No run learned the
+choice: none became STABLE (held-out 0.78-0.80 under the goal-only mask, 0.48-0.66 under
+the strict mask). A diagnosis then added four strict-mask runs: one repeat of an earlier run with
+unchanged settings, which reproduced it exactly, and three with a higher entropy coefficient
+(0.05 instead of 0.01). Over the six distinct strict-mask runs the best first-key accuracy was
+0.72, and three showed only a weak dependence of the first key on the door colour (Fisher p
+0.004 at the original setting, 0.021 and 0.021 at the higher entropy; uncorrected). The selector's
+network can read the colour -- trained with supervision it does so at 0.940 from 1,000 examples
+and 0.997 from 4,000 -- so the failure is not one of representation. The task itself was flawed:
+a wrong pick is recoverable, because a colour-specific key primitive handed the wrong key
+drops it and fetches the right one in 43 of 50 episodes. A wrong choice therefore costs only
+time, and the training signal for choosing correctly is weak. This rules out the task as a test of
+observation-conditioned choice in its current form; a redesign in which a wrong pick is
+unrecoverable is on the task list (Section 5).
+2.3.8 Lateral Connections: No Measurable Forward Transfer
+
+PR-I §5.2 promised a lateral/no-lateral comparison. It was run on a pair the v2 library allows
+(decision 0013, the lateral source): training go_to_goal with no lateral (A), with a lateral
+connection from the frozen open_door (B), and with a lateral from an untrained network of
+the same shape (C), ten seeds each, a fixed budget of 401,408 steps and an evaluation every
+4,096 steps. There is no measurable benefit (Table 9): no arm beats another on steps to
+STABLE (B against A: p 0.469, median ratio 0.977; the pre-set rule needed p < 0.05 and a ratio
+of at most 0.80). The sensitivity was recomputed afterwards from arm A's measured spread: the
+design would have detected a true 25 % reduction 0.80 of the time (a 20 % reduction 0.47 of
+the time), so a small effect cannot be excluded, but an effect of 25 % or more is unlikely.
+Forward transfer through laterals is therefore not claimed. The result is for one pair only. The
+learning curves are recorded with the run files; the table gives the per-arm summary.
+
+Table 9. Lateral ablation: go_to_goal, ten seeds per arm.
+
+Arm                        STABLE Median steps to Range         Final score, median
+                                         STABLE                 (argmax, 500
+                                                                episodes)
+
+A: no lateral              10 / 10 190,464   143,360 - 221,184  0.901
+
+B: lateral from frozen     9 / 10 178,176    155,648 - 401,408 (one 0.875
+open_door                                    censored)
+
+C: lateral from untrained  10 / 10  184,320  147,456 - 196,608  0.919
+network
+
+Fifteen of the 30 final scores are below 0.90 on the separate final seed set. Total training cost 5,656,576 env steps.
