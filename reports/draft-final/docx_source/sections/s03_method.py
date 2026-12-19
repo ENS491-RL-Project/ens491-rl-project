@@ -91,17 +91,18 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3). "
-  "The demo viewer (Figure 4) and a separate check on 100 fresh layouts per task use a calibrated "
-  "version of the same recogniser: its probabilities are rescaled with a temperature fitted on "
-  "validation layouts and the threshold is 0.5; task success was the same (Unlock 98, DoorKey 100, "
-  "UnlockPickup 98, 98 and 97 of 100).")
+  "The demo viewer (Figure 4) and a separate check on 100 fresh layouts per task (211000–211099) "
+  "use a calibrated version of the same recogniser: its probabilities are rescaled with a "
+  "temperature fitted on validation layouts and the threshold is 0.5. On those layouts it matched "
+  "the run with the correct top-level skill given on Unlock and DoorKey (98 and 100 of 100) and came "
+  "within one episode of it on UnlockPickup (98, 98 and 97 of 100 against 98).")
 # [K4, K10, R3, X8, K12]
 
 p("If no task passes the threshold, no top-level skill starts and the episode normally fails. The "
   "recogniser is trained on 500 layouts per task, all different from the test layouts. It is "
   "retrained each time a task is added, on stored observation episodes of all tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
-  "and we use it only here (assumption A7). A second component, an autoencoder that scores how "
-  "new the observations look, runs alongside the recogniser but triggers nothing (Section 4.5).")
+  "and we use it only here (assumption A7). An autoencoder was also trained to flag new "
+  "tasks, but it is not connected to the running system (Section 4.5).")
 # [K8, N4]
 
 # ------------------------------------------------------------------------------------
