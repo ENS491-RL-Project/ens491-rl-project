@@ -1,6 +1,6 @@
 # Recorded-run demo viewer (2026-12-19)
 
-Evaluation only: nothing is trained, no frozen checkpoint changes, final test seeds untouched.
+Evaluation only: nothing is trained, no frozen checkpoint changes, final test seeds untouched. (The live mode below trains one composite at runtime, in a temp folder.)
 
 ## What it shows
 `demo/viewer/index.html` replays recorded episodes frame by frame: the grid, the phase (observing /
@@ -37,5 +37,32 @@ Every episode outcome and the scaling probe matched the advisor's run; pytest 36
 (Pillow 12.3.0 / zlib 1.3.2) vs 8,342,331 (advisor, Pillow 13.0.0 / zlib-ng 1.3.1); 5121 frames,
 content `1df40a69ef3e83153d9784aa3d487b1e673845f7961a8f1ed7f58170458acc81`, pixels
 `54c627c7d375b367f4fe91b72b1675c63b76b32d6ab74f4da5e41d37f19807ea` identical on both.
+
+## Live mode (2026-12-20)
+```bash
+python scripts/demo_server.py        # then open http://localhost:8000 (Ctrl+C stops it)
+```
+`scripts/demo_server.py` (stdlib `http.server`, no new dependency) serves `demo/viewer/` and a JSON
+API: `GET /api/ping`, `GET /api/run?arm=system|flat|added&task=…&seed=…` (plays one episode now with
+the code of `record_demo.py`), `POST /api/add_task` (declares DoorKey from its subgoals and trains its
+top-level skill over the four frozen skills with `SkillLifecycle(...).run(spec, children,
+"composite_first")`, as `run_growth_pilot.py` does). Scenes 5 and 6 appear only when the page is
+opened from the server; opened by double-click, the viewer is the recorded viewer above.
+
+| Scene | Claim | Caveat |
+|---|---|---|
+| 5 Live | The recorded scenes are not hand-picked: you choose the layout, and the whole system runs on it, end to end. | Layouts of the final test set are refused. On development layouts our system missed the goal in 2 of 100 Unlock, 0 of 100 DoorKey and 2 to 6 of 100 UnlockPickup episodes, so a failure here can happen. |
+| 6 Add a task | Subgoals and the skills it may use come from us (assumption A1, A2); with those parts in the library, the new skill is trained and accepted in under a minute on a laptop CPU, acceptance check included. | DoorKey is already a known task, so this shows the cost of adding a task, not transfer to an unfamiliar one. The four frozen skills it uses cost 611,817 environment steps beforehand. |
+
+- **Final-test guard:** seeds of `docs/protocols/final_test_v1.json` (and seeds outside
+  0…2³¹−1) are refused with HTTP 400; the viewer shows the message.
+- **Nothing written to `runs/`:** the live registry and the training archive (`ENS491_RUNS_ROOT`)
+  live in a temp folder that is removed when the server stops.
+- **Measured (2026-12-20, Windows, CPU):** scene 5, UnlockPickup layout 312345: our system reaches
+  the goal in 24 steps, flat PPO does not (288 steps); a final-test seed is refused. Scene 6: accepted
+  every time, held-out 50/50, 44,767–46,574 own environment steps; wall time including the
+  acceptance check, this laptop: 32–48 s (4 runs; advisor's laptop 12.5–16 s). Playing the added
+  skill shows `live_doorkey_composite > unlock_door > get_key / open_door`, then `> go_to_goal`.
+  File count under `runs/` unchanged by training; temp folder gone after Ctrl+C; pytest 368 passed.
 
 Walkthrough for presenting: Emir's demo guide (kept outside the repo).

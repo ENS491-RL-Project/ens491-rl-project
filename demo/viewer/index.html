@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skill hierarchy demo</title>
-<meta name="claude:search" content="A recorded-run viewer for a hierarchical reinforcement learning agent in MiniGrid grid worlds. The viewer replays episodes step by step with the grid on the left and, beside it, the stack of active skills, the task classifier's confidence and the chosen action. Scenes compare the agent with a flat PPO baseline and show where the system fails. Also called a demo player or episode replay dashboard.">
+<meta name="claude:search" content="A recorded-run viewer for a hierarchical reinforcement learning agent in MiniGrid grid worlds. The viewer replays episodes step by step with the grid on the left and, beside it, the stack of active skills, the task classifier's confidence and the chosen action. Scenes compare the agent with a flat PPO baseline, show where the system fails, and, when run from its local server, play new layouts and train a new skill live. Also called a demo player or episode replay dashboard.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Cpath d=%22M5 1L9 9H1z%22 fill=%22%23ff4b4b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -39,6 +39,8 @@ header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
     <button data-scene="depth">2 · Full depth</button>
     <button data-scene="retain">3 · Retention</button>
     <button data-scene="limits">4 · Where it fails</button>
+    <button data-scene="live" hidden>5 · Live</button>
+    <button data-scene="add" hidden>6 · Add a task</button>
   </nav>
 </header>
 
@@ -48,6 +50,11 @@ header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
 #claim .c{color:var(--key)}
 #pick{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #pick label{color:var(--mute);font-size:14px}
+#pick input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:9em}
+#pick .spec{flex:1 1 100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+#pick .spec b{color:var(--key);font-weight:600}
+#pick .msg{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:24px 0}
 </style>
 <section id="claim" aria-live="polite"></section>
 <section id="pick"></section>
@@ -144,6 +151,20 @@ const SCENES = {
     caveat: "Single recorded episodes are examples; the numbers above are the measurement. Causes on big maps are not separated (skill timeouts tuned to 6x6 vs. navigation). In earlier runs with the ball moved out of the way, get_key also failed near the ball (W2).",
     pick: ["limit"],
     panes: s => [E.find(e => e.arm==="supplied" && e.label===s.limit)]
+  },
+  live: {
+    show: "Episodes played now, on a layout you choose: our system and the flat PPO network on the same layout. Nothing on this scene was recorded in advance.",
+    claim: "The recorded scenes are not hand-picked: you choose the layout, and the whole system runs on it, end to end.",
+    caveat: "Layouts of the final test set are refused. On development layouts our system missed the goal in 2 of 100 Unlock, 0 of 100 DoorKey and 2 to 6 of 100 UnlockPickup episodes, so a failure here can happen.",
+    pick: "live",
+    panes: s => s.liveEps
+  },
+  add: {
+    show: "A task declared from its subgoals, and its top-level skill trained now over four frozen skills, then played on a new layout.",
+    claim: "Subgoals and the skills it may use come from us (assumption A1, A2); with those parts in the library, the new skill is trained and accepted in under a minute on a laptop CPU, acceptance check included.",
+    caveat: "DoorKey is already a known task, so this shows the cost of adding a task, not transfer to an unfamiliar one. The four frozen skills it uses cost 611,817 environment steps beforehand.",
+    pick: "add",
+    panes: s => s.addEps
   }
 };
 
@@ -156,10 +177,14 @@ const OPTS = {
   root: roots.map(l => [l, l.replace("Root given: ", "")]),
   limit: limits.map(l => [l, l.replace(/^Limit( check)?: /, "")])
 };
-const state = {scene:"system", task:"doorkey", seed:seeds[0], root:roots[0], limit:limits[0], t:0, playing:false};
+const state = {scene:"system", task:"doorkey", seed:seeds[0], root:roots[0], limit:limits[0], t:0, playing:false,
+               live:false, liveTask:"doorkey", liveSeed:300000, liveEps:[], addEps:[], added:null};
 let panes = [], timer = null;
 
-function hash() { const h = location.hash.slice(1); if (SCENES[h]) state.scene = h; }
+function hash() {
+  const h = location.hash.slice(1);
+  if (SCENES[h] && (state.live || !["live","add"].includes(h))) state.scene = h;
+}
 
 function renderClaim() {
   const s = SCENES[state.scene];
@@ -169,13 +194,17 @@ function renderClaim() {
 
 function renderPick() {
   const s = SCENES[state.scene];
+  if (s.pick === "live") return renderLive();
+  if (s.pick === "add") return renderAdd();
   $("pick").innerHTML = s.pick.map(k => `<label for="p-${k}">${k}</label><select id="p-${k}">${OPTS[k].map(([v,l]) => `<option value="${esc(v)}"${String(state[k])===v?" selected":""}>${esc(l)}</option>`).join("")}</select>`).join("");
   s.pick.forEach(k => $("p-"+k).addEventListener("change", ev => { state[k] = k==="seed" ? +ev.target.value : ev.target.value; load(); }));
 }
 
 function title(ep) {
-  if (ep.arm==="hierarchy") return "Our agent · " + TASK[ep.task];
-  if (ep.arm==="flat") return ep.flat_stage.replace("flat", "Flat PPO");
+  const at = ep.live ? " · layout " + ep.seed : "";
+  if (ep.arm==="hierarchy") return "Our agent · " + TASK[ep.task] + at;
+  if (ep.arm==="flat") return ep.flat_stage.replace("flat", "Flat PPO").replace(/, seed \d+/, "") + at;
+  if (ep.live) return ep.label + at;
   return ep.label.replace(/^Root given: /, "Root: ").replace(/^Limit( check)?: /, "");
 }
 
@@ -183,6 +212,12 @@ function load() {
   stop();
   panes = SCENES[state.scene].panes(state).filter(Boolean);
   state.t = 0;
+  if (!panes.length) {
+    $("scrub").max = 0;
+    $("stage").innerHTML = `<p class="empty">${state.scene === "add" ? "Train the skill, then play it on a new layout." : "Pick a task and a layout, then run."}</p>`;
+    $("tlabel").textContent = "t = 0";
+    return;
+  }
   const max = Math.max(...panes.map(p => p.r.length - 1));
   $("scrub").max = max;
   $("stage").innerHTML = panes.map((p,i) => `<article class="pane${panes.length===1?" solo":""}" id="pane${i}">
@@ -219,6 +254,57 @@ function draw() {
 
 function lastProbs(p, k) { for (let j = k; j >= 0; j--) if (p.r[j].pr) return p.r[j].pr; return null; }
 
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const d = await r.json();
+  if (!r.ok || d.error) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+
+function renderLive() {
+  $("pick").innerHTML = `<label for="lv-task">task</label><select id="lv-task">${Object.keys(TASK).map(k => `<option value="${k}"${k===state.liveTask?" selected":""}>${TASK[k]}</option>`).join("")}</select>
+    <label for="lv-seed">layout</label><input id="lv-seed" type="number" min="0" step="1" value="${esc(state.liveSeed)}">
+    <button id="lv-rand">Random layout</button><button id="lv-run">Run both agents</button><span id="lv-msg" class="msg" aria-live="polite"></span>`;
+  $("lv-task").addEventListener("change", ev => { state.liveTask = ev.target.value; });
+  $("lv-seed").addEventListener("change", ev => { state.liveSeed = Math.max(0, Math.floor(+ev.target.value || 0)); });
+  $("lv-rand").addEventListener("click", () => { state.liveSeed = 300000 + Math.floor(Math.random() * 100000); $("lv-seed").value = state.liveSeed; });
+  $("lv-run").addEventListener("click", async () => {
+    const msg = $("lv-msg"), q = `task=${encodeURIComponent(state.liveTask)}&seed=${state.liveSeed}`;
+    msg.textContent = "running ...";
+    try {
+      const ours = await api(`/api/run?arm=system&${q}`);
+      const flat = await api(`/api/run?arm=flat&${q}`);
+      state.liveEps = [ours, flat]; msg.textContent = ""; load(); play();
+    } catch (e) { msg.textContent = e.message; }
+  });
+}
+
+function renderAdd() {
+  const a = state.added;
+  $("pick").innerHTML = `<div class="spec">Declared task: <b>DoorKey</b> · done when <b>the agent stands on the goal square</b> · starts when <b>the door is locked</b> · time limit <b>360 steps</b> · may use <b>get_key, open_door, go_to_goal, unlock_door</b> (frozen)</div>
+    <button id="ad-train">Train the DoorKey skill now</button><button id="ad-play"${a ? "" : " disabled"}>Play it on a new layout</button>
+    <span id="ad-msg" class="msg" aria-live="polite">${a ? esc(addedLine(a)) : "Not trained yet in this session."}</span>`;
+  $("ad-train").addEventListener("click", async () => {
+    const msg = $("ad-msg"), btn = $("ad-train"), t0 = performance.now();
+    btn.disabled = true;
+    const tick = setInterval(() => { msg.textContent = `training ... ${((performance.now() - t0) / 1000).toFixed(0)} s`; }, 250);
+    try { state.added = await api("/api/add_task", {method: "POST"}); clearInterval(tick); renderAdd(); }
+    catch (e) { clearInterval(tick); msg.textContent = e.message; btn.disabled = false; }
+  });
+  $("ad-play").addEventListener("click", async () => {
+    const seed = 300000 + Math.floor(Math.random() * 100000);
+    try { state.addEps = [await api(`/api/run?arm=added&task=doorkey&seed=${seed}`)]; load(); play(); }
+    catch (e) { $("ad-msg").textContent = e.message; }
+  });
+}
+
+function addedLine(a) {
+  if (a.state !== "registered") return `Not accepted (${a.state}).`;
+  const h = a.heldout || {};
+  const held = h.successes != null && h.n_episodes != null ? `, held-out ${h.successes}/${h.n_episodes}` : (h.success_rate != null ? `, held-out ${Math.round(h.success_rate * 100)} %` : "");
+  return `Accepted: ${a.own_env_steps} environment steps of its own, ${a.wall_seconds} s including the 50-episode acceptance check${held}.`;
+}
+
 function stop() { state.playing = false; clearInterval(timer); $("play").textContent = "Play"; }
 function play() {
   if (state.playing) return stop();
@@ -242,6 +328,12 @@ document.querySelectorAll("#scenes button").forEach(b => b.addEventListener("cli
 addEventListener("hashchange", () => { hash(); renderClaim(); renderPick(); load(); });
 
 hash(); renderClaim(); renderPick(); load();
+fetch("/api/ping").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.ok) return;
+  state.live = true; state.liveSeed = d.random_seed || state.liveSeed; state.added = d.added || null;
+  document.querySelectorAll('#scenes [data-scene="live"],#scenes [data-scene="add"]').forEach(b => b.hidden = false);
+  hash(); renderClaim(); renderPick(); load();
+}).catch(() => {});
 }
 </script>
 </body>
