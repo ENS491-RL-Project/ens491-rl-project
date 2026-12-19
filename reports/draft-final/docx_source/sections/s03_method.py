@@ -1,0 +1,140 @@
+# Section 3. Claims rows in brackets after each paragraph (comments only).
+
+h1("METHODOLOGY")
+p("The system has two layers: a library of skills that act in the environment, and a recogniser "
+  "that decides which task is running and so which top-level skill to start (Figure 1). This "
+  "section defines the terms the results use: skill, acceptance rule, freezing, mask, the stack "
+  "of active skills, the shared opening and the layout sets. It ends with the simplifying "
+  "assumptions the system rests on.")
+
+fig("system", 6.3,
+    "Figure 1. The system. (a) At the start of an episode a shared skill runs while the recogniser "
+    "reads the observations; (b) the frozen skills of the three known tasks; (c) the stack of "
+    "active skills at one moment of a DoorKey episode.")
+
+# ------------------------------------------------------------------------------------
+h2("3.1 Skills Are Trained Once, Accepted by a Fixed Test, Then Frozen")
+p("A skill is a small neural-network policy together with three conditions: a start condition "
+  "(where it may begin), a goal (the condition that ends it successfully) and a time limit in "
+  "environment steps. A primitive skill chooses MiniGrid actions directly: turn left or right, "
+  "move forward, pick up, drop, or toggle (open a door). A composite skill instead chooses which "
+  "existing skill to run next; those skills are its children. An episode is one attempt at a "
+  "task on a randomly generated layout; it ends when the task's goal is reached or its time "
+  "limit runs out. Every policy sees only the agent's partial view, a 7×7 patch of cells with "
+  "three values each (object, colour and state), normalised to 147 numbers; it is never told "
+  "the task's name.")
+# [M5, X7]
+
+p("Every skill is trained on its own goal, never on the task's reward. It receives "
+  "1 − 0.9 × (steps used / time limit) when its goal is reached and 0 otherwise, so a faster "
+  "success earns more. Primitives are trained with proximal policy optimisation (PPO) [12], a "
+  "standard policy-gradient method, using Stable-Baselines3 [23]; each network has two hidden "
+  "layers of 64 units. The goals and start conditions are written by us (assumption A1).")
+# [M4, M6, M7]
+
+p("A skill is accepted when it passes a fixed test, and then frozen. After each round of "
+  "training it is run on the same 50 layouts, the stopping layouts. It is accepted when it "
+  "succeeds in at least 90 % of them and the lower end of the Wilson 95 % interval [20] is at "
+  "least 80 % (at least 46 of 50 successes), in two evaluations in a row at least one training "
+  "update apart. Its quoted score comes from 50 different layouts, the held-out layouts. A "
+  "frozen skill's weights never change again, but it can still be run, alone or as the child of "
+  "a later skill. Freezing is what protects old skills: a frozen skill cannot forget, because "
+  "nothing updates it.")
+# [M1, M2, M3]
+
+p("Unless stated otherwise, every success rate in this report is measured in deterministic "
+  "execution: each policy takes its most likely action instead of sampling an action from its "
+  "probability distribution. Results are given as counts, such as 49 of 50 episodes, with the "
+  "layout set they come from.")
+# [conventions]
+
+# ------------------------------------------------------------------------------------
+h2("3.2 Higher Skills Choose Among Frozen Lower Skills")
+p("A composite skill makes one decision per child run: it picks a child, the child runs until its "
+  "own goal is reached or its time limit runs out, and then the composite picks again. Each such "
+  "decision is one step of the composite's training, which uses masked PPO [22], PPO restricted "
+  "to the choices allowed at that moment. Any earlier frozen skill, at any level, can be a child, "
+  "and one skill may have several parents: the door-unlocking skill has two (Figure 1b). A "
+  "primitive is at level 0, and a composite is one level above its highest child.")
+# [M7, U10]
+
+p("A mask decides which children are allowed at a given moment. Under the default mask, which we "
+  "call goal-only, a child is available while its goal has not been reached yet; we call such a "
+  "child an available skill. Under the strict mask, used only as a control, a child must also "
+  "satisfy its start condition; on our tasks this leaves exactly the next skill in the task's "
+  "order. Each time a composite runs, it may make only a fixed number of choices of its own, so "
+  "it cannot keep retrying a child that fails. Which skills a composite may choose from is "
+  "declared by us (assumption A2); the composite learns only which one to run next.")
+# [M9, M10, M8]
+
+# ------------------------------------------------------------------------------------
+h2("3.3 One Stack of Active Skills Runs a Hierarchy of Any Depth")
+p("At run time the active skills form a stack: the top-level skill, the child it chose, that "
+  "child's own choice, and so on down to the primitive that acts (Figure 1c). At every "
+  "environment step the goals and time limits are checked from the top down; a finished skill "
+  "and everything below it are removed, and selection descends again until a primitive is on top. "
+  "A chosen child therefore keeps control until its goal is reached, its time limit runs out, or "
+  "a skill above it ends. Nothing in the design fixes the number of levels; our deepest hierarchy "
+  "has three (the DoorKey skill, the door-unlocking skill, and a primitive).")
+# [L10 via U12]
+
+# ------------------------------------------------------------------------------------
+h2("3.4 A Recogniser Selects the Top-Level Skill")
+p("The agent is not told which task it faces. At the start of every episode the same frozen "
+  "skill, the door-unlocking skill, runs on every task; we call this the shared opening (Figure "
+  "1a). Meanwhile a recogniser, a GRU network [10] that reads the last 20 observations, assigns a "
+  "probability to each of the three known tasks. As soon as one probability exceeds a confidence "
+  "threshold of 0.6, that task's top-level skill takes over: the door-unlocking skill for Unlock, "
+  "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
+  "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3).")
+# [K4, K10, R3, X8]
+
+p("The recogniser is retrained each time a task is added, on stored observation episodes of all "
+  "tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
+  "and we use it only here (assumption A7). A second component, an autoencoder that scores how "
+  "new the observations look, runs alongside the recogniser but triggers nothing (Section 4.5).")
+# [K8, N4]
+
+# ------------------------------------------------------------------------------------
+h2("3.5 Training Order, Baseline and Test Layouts")
+p("The tasks were added in the order Unlock, DoorKey, UnlockPickup. For each task we declared "
+  "the new skills it needs, trained them from the bottom up, froze each when it passed the "
+  "acceptance rule, and then retrained the recogniser. The baseline, flat PPO, is one network "
+  "trained with PPO directly on a task's own reward, with the same input and network size. In "
+  "the retention test it is trained on the same three tasks in the same order, each stage "
+  "continuing from the previous stage's weights, until it passes the acceptance rule or reaches "
+  "its step budget.")
+# [X5]
+
+p("Every layout is generated from a numbered seed, and each kind of test uses its own range of "
+  "seeds: stopping and held-out layouts (50 each) for each skill; fresh layouts (100 or 500) for "
+  "tests whose pass rule was fixed in advance; and, for the retention test, one common set of "
+  "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
+  "It has never been run, no number in this report comes from it, and it will be opened once, "
+  "for the Final Report. Together these are the development layouts and the final test set. "
+  "Training settings are listed in Appendix C.")
+# [M3, X10, decision 0015]
+
+# ------------------------------------------------------------------------------------
+h2("3.6 Simplifying Assumptions")
+p("The system rests on seven simplifying assumptions, each chosen to fit a working system into "
+  "one semester:")
+b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
+  "hand. Discovering them automatically is a research field of its own (option-critic [16], "
+  "eigenoptions [17], skill chaining [18], DIAYN [19]); we take it as given.")
+b("**A2. The structure is declared by us.** Which lower skills a higher skill may use is declared "
+  "by hand; the higher skill learns only which one to run next. The library does not grow by "
+  "itself.")
+b("**A3. One task per episode.** The task stays the same for a whole episode; a switch in the "
+  "middle of an episode is not handled.")
+b("**A4. New tasks are announced.** The user declares a new task. The autoencoder's novelty score "
+  "is shown but triggers nothing, because it failed its pre-set criterion (Section 4.5).")
+b("**A5. Retention by freezing.** Old skills are kept by freezing their weights, so the skills "
+  "themselves cannot forget; what we measure is whether the whole system, recognition included, "
+  "still performs the old tasks.")
+b("**A6. One task family.** All tasks come from MiniGrid's key-door-box family and are trained "
+  "in 6x6 rooms; the system knows three top-level tasks.")
+b("**A7. Replay in the recogniser only.** The recogniser is retrained with stored data of earlier "
+  "tasks; the skills use none. The Proposal excluded replay-based methods, so this is a deviation "
+  "from it.")
+# [brief A1-A7; decisions 0021, 0018, 0019, 0022]

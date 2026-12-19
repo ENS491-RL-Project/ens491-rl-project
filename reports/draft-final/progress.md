@@ -2,22 +2,25 @@
 
 Branch `report/draft-final` (from `main` @ `bb240b9`). Brief: Phase 1 ledger, Phase 2 outline (STOP),
 Phase 3 draft/test/build (STOP), Phase 4 demo wording (separate branch, only on Emir's go).
+Target: finished during Sunday 2026-12-20.
 
 | Phase | State | File |
 |---|---|---|
 | 1 Ledger | done 2026-12-19 | `claims.md` |
-| 2 Section map | done 2026-12-19, **waiting for Emir's agreement** | `outline.md` |
-| 3 Draft | not started | `docx_source/` (copy of the PR-II pipeline) |
+| 2 Section map | done; Emir agreed 2026-12-19 (Fig. 1 redrawn without notation; no team roles; licences from package files) | `outline.md` |
+| 3 Draft | in progress | `docx_source/` (copy of the PR-II pipeline), `figures/` |
 | 4 Demo wording | not started (needs Emir's go after Phase 3) | — |
 
 ## Sections drafted
-None yet. Order when drafting: 4 → 3 → 2 → 7 → 5 → 6 → 8 → Appendix → 1.
+- Figures 1–3 (`figures/make_figures.py`; Fig. 3 is a headless-Edge screenshot of the fixed viewer
+  `..\demo_handoff\index.html`, SHA-256 verified, with the repo's `data.js`, scene 1, DoorKey, t = 14).
+- Section 4 (Results), Section 3 (Methodology).
+
+Order still to do: 2 → 7 → 5 → 6 → 8 → Appendix → References → 1; build; reverse outline; reader test.
 
 ## Open [EMIR: ...] items
-- Upload time on 2026-12-20.
-- Team roles for Section 7 (or omit).
-- Licences named in 2.2 (to be checked from each package's licence file).
+None so far.
 
-## Next step
-Wait for Emir's answer on `outline.md`; then copy `reports/progress2/docx_source/` to
-`reports/draft-final/docx_source/` and draft Section 4.
+## Decisions taken while drafting
+- Section 7 has no team roles; one neutral sentence on the team (Emir, 2026-12-19).
+- Licences (2.2) read from the `ens491` env's package metadata (claims X3).
