@@ -77,7 +77,7 @@ p("At run time the active skills form a stack: the top-level skill, the child it
   "environment step the goals and time limits are checked from the top down; a finished skill "
   "and everything below it are removed, and selection descends again until a primitive is on top. "
   "A chosen child therefore keeps control until its goal is reached, its time limit runs out, or "
-  "a skill above it ends. Nothing in the design fixes the number of levels; our deepest hierarchy "
+  "a skill above it ends. Nothing in the design fixes the number of levels, but we tested no more than three: our deepest hierarchy "
   "has three (the DoorKey skill, the door-unlocking skill, and a primitive).")
 # [L10 via U12]
 
@@ -121,13 +121,13 @@ p("Two kinds of seed appear in the results. A training seed fixes the random sta
   "further tests; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
-  "for the Final Report. Together these are the development layouts and the final test set. "
+  "for the Final Report. All layouts except the final test set are called development layouts. "
   "Table 2 lists the training settings.")
 tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, GRU recogniser).",
     ["Setting", "Primitives", "Composites"],
     [
         ["Parallel environments", "8", "8"],
-        ["Steps per update per environment", "256", "256 (door-unlocking, DoorKey); 64 (UnlockPickup and later runs)"],
+        ["Steps per update per environment", "256", "256 (door-unlocking, DoorKey); 64 (UnlockPickup, the added DoorKey skill of Section 4.1)"],
         ["Batch size; epochs per update", "256; 4", "256 or 64, as above; 4"],
         ["Time limit, environment steps", "30 (drop), 60 (door-opening), 120 (others)", "240 (door-unlocking), 360 (DoorKey), 288 (UnlockPickup)"],
         ["Choices allowed per run", "—", "8"],

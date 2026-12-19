@@ -75,8 +75,8 @@ tab("Table 1. The Proposal's objectives, with their intended results, and their 
         ["Task detection without labels: an autoencoder flags new tasks, a GRU identifies known ones",
          "The GRU picks the top-level skill; the autoencoder is shown but triggers nothing"],
         ["Hierarchical reuse: earlier skills used as options by a meta-controller",
-         "Higher skills choose among frozen lower skills, to any depth"],
-        ["Planning over options (stretch goal)", "Not attempted"],
+         "Higher skills choose among frozen lower skills (three levels so far)"],
+        ["Planning over options, that is, working out a sequence of skills before acting (stretch goal)", "Not attempted"],
         ["A graphical interface to inspect the agent's decisions", "A recorded-run viewer"],
     ], [5.2, 4.4])
 
@@ -92,10 +92,7 @@ p("The main constraints were compute and time. All training ran on the team memb
 
 p("Economic, environmental and health-safety constraints are minor for a software project that "
   "runs only in simulation; the one resource used is electricity for computation, estimated in "
-  "Section 4.9. No engineering standard or code applies beyond the licences of the software we "
-  "use. MiniGrid and Streamlit (used for an earlier interface prototype) are under the Apache 2.0 "
-  "licence, Gymnasium (the standard environment interface), Stable-Baselines3 "
-  "[23] and its extension sb3-contrib under the MIT licence, and PyTorch under a BSD licence; all "
-  "allow "
-  "research use and the publication of our code.")
+  "Section 4.9. No engineering standard applies beyond our software's licences: MiniGrid is under "
+  "Apache 2.0, Stable-Baselines3 [23] and its extension sb3-contrib under MIT, and PyTorch under "
+  "BSD. All allow research use and publishing our code.")
 # [X3]

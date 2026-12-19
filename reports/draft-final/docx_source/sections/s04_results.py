@@ -67,16 +67,15 @@ p("The learned choice of the next skill matters under the default mask. Under th
   "may be chosen whenever its goal has not been reached yet (Section 3.2). On 500 fresh layouts "
   "the UnlockPickup skill succeeded in 486 episodes (97 %; Wilson 95 % interval 95–98 %), taking "
   "31 steps on average; choosing "
-  "uniformly at random among the available skills succeeded in 359 to 375 of 500 (72–75 %, one "
-  "random run per training seed) and took 139 to 148 steps. The lower-level skills acted deterministically in "
+  "uniformly at random among the available skills succeeded in 359 to 375 of 500 (72–75 %, three "
+  "random runs) and took 139 to 148 steps. The lower-level skills acted deterministically in "
   "both. Under the strict mask, which also requires a skill's start condition to hold, only the "
   "next skill in the task's order is available, so \"random\" choice there simply follows the "
   "hand-coded order and ties the learned "
   "selector: 49 of 50 held-out episodes in 29 steps, exactly as the learned selector under the "
   "default mask. The learned selector thus reaches, without being given it, the performance that "
   "the hand-written order of the strict mask provides. When that order is known and written into "
-  "the mask, learning adds nothing; it matters when only the goals are declared. DoorKey shows the same pattern (Table 4), "
-  "with one random run per training seed. A training seed here retrains only the selector; the "
+  "the mask, learning adds nothing; it matters when only the goals are declared. DoorKey shows the same pattern (Table 4). A training seed here retrains only the selector; the "
   "frozen children are the same in every run.")
 # [U3, U4, U5, X1]
 
@@ -107,7 +106,8 @@ p("Once its parts exist, a new task can be added in seconds; the parts themselve
   "on the whole DoorKey task instead, which amounts to flat PPO rewarded by our own goal, took 300,000 to 480,000 steps (172 to 279 seconds) for "
   "the same 100 of 100 fresh episodes on each of three seeds. The first figure leaves out the 611,817 steps already spent on the four "
   "frozen skills it reuses, more than the single primitive needed, and the choice of those four "
-  "was ours. Adding a task is cheap only when the library already exists for other reasons.")
+  "was ours. DoorKey is also a task the library already knew, so this shows the cost of adding, "
+  "not transfer to an unfamiliar task. Adding a task is cheap only when the library already exists for other reasons.")
 # [G1, G2, G3, G5]
 
 # ------------------------------------------------------------------------------------
@@ -124,7 +124,7 @@ p("Adding tasks does not break the earlier ones end to end. After each task was 
 
 p("Retraining the recogniser after each new task cost the old tasks nothing. The recogniser is "
   "the only part that changes between stages, so we compared every old-task result with a run in "
-  "which the correct top-level skill is given directly. In all nine comparisons the two agreed "
+  "which the correct top-level skill is given from the first step, without the shared opening. In all nine comparisons the two agreed "
   "on every episode.")
 # [T1, T2, T4, T15, T16, T17]
 
@@ -363,7 +363,7 @@ p("Reuse has not yet made training clearly cheaper overall. We measure cost in e
   "therefore costs at least 1.26 times as much as the new skills, or at least 1.07 times as much "
   "counting the reused skill; both are lower bounds only because flat PPO's cost is censored. Through Unlock and DoorKey "
   "together there is no advantage: the hierarchy cost 0.56 to 0.77 million steps and flat PPO 0.65 to 0.90 "
-  "million (three training seeds). The 2.38 million is the cost of building the UnlockPickup skills again, knowing how; "
+  "million (one separate network per task, three training seeds). The 2.38 million is the cost of building the UnlockPickup skills again, knowing how; "
   "finding out how to train the box-picking skill cost about 28.5 million steps, which this "
   "comparison leaves out. A matched "
   "comparison over five seeds was not run (Appendix C).")

@@ -63,7 +63,8 @@ p("At the supervisor meeting of 1 December 2026 the scope was reduced to a worki
 tab("Table 7. What was planned and what was done.",
     ["Item", "Planned in", "Outcome"],
     [
-        ["Progressive-Network columns and lateral transfer", "Proposal", "Tested; dropped (no measurable benefit)"],
+        ["Progressive-Network columns", "Proposal", "Replaced by the skill library in October"],
+        ["Progressive-Network lateral transfer", "Proposal", "Tested; dropped (no measurable benefit)"],
         ["Autoencoder novelty detection", "Proposal", "Partial; failed its pre-set criterion, triggers nothing"],
         ["GRU task identification", "Proposal", "Done for three known tasks"],
         ["Hierarchical reuse of skills", "Proposal", "Done on DoorKey and UnlockPickup"],

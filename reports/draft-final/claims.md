@@ -239,6 +239,8 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X36 | time limits: get_key 120, open_door 60, go_to_goal 120, drop_held 30, pickup_box 120, unlock_door 240, solve_doorkey 360, unlock_pickup 288; `max_decisions` 8 for the three composites | `runs/v2/*/meta.json` → `timeout`, `max_decisions`; `pickup_box_s3_s45.json` | Table 2 |
 | X37 | composite PPO: frozen `unlock_door`, `solve_doorkey` used `n_steps` 256, batch 256; `unlock_pickup`, H-6.8 re-runs and growth 64 / 64 (corrects M11) | `runs/v2/{1-1,2-1,2-2}_*/meta.json` → `ppo`; `solve_doorkey_h68_s42.json` | Table 2, Table C1 |
 | X38 | small learning rate (3e-5) DoorKey after the stage: 0 / 0 / 0 / 60 of 100 (seeds 42/44/45/46) | probe plan Result table | §4.2 |
+| X39 | AE recall 0.81–1.00 and AUC 0.971–0.974 with UnlockPickup held out (shared 0.971–0.973, per-task 0.972–0.974), original scenes | `ae_plan_s*/report.json` → `rows` | Table B3 |
+| X40 | flat 650,000–900,000 = flat Unlock run + flat DoorKey run, separate networks, seeds 42–44 | [K7–K9] PR-II ledger | §4.9, Table C1 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)
