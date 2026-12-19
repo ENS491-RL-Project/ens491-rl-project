@@ -23,13 +23,18 @@ python scripts/eval_scaling_probe.py # writes runs/v2/scaling_probe_doorkey.json
   DoorKey-8x8, DoorKey-16x16.
 - Scaling probe: frozen `solve_doorkey`, deterministic, root supplied, layouts 212000–212049.
 
-## Scenes (claims and caveats as in `index.html`)
-| Scene | Claim | Caveat |
-|---|---|---|
-| 1 Full system | The agent identifies a known task from what it sees and runs the right frozen skill hierarchy. | Recognition waits until the shared observer (`unlock_door`) has opened the door; in Unlock the observer itself finishes the task before the root is chosen. |
-| 2 Full depth | Composites reuse frozen skills as options: `solve_doorkey` runs `unlock_door`, which runs `get_key` and `open_door`, then `go_to_goal`. | Which lower skills a composite may use was declared by us (assumption A2). The learned choice beats a random choice among available skills (UnlockPickup: 486/500 vs 359–375/500 fresh episodes, about 4.6× fewer steps); only under a stricter mask that also checks each skill's start condition does random choice tie it. |
-| 3 Retention | Old tasks are retained in our system after a task is added; the flat network loses DoorKey and Unlock (3 seeds, 100 layouts each). | Our skills cannot forget by construction (frozen weights), and the classifier is retrained with full replay ([0022](../kb/decisions/0022-recognition-uses-replay.md)). The flat loss is a collapse while training on a task it did not learn within its budget, not a fair continual-learning baseline. |
-| 4 Where it fails | DoorKey with the same skills: 6x6 50/50, 8x8 18/50, 16x16 3/50. BlockedUnlockPickup: `open_door` cannot get through the ball; no skill moves it. | Single recorded episodes are examples; the probe is the measurement. Causes on big maps not separated (timeouts tuned to 6x6 vs navigation). With the ball moved, `get_key` also failed near it (W2). |
+## Scenes (questions, claims and caveats as in `index.html`)
+Rewritten 2026-12-20 in plain language for viewers who do not know the project: each scene states the
+question it answers, no experiment codes, and a glossary at the bottom of the page defines layout,
+skill, frozen, stack, task classifier, flat PPO and steps. Flat PPO panes are titled by what the network
+had learned ("just after learning DoorKey", "after then training on UnlockPickup"), not by stage number.
+
+| Scene | Question | Claim | Caveat |
+|---|---|---|---|
+| 1 Full system | Can the agent tell which task it is in, and solve it, without being told? | The agent recognises a known task from what it sees and runs the right set of frozen skills. | Recognition happens only after the door is open, because before that the three tasks look alike. In Unlock, opening the door already finishes the task, so the task's own skill is never needed. |
+| 2 Full depth | Are skills really built out of earlier skills, several levels deep? | Skills are reused as building blocks: solve_doorkey calls unlock_door, which calls get_key and then open_door; then solve_doorkey calls go_to_goal. Three levels, all frozen. | We chose which lower skills each skill may call; the agent learns only when to call which. Its learned choices beat random choices (UnlockPickup: 486 of 500 episodes vs 359–375 of 500, with about 4.6× fewer steps). Under a stricter rule that offers only skills whose starting condition holds, random choice does as well. |
+| 3 Retention | When a new task is learned, are the old ones forgotten? | Our agent still solves old tasks after new ones are added. The flat network forgets: after training on UnlockPickup it loses DoorKey and Unlock (measured on 3 training runs, 100 layouts each). | Our skills cannot forget by design (their weights are frozen), and the task classifier is retrained on stored data from all tasks. The flat network never managed to learn UnlockPickup in its training budget and forgot the old tasks during that failed training, so this is not a fair comparison with methods built to prevent forgetting. |
+| 4 Where it fails | Where does it stop working? | We know the limits. DoorKey on 6x6: 50 of 50 episodes; 8x8: 18 of 50; 16x16: 3 of 50. With the ball in front of the door, open_door cannot get through and runs out of time; no skill in the library can move the ball. | Each recorded episode is one example; the counts above are the measurement. We have not separated why big rooms fail (time limits set for 6x6, or finding the way). In earlier experiments where the ball was moved aside, get_key also failed when the ball was near it. |
 
 ## Reproduction (2026-12-19, Windows, CPU)
 Every episode outcome and the scaling probe matched the advisor's run; pytest 368 passed;
@@ -49,10 +54,10 @@ top-level skill over the four frozen skills with `SkillLifecycle(...).run(spec, 
 "composite_first")`, as `run_growth_pilot.py` does). Scenes 5 and 6 appear only when the page is
 opened from the server; opened by double-click, the viewer is the recorded viewer above.
 
-| Scene | Claim | Caveat |
-|---|---|---|
-| 5 Live | The recorded scenes are not hand-picked: you choose the layout, and the whole system runs on it, end to end. | Layouts of the final test set are refused. On development layouts our system missed the goal in 2 of 100 Unlock, 0 of 100 DoorKey and 2 to 6 of 100 UnlockPickup episodes, so a failure here can happen. |
-| 6 Add a task | Subgoals and the skills it may use come from us (assumption A1, A2); with those parts in the library, the new skill is trained and accepted in under a minute on a laptop CPU, acceptance check included. | DoorKey is already a known task, so this shows the cost of adding a task, not transfer to an unfamiliar one. The four frozen skills it uses cost 611,817 environment steps beforehand. |
+| Scene | Question | Claim | Caveat |
+|---|---|---|---|
+| 5 Live | Were the recorded episodes picked to look good? | The recorded scenes are not hand-picked: on a layout you choose, the whole system runs end to end. | Layouts kept for our final test are refused, so they stay unseen. On the layouts we used during development our agent missed the goal in 2 of 100 Unlock, 0 of 100 DoorKey and 2 to 6 of 100 UnlockPickup episodes, so a failure here can happen. |
+| 6 Add a task | Once the building blocks exist, how much does it cost to add a task? | With the building blocks in place, the new skill is learned and passes its test in under a minute on a laptop CPU. We supply the goal and the list of usable skills; the agent learns when to use each. | DoorKey is a task the library already knows, so this shows the cost of adding a task, not of learning a truly unfamiliar one. The four skills it reuses cost 611,817 environment steps to learn beforehand. |
 
 - **Final-test guard:** seeds of `docs/protocols/final_test_v1.json` (and seeds outside
   0…2³¹−1) are refused with HTTP 400; the viewer shows the message.
