@@ -10,8 +10,9 @@ p("We built a library of frozen skills for MiniGrid's key-door-box tasks, in whi
   "learned choice of the next skill beats random choice among the available skills, and it "
   "matches the order that the strict mask hand-codes. "
   "After three tasks were added in sequence, the full system kept every earlier task at its "
-  "earlier success rate; the skills are frozen, so what this measures is the recogniser starting "
-  "the right skill. One flat PPO network, trained on the same sequence, ended at 0 on DoorKey in "
+  "earlier success rate; the skills are frozen, so this checks that the whole system still starts "
+  "and runs the right skill, an easy test on these two old tasks; the substantive contrast is "
+  "with flat PPO. One flat PPO network, trained on the same sequence, ended at 0 on DoorKey in "
   "all three seeds (one had never passed it) and on Unlock in two, while training on a task that "
   "gave it no reward. The recogniser identified the known task in 96 to 100 % of "
   "episodes, after a shared opening.")

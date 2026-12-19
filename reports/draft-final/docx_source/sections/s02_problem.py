@@ -20,8 +20,8 @@ p("Hierarchical RL composes skills, usually inside one task. An option [11] is a
   "comes closer to our aim: CompoNet, a network of self-composing policies [14], and the "
   "Hierarchical Orchestra of Policies [15] freeze earlier policies and combine them for new "
   "tasks, and Nayyar and Srivastava [13] invent options for continual planning. In the literature "
-  "we reviewed for the Proposal and this report, we did not find a library that grows across "
-  "tasks and in which compositions learned for one task are themselves children of skills for "
+  "we reviewed for the Proposal and this report, we did not find a library that grows, here by "
+  "hand-declared steps, across tasks and in which compositions learned for one task are themselves children of skills for "
   "later tasks.")
 
 p("Recognising the task without a label has mostly been studied as novelty detection. An "

@@ -85,7 +85,8 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "skill, the door-unlocking skill, runs on every task; we call this the shared opening (Figure "
   "2a). Meanwhile a recogniser, a GRU network [10] that reads the last 20 observations, assigns a "
   "probability to each of the three known tasks. When the opening has finished and one "
-  "probability exceeds a confidence threshold of 0.6, that task's top-level skill takes over: the door-unlocking skill for Unlock, "
+  "probability exceeds a confidence threshold of 0.6, the most probable task is taken and its "
+  "top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3).")
 # [K4, K10, R3, X8]
@@ -140,7 +141,7 @@ p("The system rests on seven simplifying assumptions, each chosen to fit a worki
   "the time available:")
 b("**A1. Subgoals are written by us.** Each skill's goal and start condition are declared by "
   "hand. Discovering them automatically is a research field of its own (option-critic [16], "
-  "eigenoptions [17], skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
+  "eigenoptions, options derived from the structure of the state space [17], skill chaining [18], DIAYN, \"diversity is all you need\" [19]); we take it as given.")
 b("**A2. The structure is declared by us.** Which lower skills a higher skill may use is declared "
   "by hand; the higher skill learns only which one to run next. The library does not grow by "
   "itself.")

@@ -78,8 +78,8 @@ tab("Table 7. What was planned and what was done.",
 h2("7.5 What We Learned")
 p("Three practices helped most. Writing each experiment's pass criterion down before running it "
   "kept us from reading results to fit our hopes, and let a negative result end a line of work "
-  "quickly; where we changed a rule, as for the box-picking skill, the change was written down "
-  "and is reported with the result it affects. Keeping a table that traces every reported number to its result file made each report "
+  "quickly. Where we changed a rule after a failure, as for the box-picking skill, the change was "
+  "written down before it was used and is reported as such. Keeping a table that traces every reported number to its result file made each report "
   "checkable. Recording each design change as a short written decision let parallel work streams "
   "stay consistent with each other. The main lesson on planning is that one hard component, here "
   "the box-picking skill, can take most of a plan's time; a time limit per experiment, set in "

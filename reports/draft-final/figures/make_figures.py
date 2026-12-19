@@ -107,8 +107,8 @@ def fig0_tasks(out: Path) -> None:
 
 # ----------------------------------------------------------------------------- Fig. 1
 PLAIN = {
-    "get_key": "pick up key", "open_door": "open door", "go_to_goal": "go to goal",
-    "drop_held": "drop object", "pickup_box": "pick up box", "unlock_door": "unlock door",
+    "get_key": "key-fetching", "open_door": "door-opening", "go_to_goal": "go-to-goal",
+    "drop_held": "drop", "pickup_box": "box-picking", "unlock_door": "door-unlocking",
     "solve_doorkey": "DoorKey skill", "unlock_pickup": "UnlockPickup skill",
 }
 NODE_DIRS = {
@@ -141,7 +141,7 @@ def fig1_system(out: Path) -> None:
     _panel(ax, 0.0, 4.1, "(a) Recognising the task at the start of an episode")
     steps = [
         ("Episode starts", "task name\nnot given"),
-        ("Shared opening", "unlock-door skill runs\n(same on every task)"),
+        ("Shared opening", "door-unlocking skill runs\n(same on every task)"),
         ("Recogniser (GRU)", "reads the last 20\nobservations"),
         ("Top-level skill chosen", "Unlock, DoorKey or\nUnlockPickup"),
     ]
@@ -180,12 +180,12 @@ def fig1_system(out: Path) -> None:
     for lab, y in (("level 2", 2.30), ("level 1", 1.46), ("level 0", 0.50)):
         ax.text(0.0, y, lab, fontsize=7.5, color=INK_2, va="center")
     ax.text(0.0, 0.08, "Arrow: may choose. Orange: a composite skill; DoorKey and UnlockPickup\n"
-            "skills, and unlock door, are the top-level skills of the three tasks.",
+            "skills, and door-unlocking, are the top-level skills of the three tasks.",
             fontsize=7.5, color=INK_2, va="center", linespacing=1.2)
 
     # (c) active stack
     _panel(ax, 4.3, 2.72, "(c) The active stack, one moment")
-    stack = ["DoorKey skill", "unlock door", "pick up key"]
+    stack = ["DoorKey skill", "door-unlocking", "key-fetching"]
     sx, sw, sh = 4.75, 1.2, 0.34
     for i, t in enumerate(stack):
         y = 2.15 - i * 0.62

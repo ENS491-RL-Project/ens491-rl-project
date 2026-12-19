@@ -80,6 +80,21 @@ could grade without asking. **Not passed:** a few terms still unexplained at fir
 
 Executive Summary shortened from 383 to about 300 words.
 
-## Round 4 (report_v4)
+## Round 4 (report_v4, body 20 pages)
+
+**Findings and main points:** both found the three findings and every section's main point; both
+could grade without asking. **Not passed:** a handful of items.
+
+| Reported | Changed |
+|---|---|
+| What the box-picking skill's written test required (both) | 4.1 states the test: ≥ 90 % sampled from both start-state sets, Wilson lower bound ≥ 95 % deterministic from hand-over states; ten runs, six passed, first kept |
+| Skill names vary between figure, text and tables (B) | One name per skill everywhere (key-fetching, door-opening, go-to-goal, drop, box-picking, door-unlocking); Figure 2 relabelled |
+| Section 8 vs 4.2 on what retention measures (B) | Section 8 now matches 4.2: an easy test on the old tasks; the substantive contrast is with flat PPO |
+| What learning buys when the order is known (B) | 4.1: nothing when the order is written into the mask; it matters when only goals are declared |
+| "Pass criteria fixed before each experiment" vs the exception (B) | Sections 6 and 7.5: the exception was written after the failure and before use, reported as such |
+| Seeds 45–46, ball tests with top-level skill given, mean steps over all episodes, "most probable task", eigenoptions, duplicated phrase (both) | Fixed in place |
+| Empty table of contents (both) | Extraction artefact: the builder leaves a TOC field that Word fills on opening; round 5 reads the Word-saved file |
+
+## Round 5 (report_v5, body 20 pages)
 
 Pending.

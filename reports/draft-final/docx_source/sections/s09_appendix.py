@@ -24,7 +24,7 @@ tab("Table A1. Design decisions and their status on 19 December 2026.",
         ["0010", "Design questions are settled by experiment", "Accepted"],
         ["0011", "Box-picking skill: half of training starts from the parent's hand-over states", "Accepted"],
         ["0012", "Number reserved; not written", "—"],
-        ["0013", "Lateral test: source is the frozen open-door skill, with an untrained control", "Accepted"],
+        ["0013", "Lateral test: source is the frozen door-opening skill, with an untrained control", "Accepted"],
         ["0014", "A skill that never met the acceptance rule may be frozen on a test fixed in advance, for one named parent", "Accepted"],
         ["0015", "Final test set: reserved layouts, opened once per finished system", "Accepted"],
         ["0016", "A parent records its children's weight fingerprints; a mismatch on loading is an error", "Accepted"],
@@ -47,21 +47,21 @@ p("Table B1 lists the eleven frozen skills with their held-out scores. Eight of 
   "but scores 43 of 50 on the held-out layouts, which are different layouts. The box-picking "
   "skill never passed the rule and was admitted under decision 0014 (Section 4.1). A held-out "
   "score is measured from the skill's own training start states, so a skill can score below a "
-  "parent that uses it (go to goal 46/50, DoorKey skill 50/50).")
+  "parent that uses it (go-to-goal skill 46/50, DoorKey skill 50/50).")
 tab("Table B1. Frozen skills: held-out successes of 50 (deterministic, layouts 20000–20049), "
     "re-scored before this report; the ten with an earlier recorded score were unchanged (the "
     "box-picking skill, frozen under the exception, had none).",
     ["Skill", "Level", "Held-out", "Used in"],
     [
-        ["pick up key (`get_key`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
-        ["open door (`open_door`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
-        ["go to goal (`go_to_goal`)", "0", "46/50", "DoorKey"],
-        ["drop object (`drop_held`)", "0", "50/50", "UnlockPickup"],
-        ["pick up box (`pickup_box`)", "0", "41/50", "UnlockPickup (exception)"],
-        ["pick up yellow key (`get_key_yellow`)", "0", "47/50", "colour-matching task"],
-        ["pick up blue key (`get_key_blue`)", "0", "43/50", "colour-matching task"],
-        ["open door, two-key room (`open_door_tk`)", "0", "47/50", "colour-matching task"],
-        ["unlock door (`unlock_door`)", "1", "49/50", "Unlock (top level), DoorKey, UnlockPickup"],
+        ["key-fetching (`get_key`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
+        ["door-opening (`open_door`)", "0", "50/50", "Unlock, DoorKey, UnlockPickup"],
+        ["go-to-goal (`go_to_goal`)", "0", "46/50", "DoorKey"],
+        ["drop (`drop_held`)", "0", "50/50", "UnlockPickup"],
+        ["box-picking (`pickup_box`)", "0", "41/50", "UnlockPickup (exception)"],
+        ["key-fetching, yellow key (`get_key_yellow`)", "0", "47/50", "colour-matching task"],
+        ["key-fetching, blue key (`get_key_blue`)", "0", "43/50", "colour-matching task"],
+        ["door-opening, two-key room (`open_door_tk`)", "0", "47/50", "colour-matching task"],
+        ["door-unlocking (`unlock_door`)", "1", "49/50", "Unlock (top level), DoorKey, UnlockPickup"],
         ["DoorKey skill (`solve_doorkey`)", "2", "50/50", "DoorKey (top level)"],
         ["UnlockPickup skill (`unlock_pickup`)", "2", "49/50", "UnlockPickup (top level)"],
     ], [3.8, 0.8, 1.2, 3.6])
@@ -96,7 +96,7 @@ tab("Table B3. Autoencoder novelty by held-out task (original scenes, three seed
 p("Table B4 shows which skill was running when the DoorKey hierarchy failed in larger rooms.")
 tab("Table B4. DoorKey skill in larger rooms (50 episodes each, layouts 212000–212049, top-level "
     "skill supplied, deterministic): failures by the skill active at the end.",
-    ["Room", "Successes", "go to goal", "pick up key", "open door"],
+    ["Room", "Successes", "go-to-goal", "key-fetching", "door-opening"],
     [
         ["6x6", "50/50", "—", "—", "—"],
         ["8x8", "18/50", "22", "7", "3"],

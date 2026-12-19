@@ -31,7 +31,8 @@ h2("4.1 Frozen Skills Are Reused Unchanged in New Tasks")
 p("The door-unlocking skill was learned once, on the Unlock task, and then runs unchanged inside "
   "two harder tasks. In DoorKey it is chosen by the DoorKey skill, which adds a skill that walks "
   "to the goal square; in UnlockPickup it is chosen by the UnlockPickup skill, which adds skills "
-  "that drop the key (the agent can carry only one object) and pick up the box (Figure 2b). The DoorKey hierarchy is three levels deep "
+  "that drop the key (the agent can carry only one object) and pick up the box (Figure 2b), the "
+  "drop skill and the box-picking skill. The DoorKey hierarchy is three levels deep "
   "and succeeded in 50 of 50 held-out episodes (deterministic) on each of three training seeds.")
 # [U10, U12]
 
@@ -51,9 +52,12 @@ p("Two further qualifications change how the 49 of 50 should be read. First, the
   "seeds of the UnlockPickup skill produced selectors (a composite's learned policy) that act "
   "identically on every test episode, so they are one result, not three. Second, the box-picking "
   "skill never passed the acceptance rule in training and was admitted under an exception that "
-  "we wrote down before using it. We trained it ten times and kept one of the six runs that met "
-  "that written test, chosen by its success from the states in which its parent hands over "
-  "control: 485 of 488 deterministic episodes on the 500 layouts used to choose "
+  "we wrote down after it had failed the rule and before using it. The written test asked, on 500 "
+  "layouts, for at least 90 % success with sampled actions both from its own start states and from "
+  "the states in which its parent hands over control, and for a Wilson lower bound of at least "
+  "95 % from the hand-over states with deterministic actions. We trained the skill ten times; six "
+  "runs met the test, and we kept the first of them. From the hand-over states it succeeded in "
+  "485 of 488 deterministic episodes on the 500 layouts used to choose "
   "it (in 12 of them the parent never reached that state). This is a selection figure, not an "
   "independent score. Started from its own training start states instead, it succeeds in 41 of "
   "50 held-out episodes.")
@@ -70,7 +74,8 @@ p("The learned choice of the next skill matters under the default mask. Under th
   "hand-coded order and ties the learned "
   "selector: 49 of 50 held-out episodes in 29 steps, exactly as the learned selector under the "
   "default mask. The learned selector thus reaches, without being given it, the performance that "
-  "the hand-written order of the strict mask provides. DoorKey shows the same pattern (Table 4), "
+  "the hand-written order of the strict mask provides. When that order is known and written into "
+  "the mask, learning adds nothing; it matters when only the goals are declared. DoorKey shows the same pattern (Table 4), "
   "with one random run per training seed. A training seed here retrains only the selector; the "
   "frozen children are the same in every run.")
 # [U3, U4, U5, X1]
@@ -78,7 +83,7 @@ p("The learned choice of the next skill matters under the default mask. Under th
 tab("Table 4. Reuse results: the learned selector beats random choice under the default mask and "
     "ties it under the strict mask. Skills act deterministically; random selectors choose uniformly; "
     "flat PPO censored at its budget.",
-    ["Task and selector", "Layouts", "Successes", "Mean steps"],
+    ["Task and selector", "Layouts", "Successes", "Mean steps (all episodes)"],
     [
         ["DoorKey, learned (3 seeds)", "50 held-out", "50/50 each", "14.2"],
         ["DoorKey, random among available", "50 held-out", "41–46/50", "113–143"],
@@ -94,7 +99,7 @@ tab("Table 4. Reuse results: the learned selector beats random choice under the 
 
 p("Once its parts exist, a new task can be added in seconds; the parts themselves cost far more. "
   "In a separate test we declared "
-  "a new DoorKey skill over four frozen skills (pick up key, open door, go to goal, unlock door) "
+  "a new DoorKey skill over four frozen skills (the key-fetching, door-opening, go-to-goal and door-unlocking skills) "
   "and trained only its choices. It passed the acceptance rule after 33,741 to 46,945 environment "
   "steps of its own, 8.8 to 14.2 seconds of training on a laptop CPU (three seeds), and succeeded "
   "in 100 of 100 fresh episodes on every seed (deterministic). Training a single new primitive "
@@ -111,7 +116,7 @@ p("After three tasks were added one after another, the full system kept every ea
   "layouts per task (deterministic; Figure 3). Our system, recognition included, succeeded in 98 "
   "of 100 Unlock episodes and 100 of 100 DoorKey episodes at every stage, on all three training "
   "seeds; between stages only the recogniser changes, because it is retrained after each new "
-  "task. Table 5 covers training seeds 42 to 44, for which the recogniser was trained. On every one of the nine old-task comparisons its success equalled that of a run in "
+  "task. On every one of the nine old-task comparisons its success equalled that of a run in "
   "which the correct top-level skill is given directly: no episode succeeded in one run and "
   "failed in the other. Two facts limit what this shows. The "
   "skills are frozen, so they cannot forget by construction; what is measured is whether the "
@@ -131,7 +136,8 @@ p("One flat PPO network trained on the same sequence lost its earlier tasks. In 
   "seeds it fell to 0 of 100 on both Unlock and DoorKey after its UnlockPickup stage. The third "
   "seed kept Unlock (91 of 100) and fell from 68 to 0 on DoorKey; its DoorKey stage had ended at "
   "its budget of 1.5 million steps without passing the acceptance rule. "
-  "Two further flat training seeds, 45 and 46, also ended at 0 on both earlier tasks.")
+  "Two further flat training seeds, 45 and 46, also ended at 0 of 100 on both earlier tasks; the "
+  "hierarchy and the recogniser were trained on seeds 42 to 44 only.")
 # [T5, T6, T8, T10]
 
 p("Table 5 gives the full matrix behind Figure 3, together with the run in which the correct "
@@ -193,7 +199,7 @@ p("Without the shared opening, Unlock and UnlockPickup cannot be told apart from
   "observations. In a scripted control in which the agent only turned in place at the start of an episode, the recogniser "
   "identified Unlock in 0 to 41 % and UnlockPickup in 3 to 21 % of episodes (range over three "
   "training seeds, 100 episodes per "
-  "task, three training seeds; DoorKey stayed at 100 %), because some starts of the two tasks look identical from where the agent stands.")
+  "task; DoorKey stayed at 100 %), because some starts of the two tasks look identical from where the agent stands.")
 # [K5, X8]
 
 p("Recognition is decided once per episode. Detecting a change of task in the middle of an "
@@ -209,7 +215,7 @@ p("A Progressive-Network lateral connection gave no measurable speed-up, so the 
   "without it. In Progressive Networks [7] a new network also reads the hidden layers of earlier, "
   "frozen networks through learned lateral connections, so that it can reuse their features. We "
   "trained the go-to-goal skill ten times in each of three ways: with no lateral connection, with "
-  "one from the frozen open-door skill, and with one from an untrained network of the same shape, "
+  "one from the frozen door-opening skill, and with one from an untrained network of the same shape, "
   "a control for the extra parameters. The median number of environment steps needed to pass the "
   "acceptance rule was 190,464, 178,176 and 184,320 respectively; one run with the lateral "
   "connection never passed within its budget of 401,408 steps and is counted at that budget.")
@@ -220,9 +226,8 @@ p("The difference is not significant, and the test could have detected a reducti
   "Wilcoxon signed-rank test [21] on the paired training seeds found no advantage of "
   "the lateral connection over none (p = 0.47) or over the untrained control (p = 0.35). The rule "
   "fixed in advance also required the median of the paired ratios of steps to be 0.80 or less; it "
-  "was 0.98. Estimated by simulation from the measured spread of the runs without a lateral "
-  "connection, with "
-  "the spread we measured, the test would have detected a true reduction of 25 % about 8 times in "
+  "was 0.98. A simulation based on the spread of the runs without a lateral connection shows "
+  "that the test would have detected a true reduction of 25 % about 8 times in "
   "10, so smaller effects are not excluded. The result covers one pair of skills and one measure.")
 # [P2, P3]
 
@@ -258,7 +263,8 @@ p("Novelty detection failed when Unlock was held out, the one task whose scenes 
 h2("4.6 Where the System Stops")
 p("Reuse fails when a ball blocks the door. In BlockedUnlockPickup a ball stands in front of the "
   "door and must be moved first, and all our skills were trained without a loose ball in the "
-  "room. When a script moved the ball out of the way at the start of the episode, so that the "
+  "room. With the top-level skill given, and a script moving the ball out of the way at the start "
+  "of the episode so that the "
   "agent never had to, the UnlockPickup skill succeeded in "
   "132 of 500 episodes, against 483 of 500 on the same 500 test layouts with the ball removed "
   "(deterministic). Most failures began at the first skill in the sequence: the key-fetching "
@@ -308,7 +314,7 @@ p("Figure 4 shows one recorded DoorKey episode, which also illustrates the whole
 
 fig("viewer", 5.2,
     "Figure 4. The recorded-run viewer during a DoorKey episode. The shared opening is running "
-    "(the door-unlocking skill has chosen its open-door child) and the recogniser already gives "
+    "(the door-unlocking skill has chosen its door-opening child) and the recogniser already gives "
     "DoorKey almost 100 %.")
 
 # ------------------------------------------------------------------------------------
