@@ -36,8 +36,8 @@ p("Work on that design made little progress between June and September 2026, and
   "behind it. The supervisor had asked, in April, for a controller that can call controllers to "
   "any depth as the priority, while the plan had made it a stretch goal. And the plan had left "
   "open how levels are created and how the end of a skill passes up through levels. The new "
-  "design is the one of Section 3: every learned skill, primitive or composite, becomes a frozen "
-  "node that later skills can choose. Its stack of active skills and the first three-level "
+  "design is the one of Section 3: every learned skill, primitive or composite, is frozen and "
+  "can then be chosen by later skills. Its stack of active skills and the first three-level "
   "hierarchy, for DoorKey, were working on 1 and 2 October 2026. Progressive Networks moved off "
   "the critical path, to be tested as an option, and FourRooms was removed from it.")
 # [X6, Z3]
@@ -69,7 +69,7 @@ tab("Table 7. What was planned and what was done.",
         ["Hierarchical reuse of skills", "Proposal", "Done on DoorKey and UnlockPickup"],
         ["Reuse on BlockedUnlockPickup", "November plan", "Negative result: a ball breaks the skills"],
         ["Retention test against flat PPO", "November plan", "Done"],
-        ["Automatic growth of the library", "October plan", "Out of scope since December; future work"],
+        ["Automatic growth of the library", "Proposal", "Out of scope since December; future work"],
         ["FourRooms", "Progress Report I", "Removed from the critical path in October"],
         ["Planning over options", "Proposal (stretch)", "Not attempted"],
         ["Graphical interface", "Proposal", "Recorded-run viewer"],

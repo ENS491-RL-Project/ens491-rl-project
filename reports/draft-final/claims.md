@@ -231,6 +231,10 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X28 | flat seed 43: Unlock 96 → 22 (stage 2) → 91 (stage 3); its UnlockPickup stage 81 | T5, T7 | §4.2 |
 | X29 | mean episode length (all episodes, `evaluation.py` line 240): UnlockPickup learned / strict-mask random, held-out 29.02 (Table: 29.0); fresh 31.05 (31.1); growth DoorKey fresh 13.37 (13.4) | `w1b_unlock_pickup_s*.json` → `arms.*.mean_length`; `_fresh.json`; `growth_plan_s*/report.json` → `fresh.mean_length` | Table 4 |
 | X30 | box skill seed 45 sampled: own start states 459/500, hand-over 488/488 | [B4] PR-II ledger (`meta.acceptance.a_w1a_test_sampled`) | §4.1 |
+| X31 | after the UnlockPickup stage: flat seeds 42/44/45/46 score 0/100 on UnlockPickup, Unlock and DoorKey; seed 43 scores 81 / 91 / 0; so every one of the 5 runs ends at 0 on at least one old task | `w4b_sequential_s{42..46}.json` → `stages[2].matrix` | §1, §4.1, §4.2 |
+| X32 | UnlockPickup, recogniser seed 44: 6 failures; supplied root fails on 2 (210023, 210099); 3 more are wrong choices (210011, 210061, 210067); in 210047 the right root failed, and so did the supplied root after the same wait | `w8_w4b_common/s44_stage3.json` → `tasks[unlockpickup].episodes` | §4.3 |
+| X33 | ball tests: moved/deleted ball on layouts 81000–81499 (ball put on a uniformly drawn reachable cell of the left room); after the ball-moving skill on 82000–82499 | A5 transfer-probe plan; A5 learned-handoff, move_blocker_b/c plans | §4.6 |
+| X34 | the 773,955 / 561,756–570,536 hierarchy cost is one build / composites re-trained on 3 seeds, so "three seeds" applies to flat PPO only | C3, K5, K6 | §4.9 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)

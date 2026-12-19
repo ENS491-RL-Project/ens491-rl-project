@@ -33,8 +33,9 @@ p("Recognising the task without a label has mostly been studied as novelty detec
 
 p("These properties are usually evaluated one at a time: retention on a sequence of tasks, or "
   "reuse of skills within one task. An agent that grows a skill library must show them together, "
-  "with the task inferred rather than given, because each depends on the others; the results in "
-  "Section 4 are measured that way.")
+  "with the task inferred rather than given, because each depends on the others. "
+  "The retention and recognition results of Section 4 are measured that way; the reuse results "
+  "give the agent the top-level skill, to test the skills on their own.")
 
 p("This project combines the three requirements: a library of frozen skills that grows task by "
   "task, higher skills that reuse lower ones and become reusable themselves, and a recogniser "

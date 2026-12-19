@@ -12,8 +12,7 @@ p("We built a library of frozen skills for MiniGrid's key-door-box tasks, in whi
   "Adding tasks does not break the earlier ones end to end: both old tasks stayed at their "
   "earlier success rate. The skills cannot forget by construction, and the two old tasks are easy "
   "for the recogniser, so the informative part is the comparison with flat PPO. One flat PPO network, trained on the same sequence, ended at 0 on DoorKey in "
-  "all three seeds (one had never passed it) and on Unlock in two, while training on a task that "
-  "gave it no reward. The recogniser identified the known task in 96 to 100 % of "
+  "all three seeds (one had never passed it) and on Unlock in two. The recogniser identified the known task in 96 to 100 % of "
   "episodes, after a shared opening.")
 # [U1, U2, U3, U4, T1, T2, T5, T6, K2]
 
