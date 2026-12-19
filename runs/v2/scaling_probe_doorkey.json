@@ -1,0 +1,38 @@
+{
+  "root": "{2,1} solve_doorkey",
+  "spec_hash": "d9ad7b6aaffc65c6",
+  "root_timeout": 360,
+  "seeds": [
+    212000,
+    212049
+  ],
+  "execution": "deterministic, root supplied",
+  "rows": [
+    {
+      "env_id": "MiniGrid-DoorKey-6x6-v0",
+      "episodes": 50,
+      "successes": 50,
+      "failures_by_active_skill": {}
+    },
+    {
+      "env_id": "MiniGrid-DoorKey-8x8-v0",
+      "episodes": 50,
+      "successes": 18,
+      "failures_by_active_skill": {
+        "{0,2} open_door | root_end": 3,
+        "{0,3} go_to_goal | root_end": 22,
+        "{0,1} get_key | root_end": 7
+      }
+    },
+    {
+      "env_id": "MiniGrid-DoorKey-16x16-v0",
+      "episodes": 50,
+      "successes": 3,
+      "failures_by_active_skill": {
+        "{0,3} go_to_goal | root_end": 17,
+        "{0,1} get_key | root_end": 29,
+        "{0,2} open_door | root_end": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill hierarchy demo</title>
+<meta name="claude:search" content="A recorded-run viewer for a hierarchical reinforcement learning agent in MiniGrid grid worlds. The viewer replays episodes step by step with the grid on the left and, beside it, the stack of active skills, the task classifier's confidence and the chosen action. Scenes compare the agent with a flat PPO baseline and show where the system fails. Also called a demo player or episode replay dashboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Cpath d=%22M5 1L9 9H1z%22 fill=%22%23ff4b4b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d10;--panel:#17171c;--line:#2a2a33;--ink:#ecebe6;--mute:#9a99a3;--red:#ff4b4b;--key:#f5c542;--goal:#3ccf6e;--blue:#5aa7ff}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(26px,3.6vw,40px)}
+header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+#scenes{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header>
+  <div>
+    <h1>Skill hierarchy, step by step</h1>
+    <p>Recorded runs of the ENS491 agent: frozen skills, a task classifier that picks the root, and a flat PPO baseline on the same layouts.</p>
+  </div>
+  <nav id="scenes" aria-label="Scenes">
+    <button data-scene="system">1 · Full system</button>
+    <button data-scene="depth">2 · Full depth</button>
+    <button data-scene="retain">3 · No forgetting</button>
+    <button data-scene="limits">4 · Where it fails</button>
+  </nav>
+</header>
+
+<style>
+#claim{padding:14px max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 28px;background:#121216;border-bottom:1px solid var(--line)}
+#claim div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+#claim .c{color:var(--key)}
+#pick{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#pick label{color:var(--mute);font-size:14px}
+</style>
+<section id="claim" aria-live="polite"></section>
+<section id="pick"></section>
+
+<style>
+#stage{padding:0 max(4vw,16px) 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start}
+.pane h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pane h3 span{font:600 13px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:#26262e;color:var(--mute)}
+.pane h3 span.ok{background:var(--goal);color:#06210f}.pane h3 span.no{background:var(--red);color:#2a0606}
+.grid{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:8px}
+.side{display:grid;gap:10px}
+.phase{font-size:14px;color:var(--mute)}.phase b{color:var(--ink)}
+.stack{display:grid;gap:4px}
+.stack div{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:14px;background:#1d1d23}
+.stack div:last-child{border-color:var(--key);color:var(--key)}
+.stack .obs{border-style:dashed}
+.probs{display:grid;gap:4px;font-size:13px}
+.probs .row{display:grid;grid-template-columns:7em 1fr 3.5em;gap:8px;align-items:center}
+.probs .bar{height:10px;background:#26262e;border-radius:4px;overflow:hidden}
+.probs .bar i{display:block;height:100%;background:var(--blue)}
+.probs .row.win .bar i{background:var(--key)}
+.meta{font-size:13px;color:var(--mute)}
+.body{display:grid;gap:10px}
+.solo .body{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.solo .body{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="stage"></main>
+
+<style>
+#ctl{position:sticky;bottom:0;background:#0d0d10ee;border-top:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#ctl input[type=range]{flex:1 1 220px;accent-color:var(--key);min-height:44px}
+#tlabel{font-variant-numeric:tabular-nums;color:var(--mute);min-width:9ch}
+</style>
+<footer id="ctl">
+  <button id="play" aria-label="Play or pause">Play</button>
+  <button id="back" aria-label="Step back">◀</button>
+  <button id="fwd" aria-label="Step forward">▶</button>
+  <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Step">
+  <span id="tlabel">t = 0</span>
+  <select id="speed" aria-label="Speed"><option value="400">slow</option><option value="180" selected>normal</option><option value="60">fast</option></select>
+</footer>
+
+<style>
+#notes{padding:24px max(4vw,16px) 40px;border-top:1px solid var(--line);display:grid;gap:12px;max-width:1240px}
+#notes h2{font-size:22px}
+#notes p{margin:0;color:var(--mute);max-width:80ch}
+</style>
+<section id="notes">
+  <h2>How to read the panes</h2>
+  <p><b style="color:var(--ink)">Stack</b>: the skills that are running, top is the root, bottom (yellow) is the skill acting this step. A dashed box is the shared observer that runs while the task is still unknown.</p>
+  <p><b style="color:var(--ink)">Task classifier</b>: the GRU's probability for each known task. It commits only after the observer has finished, and only when it is confident.</p>
+  <p>All runs are on development layouts (seeds 210000+). The final test seeds are not used. Everything shown is replayed from recordings; nothing is trained on this page.</p>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.DEMO, E = D.episodes, NAMES = D.meta.task_names;
+const TASK = {unlock:"Unlock", doorkey:"DoorKey", unlockpickup:"UnlockPickup"};
+const short = id => (id||"").split(" ").pop();
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const SCENES = {
+  system: {
+    show: "One episode of the whole system. The task's name is never given to the agent.",
+    claim: "The agent identifies a known task from what it sees and runs the right frozen skill hierarchy.",
+    caveat: "Recognition waits until the shared observer (unlock_door) has opened the door. In Unlock the observer itself finishes the task before the root is chosen.",
+    pick: ["task","seed"],
+    panes: s => [E.find(e => e.arm==="hierarchy" && e.task===s.task && e.seed===s.seed)]
+  },
+  depth: {
+    show: "The root is handed to the executor from the first step, as in the held-out tests.",
+    claim: "Composites reuse frozen skills as options: solve_doorkey runs unlock_door, which runs get_key and open_door, then go_to_goal.",
+    caveat: "Children and their order were declared by us (assumption A2). The composite learns which available child to run, and random choice under the mask scores about the same.",
+    pick: ["root"],
+    panes: s => [E.find(e => e.arm==="supplied" && e.label===s.root)]
+  },
+  retain: {
+    show: "The same layout for three agents: our system after all three tasks, and one flat PPO network before and after it learned UnlockPickup.",
+    claim: "Adding a task does not erase old ones in our system; the flat network loses DoorKey and Unlock (W8 / W4(b): 3 seeds, 100 layouts each).",
+    caveat: "Our skills cannot forget by construction (frozen weights), and the classifier is retrained with full replay. The flat loss is a collapse while training on a task it cannot solve, not a fair continual-learning baseline.",
+    pick: ["task","seed"],
+    panes: s => [
+      E.find(e => e.arm==="hierarchy" && e.task===s.task && e.seed===s.seed),
+      E.find(e => e.arm==="flat" && e.task===s.task && e.seed===s.seed && e.flat_stage.includes("stage 2")),
+      E.find(e => e.arm==="flat" && e.task===s.task && e.seed===s.seed && e.flat_stage.includes("stage 3"))
+    ]
+  },
+  limits: {
+    show: "Settings the library was not built for, with the frozen skills unchanged.",
+    claim: "We know where it stops working. DoorKey with the same skills: 6x6 50/50, 8x8 18/50, 16x16 3/50 (50 development layouts each). BlockedUnlockPickup: with the ball in front of the door, open_door cannot get through and runs out of time; no skill in the library moves the ball.",
+    caveat: "Single recorded episodes are examples; the numbers above are the measurement. Causes on big maps are not separated (skill timeouts tuned to 6x6 vs. navigation). In earlier runs with the ball moved out of the way, get_key also failed near the ball (W2).",
+    pick: ["limit"],
+    panes: s => [E.find(e => e.arm==="supplied" && e.label===s.limit)]
+  }
+};
+
+const seeds = [...new Set(E.filter(e => e.arm==="hierarchy").map(e => e.seed))];
+const roots = E.filter(e => e.arm==="supplied" && e.label.startsWith("Root given")).map(e => e.label);
+const limits = E.filter(e => e.arm==="supplied" && e.label.startsWith("Limit")).map(e => e.label);
+const OPTS = {
+  task: Object.keys(TASK).map(k => [k, TASK[k]]),
+  seed: seeds.map(s => [String(s), "Layout " + s]),
+  root: roots.map(l => [l, l.replace("Root given: ", "")]),
+  limit: limits.map(l => [l, l.replace(/^Limit( check)?: /, "")])
+};
+const state = {scene:"system", task:"doorkey", seed:seeds[0], root:roots[0], limit:limits[0], t:0, playing:false};
+let panes = [], timer = null;
+
+function hash() { const h = location.hash.slice(1); if (SCENES[h]) state.scene = h; }
+
+function renderClaim() {
+  const s = SCENES[state.scene];
+  $("claim").innerHTML = `<div><b>What you see</b>${esc(s.show)}</div><div><b>What we claim</b><span class="c">${esc(s.claim)}</span></div><div><b>Caveat</b>${esc(s.caveat)}</div>`;
+  document.querySelectorAll("#scenes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.scene===state.scene));
+}
+
+function renderPick() {
+  const s = SCENES[state.scene];
+  $("pick").innerHTML = s.pick.map(k => `<label for="p-${k}">${k}</label><select id="p-${k}">${OPTS[k].map(([v,l]) => `<option value="${esc(v)}"${String(state[k])===v?" selected":""}>${esc(l)}</option>`).join("")}</select>`).join("");
+  s.pick.forEach(k => $("p-"+k).addEventListener("change", ev => { state[k] = k==="seed" ? +ev.target.value : ev.target.value; load(); }));
+}
+
+function title(ep) {
+  if (ep.arm==="hierarchy") return "Our agent · " + TASK[ep.task];
+  if (ep.arm==="flat") return ep.flat_stage.replace("flat", "Flat PPO");
+  return ep.label.replace(/^Root given: /, "Root: ").replace(/^Limit( check)?: /, "");
+}
+
+function load() {
+  stop();
+  panes = SCENES[state.scene].panes(state).filter(Boolean);
+  state.t = 0;
+  const max = Math.max(...panes.map(p => p.r.length - 1));
+  $("scrub").max = max;
+  $("stage").innerHTML = panes.map((p,i) => `<article class="pane${panes.length===1?" solo":""}" id="pane${i}">
+      <h3>${esc(title(p))}<span class="${p.success?"ok":"no"}">${p.success?"solved":"not solved"} · ${p.steps} steps</span></h3>
+      <div class="body"><img class="grid" alt="Grid at the current step">
+      <div class="side"><div class="phase"></div><div class="stack"></div><div class="probs"></div><div class="meta"></div></div></div>
+    </article>`).join("");
+  draw();
+}
+
+function draw() {
+  const t = state.t;
+  $("scrub").value = t; $("tlabel").textContent = "t = " + t;
+  panes.forEach((p, i) => {
+    const el = $("pane"+i), k = Math.min(t, p.r.length - 1), r = p.r[k];
+    el.querySelector("img").src = "data:image/png;base64," + r.f;
+    let phase;
+    if (r.p==="observing") phase = "<b>Observing</b>: task unknown, shared observer acts";
+    else if (r.p==="selecting") phase = `<b>Task recognised</b>: ${esc(TASK[r.sel]||r.sel)}, root starts`;
+    else if (r.p==="flat") phase = "<b>One flat network</b>: no skills, no recogniser";
+    else phase = "<b>Executing</b> the root's skills";
+    if (k === p.r.length - 1) phase = p.success ? "<b>Done</b>: task solved" : "<b>Stopped</b>: task not solved";
+    el.querySelector(".phase").innerHTML = phase;
+    el.querySelector(".stack").innerHTML = (r.s||[]).map((id, d) =>
+      `<div class="${r.p==="observing"?"obs":""}" style="margin-left:${d*14}px">${esc(r.p==="flat" ? "one PPO network (all tasks)" : short(id))}</div>`).join("") || `<div style="opacity:.5">empty</div>`;
+    const pr = r.pr || lastProbs(p, k);
+    el.querySelector(".probs").innerHTML = pr ? NAMES.map((n, j) => {
+      const win = pr[j] === Math.max(...pr);
+      return `<div class="row${win?" win":""}"><span>${esc(TASK[n]||n)}</span><span class="bar"><i style="width:${(pr[j]*100).toFixed(1)}%"></i></span><span>${(pr[j]*100).toFixed(0)}%</span></div>`;
+    }).join("") : "";
+    el.querySelector(".meta").textContent = `action: ${r.a ?? "—"} · task done at this step: ${r.ok ? "yes" : "no"}`;
+  });
+}
+
+function lastProbs(p, k) { for (let j = k; j >= 0; j--) if (p.r[j].pr) return p.r[j].pr; return null; }
+
+function stop() { state.playing = false; clearInterval(timer); $("play").textContent = "Play"; }
+function play() {
+  if (state.playing) return stop();
+  state.playing = true; $("play").textContent = "Pause";
+  if (state.t >= +$("scrub").max) state.t = 0;
+  timer = setInterval(() => { if (state.t >= +$("scrub").max) return stop(); state.t++; draw(); }, +$("speed").value);
+}
+
+$("play").addEventListener("click", play);
+$("back").addEventListener("click", () => { stop(); state.t = Math.max(0, state.t - 1); draw(); });
+$("fwd").addEventListener("click", () => { stop(); state.t = Math.min(+$("scrub").max, state.t + 1); draw(); });
+$("scrub").addEventListener("input", ev => { stop(); state.t = +ev.target.value; draw(); });
+$("speed").addEventListener("change", () => { if (state.playing) { stop(); play(); } });
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "SELECT") return;
+  if (ev.key === "ArrowRight") $("fwd").click();
+  if (ev.key === "ArrowLeft") $("back").click();
+  if (ev.key === " ") { ev.preventDefault(); play(); }
+});
+document.querySelectorAll("#scenes button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.scene; }));
+addEventListener("hashchange", () => { hash(); renderClaim(); renderPick(); load(); });
+
+hash(); renderClaim(); renderPick(); load();
+}
+</script>
+</body>
+</html>
