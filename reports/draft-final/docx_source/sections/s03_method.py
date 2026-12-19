@@ -90,8 +90,12 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "probability exceeds a confidence threshold of 0.6, the most probable task is taken and its "
   "top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
-  "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3).")
-# [K4, K10, R3, X8]
+  "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3). "
+  "The demo viewer (Figure 4) and a separate check on 100 fresh layouts per task use a calibrated "
+  "version of the same recogniser: its probabilities are rescaled with a temperature fitted on "
+  "validation layouts and the threshold is 0.5; task success was the same (Unlock 98, DoorKey 100, "
+  "UnlockPickup 98, 98 and 97 of 100).")
+# [K4, K10, R3, X8, K12]
 
 p("If no task passes the threshold, no top-level skill starts and the episode normally fails. The "
   "recogniser is trained on 500 layouts per task, all different from the test layouts. It is "
@@ -135,7 +139,7 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
         ["Learning rate; discount factor; generalised advantage estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
         ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
         ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64 (Stable-Baselines3 default)"],
-        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6", ""],
+        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6 (0.5 after calibration, demo only)", ""],
     ], [3.6, 3.0, 3.0])
 # [X4, M11, K10]
 
@@ -155,7 +159,8 @@ b("**A2. The structure is declared by us.** Which lower skills a higher skill ma
 b("**A3. One task per episode.** The task stays the same for a whole episode; a switch in the "
   "middle of an episode is not handled.")
 b("**A4. New tasks are announced.** The user declares a new task. The autoencoder's novelty score "
-  "is shown but triggers nothing, because it failed its pre-set criterion (Section 4.5).")
+  "is not connected to the running system: it neither triggers growth nor appears in the demo, "
+  "because it failed its pre-set criterion (Section 4.5).")
 b("**A5. Retention by freezing.** Old skills are kept by freezing their weights, so the skills "
   "themselves cannot forget; what we measure is whether the whole system, recognition included, "
   "still performs the old tasks.")

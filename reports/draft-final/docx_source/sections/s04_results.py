@@ -16,7 +16,7 @@ tab("Table 3. The Proposal's objectives and how far they were met.",
          "Frozen skills; the Progressive-Network lateral connection (Section 2.1) was tested",
          "Adding tasks did not break the earlier ones end to end, with skills that are frozen by construction; flat PPO lost one or both in every run (4.2). The lateral connection gave no measurable benefit (4.4)"],
         ["Task detection without labels (autoencoder and GRU)",
-         "The GRU picks the top-level skill; the autoencoder is shown only",
+         "The GRU picks the top-level skill; the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo",
          "GRU correct in 96–100 % of episodes on the known tasks, after a shared opening (4.3); autoencoder partial, failed its pre-set criterion (4.5)"],
         ["Hierarchical reuse through options chosen by a meta-controller",
          "Higher skills choose among frozen lower skills",
@@ -268,7 +268,7 @@ p("Novelty detection failed when Unlock was held out, the one task whose scenes 
   "make the scene new, these flags may be partly correct (100 episodes per "
   "task; range over the two ball positions, the held-out task, seeds and variants). The criterion fixed in advance (AUC at least "
   "0.90, at most 5 % false alarms and at least 80 % of new-task episodes flagged, in every case) "
-  "was not met, so the novelty score is shown but starts nothing; a new task is announced by the "
+  "was not met, so the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo; a new task is announced by the "
   "user (assumption A4).")
 # [N2, N6, N5, N4]
 
