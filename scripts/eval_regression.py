@@ -70,11 +70,12 @@ def primitive(registry, name, spec):
     return node, spec["env_ids"], spec["hook"]
 
 
-def main() -> int:
-    registry = NodeRegistry(RUNS)
-    rows = []
+def load_library(registry, skipped=None):
+    """Every FROZEN node as (node, env_ids, hook, composite): primitives first, then composites, children first."""
+    library = []
     nodes = {}
-    skipped = []   # (node id or name, error)
+    if skipped is None:
+        skipped = []   # (node id or name, error); the caller passes its own list to report skips
 
     # ---- primitives ---------------------------------------------------
     all_specs = dict(specs())
@@ -102,9 +103,7 @@ def main() -> int:
             skipped.append((spec["node_id"], f"{type(exc).__name__}: {exc}"))
             continue
         nodes[name] = node
-        res = pooled_eval_fn(node, env_ids, hook, n_episodes=N_EVAL,
-                             seed_base=heldout_seeds(1)[0])()
-        rows.append((node, res, node.meta.get("heldout", {}).get("success_rate")))
+        library.append((node, env_ids, hook, False))
 
     # ---- composites, children first ------------------------------------
     composites = []
@@ -132,9 +131,17 @@ def main() -> int:
             print(f"SKIP {node.id}: {type(exc).__name__}: {exc}")
             skipped.append((node.id, f"{type(exc).__name__}: {exc}"))
             continue
+        library.append((node, env_ids, hook, True))
+    return library
+
+
+def main() -> int:
+    rows = []
+    skipped = []   # (node id or name, error), filled by load_library
+    for node, env_ids, hook, composite in load_library(NodeRegistry(RUNS), skipped):
         res = pooled_eval_fn(node, env_ids, hook, n_episodes=N_EVAL,
                              seed_base=heldout_seeds(1)[0],
-                             env_factory_fn=execution_env_factory)()
+                             **({"env_factory_fn": execution_env_factory} if composite else {}))()
         rows.append((node, res, node.meta.get("heldout", {}).get("success_rate")))
 
     # ---- report --------------------------------------------------------
