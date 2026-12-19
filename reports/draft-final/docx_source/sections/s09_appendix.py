@@ -105,7 +105,7 @@ tab("Table B4. DoorKey skill in larger rooms (50 episodes each, layouts 212000â€
 # [S1, S2]
 
 p("Table B5 gives the test under which the box-picking skill was admitted, with the scores of the "
-  "run we kept. Of the 500 layouts of the hand-over row, the parent reached the hand-over state in "
+  "run we kept. Of the 500 layouts of the test from hand-over states, the parent reached the hand-over state in "
   "488.")
 tab("Table B5. Box-picking skill: the exception test and its scores.",
     ["Start states", "Actions", "Required", "Score", "Kind of figure"],
@@ -159,7 +159,7 @@ tab(None, ["Term", "Meaning in this report"], [
     ["Acceptance rule", "A skill is accepted when it succeeds in at least 90 % of 50 stopping layouts, with a Wilson 95 % lower bound of at least 80 % (46 of 50), in two evaluations in a row."],
     ["Available skill", "Under the default (goal-only) mask, a child skill whose goal has not been reached yet."],
     ["AUC", "Area under the ROC curve: how well a score separates two groups; 1.0 is perfect, 0.5 is chance, below 0.5 is inverted."],
-    ["Autoencoder", "A network trained to reproduce its input; its reconstruction error serves as a novelty score. In this system the novelty score is not connected to the running system: it neither triggers growth nor appears in the demo."],
+    ["Autoencoder", "A network trained to reproduce its input; its reconstruction error serves as a novelty score. In this system it is not used (Section 4.5)."],
     ["Censored", "A run stopped at its step budget without passing its criterion; its true cost is only known to exceed the budget."],
     ["Composite skill", "A skill whose policy chooses which existing skill (its child) runs next."],
     ["Deterministic execution", "Each policy takes its most likely action; the default for every rate in this report. Sampled execution draws the action from the policy's distribution."],

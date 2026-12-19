@@ -6,7 +6,7 @@ p("The scientific contribution is a working, end-to-end measured example of a li
   "measured together on the same layouts. It is small: one task family, and a structure declared "
   "by hand. The negative and partial results may also help others: a Progressive-Network lateral "
   "connection gave no measurable speed-up on our tasks, and a reconstruction-based novelty "
-  "detector could not flag a task whose scenes are contained in known ones.")
+  "detector did not flag a task whose scenes all occur in the known ones.")
 
 p("Technologically, the system shows that a skill library of this kind runs on ordinary laptop "
   "CPUs: each skill is a small network, and adding a task whose parts already exist took seconds "

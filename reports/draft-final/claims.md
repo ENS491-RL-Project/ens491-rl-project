@@ -243,6 +243,7 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 | X39 | AE recall 0.81–1.00 and AUC 0.971–0.974 with UnlockPickup held out (shared 0.971–0.973, per-task 0.972–0.974), original scenes | `ae_plan_s*/report.json` → `rows` | Table B3 |
 | X40 | flat 650,000–900,000 = flat Unlock run + flat DoorKey run, separate networks, seeds 42–44 | [K7–K9] PR-II ledger | §4.9, Table C1 |
 | X41 | recogniser data: 500 collection layouts per task, 125000–125499; test layouts 210000–210099, so disjoint | `runs/v2/gru/plan2_replay_full_s*/stage3/{calibrated.json,gru_seq20_splits.json}`; execution report §3 | §3.4 |
+| X42 | 486/500 layouts 54000–54499 are disjoint from the box-skill selection range 53000–53499 | U3, U9; W1a spec-3 summary | §4.1 |
 | X10 | stopping/held-out sets 50 each; fresh sets 100 (growth) or 500 (UnlockPickup) | M3, G2, U3 | §3.5 |
 
 ## Disagreements and qualifications found (for Emir)

@@ -22,5 +22,5 @@ p("Three findings stand. Frozen skills are reused unchanged: the UnlockPickup hi
 p("Letting a new skill read the internal features of a frozen one (the Progressive-Network "
   "connection) gave no measurable speed-up; an autoencoder flagged only "
   "tasks that look new. Structure is declared by hand, the recogniser keeps old data, the skills "
-  "fail in larger rooms or with a ball in the way, and all results come from layouts used during development; "
+  "succeed far less often in larger rooms or with a ball in the way, and all results come from layouts used during development; "
   "the final test is still to run.")
