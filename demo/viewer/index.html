@@ -3,116 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1b2d">
 <title>Skill hierarchy demo</title>
 <meta name="claude:search" content="A recorded-run viewer for a hierarchical reinforcement learning agent in MiniGrid grid worlds. The viewer replays episodes step by step with the grid on the left and, beside it, the stack of active skills, the task classifier's confidence and the chosen action. Scenes compare the agent with a flat PPO baseline, show where the system fails, and, when run from its local server, play new layouts and train a new skill live. Also called a demo player or episode replay dashboard.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Cpath d=%22M5 1L9 9H1z%22 fill=%22%23ff4b4b%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 rx=%222%22 fill=%22%230f1b2d%22/%3E%3Cpath d=%22M2.5 2.5L8 5L2.5 7.5z%22 fill=%22%23e5a800%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0d10;--panel:#17171c;--line:#2a2a33;--ink:#ecebe6;--mute:#9a99a3;--red:#ff4b4b;--key:#f5c542;--goal:#3ccf6e;--blue:#5aa7ff}
-:root[data-theme=light]{color-scheme:dark}
+/* Built for a projector or a shared screen: large type, solid fields, no hairlines.
+   Each scene reads like a research slide: the question and the claim lead, the episode is the evidence.
+   Every primitive skill owns one colour, used the same way in the stack, the timeline and the legend. */
+:root{
+  color-scheme:light;
+  --ink:#0f1b2d; --ink2:#1d2d47; --ground:#eef1f5; --surface:#ffffff; --line:#cfd6e0; --mute:#4b5a70;
+  --on-ink:#ffffff; --on-ink-mute:#a9b8cf;
+  --ok:#17874a; --bad:#c9302a;
+  --s-get_key:#e5a800; --s-open_door:#e0662b; --s-go_to_goal:#1f9d55; --s-pickup_box:#2e6bd8; --s-drop_held:#8b5cf6; --s-flat:#8592a6;
+  --sans:"Archivo",system-ui,sans-serif;
+  --pad:clamp(16px,2.2vw,36px);
+}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--key);outline-offset:2px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html{-webkit-tap-highlight-color:transparent}
+button,a,select,input,#tracks{touch-action:manipulation}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+b{font-weight:650}
+button,select,input{font:inherit;color:inherit}
+a.pill{text-decoration:none}
+button,select,input[type=number]{background-color:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled),select:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+button.primary:hover:not(:disabled){background:var(--ink2)}
+:focus-visible{outline:3px solid var(--s-pickup_box);outline-offset:2px}
+::selection{background:#ffe08a}
+svg.i{width:18px;height:18px;fill:currentColor;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* One screen on a laptop or projector: bar, assertion, evidence, timeline. */
+.screen{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+@media (min-width:1100px) and (min-height:700px){.screen{height:100vh;height:100dvh}}
+@media (max-width:1099px){.screen{min-height:0}}
 </style>
 </head>
 <body>
+<div class="screen">
 
 <style>
-header{padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
-header h1{font-size:clamp(26px,3.6vw,40px)}
-header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
-#scenes{display:flex;flex-wrap:wrap;gap:8px}
+#bar{background:var(--ink);color:var(--on-ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px var(--pad)}
+#bar h1{font-size:19px;font-weight:750;font-stretch:115%;letter-spacing:-.01em;line-height:1.2}
+#bar h1 span{display:block;font-size:14px;font-weight:450;font-stretch:100%;color:var(--on-ink-mute);letter-spacing:0}
+#scenes{display:flex;flex-wrap:wrap;gap:6px}
+#scenes a{display:inline-flex;align-items:center;gap:8px;border:2px solid #34476a;color:#dbe3ef;border-radius:999px;min-height:40px;padding:0 16px;font-size:15px;font-weight:600;text-decoration:none}
+#scenes a:hover{border-color:#8ea2c4;color:#fff}
+#scenes a[aria-current=page]{background:var(--on-ink);border-color:var(--on-ink);color:var(--ink)}
+#scenes a[hidden]{display:none}
+#scenes .n{font-variant-numeric:tabular-nums;opacity:.7;font-weight:500}
+
+#claim{background:var(--ink);color:var(--on-ink);padding:8px var(--pad) 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:14px 48px;align-items:end;border-top:2px solid #26385a}
+#claim .q{font-size:clamp(17px,1.35vw,21px);color:var(--on-ink-mute);font-weight:500;margin-bottom:8px;max-width:60ch}
+#claim h2{font-size:clamp(23px,1.95vw,36px);font-weight:700;font-stretch:108%;letter-spacing:-.015em;max-width:40ch}
+#claim h2.long{font-size:clamp(20px,1.5vw,28px);max-width:58ch}
+#claim .cav{font-size:14.5px;color:var(--on-ink-mute);line-height:1.45}
+#claim .cav b{color:#dbe3ef;font-weight:650;display:block;margin-bottom:2px}
+@media (max-width:1099px){#claim{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header>
-  <div>
-    <h1>Skill hierarchy, step by step</h1>
-    <p>An agent learns three grid-world tasks one after another: <b>Unlock</b> (open a locked door), <b>DoorKey</b> (open the door, then reach the green square) and <b>UnlockPickup</b> (open the door, then pick up the box behind it). Each skill it learns is <b>frozen</b> (never changed again) and reused as a building block of later skills. For comparison, <b>flat PPO</b> is one ordinary reinforcement-learning network that learns the same tasks in the same order, without skills. Each scene answers one question; the glossary is at the bottom of the page.</p>
-  </div>
+<header id="bar">
+  <h1>Skill hierarchy, step by step<span>An agent learns grid-world tasks one after another by reusing frozen skills</span></h1>
   <nav id="scenes" aria-label="Scenes">
-    <button data-scene="system">1 · Full system</button>
-    <button data-scene="depth">2 · Full depth</button>
-    <button data-scene="retain">3 · Retention</button>
-    <button data-scene="limits">4 · Where it fails</button>
-    <button data-scene="live" hidden>5 · Live</button>
-    <button data-scene="add" hidden>6 · Add a task</button>
+    <a href="#system" data-scene="system"><span class="n">1</span>Full system</a>
+    <a href="#depth" data-scene="depth"><span class="n">2</span>Full depth</a>
+    <a href="#retain" data-scene="retain"><span class="n">3</span>Retention</a>
+    <a href="#limits" data-scene="limits"><span class="n">4</span>Where it fails</a>
+    <a href="#live" data-scene="live" hidden><span class="n">5</span>Live</a>
+    <a href="#add" data-scene="add" hidden><span class="n">6</span>Add a task</a>
   </nav>
 </header>
-
-<style>
-#claim{padding:14px max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 28px;background:#121216;border-bottom:1px solid var(--line)}
-#claim div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
-#claim .c{color:var(--key)}
-#pick{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#pick label{color:var(--mute);font-size:14px}
-#pick input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:9em}
-#pick .spec{flex:1 1 100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
-#pick .spec b{color:var(--key);font-weight:600}
-#pick .msg{color:var(--mute);font-size:14px}
-.empty{color:var(--mute);padding:24px 0}
-</style>
 <section id="claim" aria-live="polite"></section>
-<section id="pick"></section>
 
 <style>
-#stage{padding:0 max(4vw,16px) 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start}
-.pane h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pane h3 span{font:600 13px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:#26262e;color:var(--mute)}
-.pane h3 span.ok{background:var(--goal);color:#06210f}.pane h3 span.no{background:var(--red);color:#2a0606}
-.grid{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:8px}
-.side{display:grid;gap:10px}
-.phase{font-size:14px;color:var(--mute)}.phase b{color:var(--ink)}
-.stack{display:grid;gap:4px}
-.stack div{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:14px;background:#1d1d23}
-.stack div:last-child{border-color:var(--key);color:var(--key)}
-.stack .obs{border-style:dashed}
-.probs{display:grid;gap:4px;font-size:13px}
-.probs .row{display:grid;grid-template-columns:7em 1fr 3.5em;gap:8px;align-items:center}
-.probs .bar{height:10px;background:#26262e;border-radius:4px;overflow:hidden}
-.probs .bar i{display:block;height:100%;background:var(--blue)}
-.probs .row.win .bar i{background:var(--key)}
-.meta{font-size:13px;color:var(--mute)}
-.body{display:grid;gap:10px}
-.solo .body{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:760px){.solo .body{grid-template-columns:minmax(0,1fr)}}
-</style>
-<main id="stage"></main>
+#evidence{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:18px var(--pad) 14px;min-height:0}
+#cap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+#cap .see{font-size:15.5px;color:var(--mute);max-width:92ch;flex:1 1 520px}
+#cap .see b{color:var(--ink)}
+#pick{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+#pick label{font-size:14.5px;font-weight:600;color:var(--mute)}
+#pick input[type=number]{width:9em;font-variant-numeric:tabular-nums}
+#pick .spec{flex:1 1 100%;font-size:15px;background:var(--surface);border:2px dashed var(--line);border-radius:10px;padding:10px 14px}
+#pick .msg{font-size:14.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+#pick:has(.spec){flex:1 1 100%}
 
-<style>
-#ctl{position:sticky;bottom:0;background:#0d0d10ee;border-top:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#ctl input[type=range]{flex:1 1 220px;accent-color:var(--key);min-height:44px}
-#tlabel{font-variant-numeric:tabular-nums;color:var(--mute);min-width:9ch}
-</style>
-<footer id="ctl">
-  <button id="play" aria-label="Play or pause">Play</button>
-  <button id="back" aria-label="Step back">◀</button>
-  <button id="fwd" aria-label="Step forward">▶</button>
-  <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Step">
-  <span id="tlabel">t = 0</span>
-  <select id="speed" aria-label="Speed"><option value="400">slow</option><option value="180" selected>normal</option><option value="60">fast</option></select>
-</footer>
+#stage{display:grid;gap:16px;min-height:0;grid-auto-rows:minmax(0,1fr)}
+#stage[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.empty{align-self:center;justify-self:center;text-align:center;color:var(--mute);font-size:19px;max-width:40ch}
 
-<style>
-#notes{padding:24px max(4vw,16px) 40px;border-top:1px solid var(--line);display:grid;gap:12px;max-width:1240px}
-#notes h2{font-size:22px}
-#notes p{margin:0;color:var(--mute);max-width:80ch}
+.pane{background:var(--surface);border-radius:14px;padding:16px 20px;display:grid;gap:16px 32px;min-height:0;
+  grid-template-columns:auto minmax(300px,600px);grid-template-rows:auto minmax(0,1fr);align-items:start}
+#stage:not([data-n]) .pane{justify-self:center;max-width:100%}
+.pane>header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.pane h3{font-size:18px;font-weight:700}
+.result{font-size:14px;font-weight:650;color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.result.ok{background:var(--ok)}.result.no{background:var(--bad)}
+/* Grid size: as large as the stage height allows (stage is a size container on wide screens). */
+.gridbox{width:min(100%,560px)}
+.grid{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:8px}
+#stage[data-n] .pane{grid-template-columns:minmax(0,1.25fr) minmax(200px,1fr);gap:12px 18px;padding:14px 16px}
+#stage[data-n] .gridbox{justify-self:start}
+@media (min-width:1100px) and (min-height:700px){
+  #stage{container-type:size}
+  .gridbox{width:min(calc(100cqh - 92px), calc(100cqw - 720px))}
+  #stage[data-n] .gridbox{width:min(100%, calc(100cqh - 84px))}
+}
+
+.read{display:grid;gap:18px;align-content:start;min-height:0;overflow:auto;align-self:stretch}
+.read h4{font-size:13.5px;font-weight:650;color:var(--mute);margin-bottom:8px}
+.phase{font-size:17px;line-height:1.4;color:var(--mute)}
+.phase b{color:var(--ink)}
+.phase.done b{color:var(--ok)}.phase.fail b{color:var(--bad)}
+#stage[data-n] .read{gap:12px}
+#stage[data-n] .phase{font-size:15.5px}
+
+/* The stack: each skill is drawn under the skill that chose it; the coloured one moves the agent now. */
+.stack{display:grid;gap:6px}
+.fr{position:relative;width:fit-content;max-width:100%;padding:5px 12px;border:2px solid var(--ink);border-radius:8px;font-weight:650;font-size:15.5px;background:var(--surface)}
+.fr+.fr::before{content:"";position:absolute;left:-14px;top:-10px;width:10px;height:calc(50% + 10px);border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:6px}
+.fr.obs{border-style:dashed}
+.fr.act{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#fff)}
+.fr .why{font-weight:450;color:var(--mute);font-size:13.5px;margin-left:6px}
+.fr.none{border-style:dotted;border-color:var(--line);color:var(--mute);font-weight:450}
+
+.probs{display:grid;gap:6px;font-size:15px}
+.probs .row{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center}
+.probs .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.probs .bar{height:12px;background:var(--ground);border-radius:999px;overflow:hidden}
+.probs .bar i{display:block;height:100%;background:var(--ink2);border-radius:999px;transition:width .2s cubic-bezier(.16,1,.3,1)}
+.probs .row.win{font-weight:700}.probs .row.win span:last-child{color:var(--ink)}
+.probs .row.win .bar i{background:var(--s-pickup_box)}
+.meta{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 20px}
+.meta b{color:var(--ink)}
+
+@media (max-width:1099px){
+  #stage,#stage[data-n]{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .pane,#stage[data-n] .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .gridbox,#stage[data-n] .gridbox{height:auto;width:min(100%,560px);justify-self:center}
+}
 </style>
-<section id="notes">
-  <h2>Glossary: how to read the panes</h2>
-  <p><b style="color:var(--ink)">Layout</b>: one arrangement of walls, door, key, box and goal; each layout number gives a different random one. The recorded scenes use layouts we worked with during development (210000 and up). A separate set of layouts is kept for our final test and is never used here.</p>
-  <p><b style="color:var(--ink)">Skill</b>: a small network that does one thing. Some move the agent directly (get_key, open_door, go_to_goal, drop_held, pickup_box); others only choose which lower skill runs next (unlock_door, solve_doorkey, unlock_pickup). <b style="color:var(--ink)">Frozen</b>: once a skill passes its test, its weights never change again, so it cannot forget.</p>
-  <p><b style="color:var(--ink)">Stack</b>: the skills running right now. Top line: the task's top-level skill. Bottom line (yellow): the skill that moves the agent this step. A dashed box is the opening skill (unlock_door) that runs while the task is not yet known.</p>
-  <p><b style="color:var(--ink)">Task classifier</b> (the bars): a small recurrent network (a GRU) that watches the screen and gives its probability for each of the three tasks. It decides only after the opening skill has finished, and only when it is confident.</p>
-  <p><b style="color:var(--ink)">Flat PPO</b>: the usual baseline: one network trained with the PPO algorithm that maps the screen straight to moves, with no skills and no task classifier. It is trained on Unlock, then DoorKey, then UnlockPickup, each time continuing from the previous network.</p>
-  <p><b style="color:var(--ink)">Steps</b>: one step is one move (forward, left, right, pickup, drop, toggle = open the door). Every episode has a time limit; "goal not reached" means time ran out.</p>
+<section id="evidence">
+  <div id="cap"><p class="see" id="see"></p><div id="pick"></div></div>
+  <main id="stage"></main>
 </section>
 
+<style>
+#tl{background:var(--surface);border-top:2px solid var(--line);padding:12px var(--pad) 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center}
+#tl .ctl{display:flex;gap:8px;align-items:center}
+#tl .ctl button{width:44px;padding:0}
+#tl #play{width:auto;padding:0 16px;min-width:7.2em}
+#tlabel{font-variant-numeric:tabular-nums;font-size:15px;color:var(--mute);min-width:8.5ch;margin-left:6px;white-space:nowrap}
+#tlabel b{font-size:24px;font-weight:750;font-stretch:115%;color:var(--ink)}
+#speed{min-height:40px;font-size:14.5px}
+
+#tracks{position:relative;display:grid;gap:6px;cursor:pointer;touch-action:none;border-radius:6px}
+#tracks:focus-within{outline:3px solid var(--s-pickup_box);outline-offset:4px}
+.trk{display:grid;grid-template-columns:minmax(90px,13em) minmax(0,1fr);gap:12px;align-items:center}
+.trk .lab{font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk .bar{position:relative;height:22px;background:var(--ground);border-radius:5px;display:flex}
+.trk .bar i:first-child{border-radius:5px 0 0 5px}
+.trk .bar i{display:block;height:100%;flex:none}
+.trk .bar i+i{box-shadow:inset 2px 0 0 var(--surface)}
+.trk .bar i.obs{background-image:linear-gradient(135deg,rgba(255,255,255,.55) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.55) 75%,transparent 75%);background-size:10px 10px}
+.trk .mark{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);border-radius:2px}
+.trk .cur{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px;pointer-events:none}
+.trk:first-child .cur::before{content:"";position:absolute;top:-7px;left:-5px;border:6.5px solid transparent;border-top-color:var(--ink)}
+.trk .end{position:absolute;top:3px;bottom:3px;width:4px;border-radius:2px}
+#legend{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mute);padding-left:calc(min(13em,100%) + 12px)}
+#legend span{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+#legend i.obs{background:var(--ink);background-image:linear-gradient(135deg,rgba(255,255,255,.6) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.6) 75%,transparent 75%);background-size:6px 6px}
+#legend i.mk{width:3px;height:16px;background:var(--ink)}
+@media (max-width:1099px){
+  #tl{grid-template-columns:minmax(0,1fr);position:sticky;bottom:0;z-index:2}
+  #legend{grid-column:1;padding-left:0}
+  #tl .ctl{flex-wrap:wrap}
+  .trk .lab{padding-top:6px}
+  .trk{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<section id="tl" aria-label="Playback">
+  <div class="ctl">
+    <button id="play" class="primary" aria-label="Play or pause"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg><span>Play</span></button>
+    <button id="back" aria-label="Step back"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h2.5v12H4zM16 4v12L7.5 10z"/></svg></button>
+    <button id="fwd" aria-label="Step forward"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 4H16v12h-2.5zM4 4v12l8.5-6z"/></svg></button>
+    <span id="tlabel">step <b>0</b></span>
+    <label class="sr" for="speed">Playback speed</label>
+    <select id="speed"><option value="400">Slow</option><option value="180" selected>Normal</option><option value="60">Fast</option></select>
+  </div>
+  <div id="tracks">
+    <label class="sr" for="scrub">Step</label>
+    <input id="scrub" class="sr" type="range" min="0" max="0" value="0">
+    <div id="trkrows"></div>
+  </div>
+  <div id="legend"></div>
+</section>
+</div>
+
+<style>
+#notes{padding:40px var(--pad) 56px;display:grid;gap:22px;max-width:1400px}
+#notes h2{font-size:26px;font-weight:700;font-stretch:108%}
+#notes .about{font-size:17px;max-width:75ch;color:var(--mute)}
+#notes .about b{color:var(--ink)}
+#notes dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px 48px}
+#notes dt{font-weight:700;font-size:17px}
+#notes dd{margin:4px 0 0;color:var(--mute);max-width:68ch}
+#notes dd b{color:var(--ink)}
+</style>
+<section id="notes">
+  <h2>About this demo and how to read it</h2>
+  <p class="about">An agent learns three grid-world tasks one after another: <b>Unlock</b> (open a locked door), <b>DoorKey</b> (open the door, then reach the green square) and <b>UnlockPickup</b> (open the door, then pick up the box behind it). Each skill it learns is <b>frozen</b> (never changed again) and reused as a building block of later skills. For comparison, <b>flat PPO</b> is one ordinary reinforcement-learning network that learns the same tasks in the same order, without skills. Each scene answers one question.</p>
+  <dl>
+    <div><dt>Layout</dt><dd>One arrangement of walls, door, key, box and goal; each layout number gives a different random one. The recorded scenes use layouts we worked with during development (210000 and up). A separate set of layouts is kept for our final test and is never used here.</dd></div>
+    <div><dt>Skill</dt><dd>A small network that does one thing. Some move the agent directly (get_key, open_door, go_to_goal, drop_held, pickup_box); each of these has its own colour. Others only choose which lower skill runs next (unlock_door, solve_doorkey, unlock_pickup). <b>Frozen</b>: once a skill passes its test, its weights never change again, so it cannot forget.</dd></div>
+    <div><dt>Skills running now</dt><dd>Each skill is drawn under the skill that chose it. Top line: the task's top-level skill. Coloured line: the skill that moves the agent this step. A dashed box is the opening skill (unlock_door) that runs while the task is not yet known.</dd></div>
+    <div><dt>Timeline</dt><dd>One bar per episode, one slice per step, coloured by the skill that moved the agent. Striped slices: the task was not known yet. A black tick: the moment the task classifier recognised the task. Click or drag anywhere on it to jump to that step.</dd></div>
+    <div><dt>Task classifier</dt><dd>The bars: a small recurrent network (a GRU) that watches the screen and gives its probability for each of the three tasks. It decides only after the opening skill has finished, and only when it is confident.</dd></div>
+    <div><dt>Flat PPO</dt><dd>The usual baseline: one network trained with the PPO algorithm that maps the screen straight to moves, with no skills and no task classifier. It is trained on Unlock, then DoorKey, then UnlockPickup, each time continuing from the previous network.</dd></div>
+    <div><dt>Steps</dt><dd>One step is one move (forward, left, right, pickup, drop, toggle = open the door). Every episode has a time limit; "goal not reached" means time ran out.</dd></div>
+  </dl>
+</section>
+
+<style>
+/* Short laptop screens: tighten the vertical rhythm so the episode keeps its room. */
+@media (min-width:1100px) and (max-height:860px){
+  #bar{padding-block:8px} #claim{padding-block:4px 14px} #claim .q{font-size:16px;margin-bottom:4px}
+  #claim h2{font-size:clamp(20px,1.7vw,28px)} #claim h2.long{font-size:clamp(18px,1.35vw,23px)} #claim .cav{font-size:13.5px}
+  #evidence{padding-block:10px 8px;gap:10px} #cap .see{font-size:14.5px}
+  .read{gap:10px} .read h4{margin-bottom:4px} .phase{font-size:15.5px} .probs{gap:3px} .stack{gap:4px}
+  #tl{padding-block:8px 10px;gap:6px 20px}
+}
+</style>
 <script src="data.js"></script>
 <script>
 {
@@ -133,7 +266,7 @@ const SCENES = {
   },
   depth: {
     why: "Are skills really built out of earlier skills, several levels deep?",
-    show: "Here the agent is told the task from the first step, so you can follow its skill tree alone. Watch the stack: the top skill picks a lower skill, which may pick an even lower one; the yellow line is the skill moving the agent this step.",
+    show: "Here the agent is told the task from the first step, so you can follow its skill tree alone. Watch the stack: the top skill picks a lower skill, which may pick an even lower one; the coloured line is the skill moving the agent this step.",
     claim: "Skills are reused as building blocks: solve_doorkey calls unlock_door, which calls get_key and then open_door; then solve_doorkey calls go_to_goal. Three levels, all frozen.",
     caveat: "We chose which lower skills each skill may call; the agent learns only when to call which. Its learned choices beat random choices (UnlockPickup: 486 of 500 episodes vs 359–375 of 500, with about 4.6× fewer steps). Under a stricter rule that offers only skills whose starting condition holds, random choice does as well.",
     pick: ["root"],
@@ -186,10 +319,21 @@ const OPTS = {
   root: roots.map(l => [l, l.replace("Root given: ", "").replace("solve_doorkey, full depth", "DoorKey (top skill solve_doorkey)").replace("unlock_pickup, full depth", "UnlockPickup (top skill unlock_pickup)")]),
   limit: limits.map(l => [l, l.replace(/^Limit( check)?: /, "")])
 };
-const PICKLABEL = {task: "task", seed: "layout", root: "task given to the agent", limit: "situation"};
+const PICKLABEL = {task: "Task", seed: "Layout", root: "Task given to the agent", limit: "Situation"};
 const state = {scene:"system", task:"doorkey", seed:seeds[0], root:roots[0], limit:limits[0], t:0, playing:false,
                live:false, liveTask:"doorkey", liveSeed:300000, liveEps:[], addEps:[], added:null};
 let panes = [], timer = null;
+
+// Primitive skills own a colour; composites are drawn in ink. The flat network is grey.
+const SKILL_COLOR = {get_key:"--s-get_key", open_door:"--s-open_door", go_to_goal:"--s-go_to_goal", pickup_box:"--s-pickup_box", drop_held:"--s-drop_held"};
+const isFlat = r => r.p === "flat";
+const activeKey = r => isFlat(r) ? "flat" : short((r.s || []).slice(-1)[0] || "");
+const colorVar = k => k === "flat" ? "--s-flat" : (SKILL_COLOR[k] || "--ink2");
+
+const ICON = {
+  play: '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>',
+  pause: '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z"/></svg>'
+};
 
 function hash() {
   const h = location.hash.slice(1);
@@ -198,8 +342,9 @@ function hash() {
 
 function renderClaim() {
   const s = SCENES[state.scene];
-  $("claim").innerHTML = `<div><b>The question</b>${esc(s.why)}</div><div><b>What you see</b>${esc(s.show)}</div><div><b>What we claim</b><span class="c">${esc(s.claim)}</span></div><div><b>Caveat</b>${esc(s.caveat)}</div>`;
-  document.querySelectorAll("#scenes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.scene===state.scene));
+  $("claim").innerHTML = `<div><p class="q">${esc(s.why)}</p><h2${s.claim.length > 150 ? ' class="long"' : ""}>${esc(s.claim)}</h2></div><p class="cav"><b>Caveat</b>${esc(s.caveat)}</p>`;
+  $("see").innerHTML = `<b>What you see:</b> ${esc(s.show)}`;
+  document.querySelectorAll("#scenes a").forEach(b => b.dataset.scene===state.scene ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
 
 function renderPick() {
@@ -211,55 +356,107 @@ function renderPick() {
 }
 
 function title(ep) {
-  const at = ep.live ? " · layout " + ep.seed : "";
-  if (ep.arm==="hierarchy") return "Our agent · " + TASK[ep.task] + at;
+  const at = ep.live ? ", layout " + ep.seed : "";
+  if (ep.arm==="hierarchy") return "Our agent, " + TASK[ep.task] + at;
   if (ep.arm==="flat") return (ep.flat_stage.includes("stage 2") ? "Flat PPO, just after learning DoorKey"
     : state.scene === "retain" ? "Same flat PPO, after then training on UnlockPickup" : "Flat PPO, after all its training") + at;
   if (ep.live) return ep.label + at;
   return ep.label.replace(/^Root given: solve_doorkey, full depth/, "Task given: DoorKey (top skill solve_doorkey)").replace(/^Root given: unlock_pickup, full depth/, "Task given: UnlockPickup (top skill unlock_pickup)").replace(/^Limit( check)?: /, "");
 }
 
+function trackLabel(ep) {
+  if (ep.arm==="hierarchy") return "Our agent";
+  if (ep.arm==="flat") return ep.flat_stage.includes("stage 2") ? "Flat PPO after DoorKey" : (state.scene === "retain" ? "Flat PPO after UnlockPickup" : "Flat PPO");
+  return title(ep);
+}
+
+let cells = 1;   // number of step slots on the shared timeline
+
 function load() {
   stop();
   panes = SCENES[state.scene].panes(state).filter(Boolean);
   state.t = 0;
+  const st = $("stage");
   if (!panes.length) {
-    $("scrub").max = 0;
-    $("stage").innerHTML = `<p class="empty">${state.scene === "add" ? "Train the skill, then play it on a new layout." : "Pick a task and a layout, then run."}</p>`;
-    $("tlabel").textContent = "t = 0";
+    $("scrub").max = 0; cells = 1;
+    delete st.dataset.n;
+    st.innerHTML = `<p class="empty">${state.scene === "add" ? "Train the skill, then play it on a new layout." : "Pick a task and a layout, then run both agents."}</p>`;
+    $("trkrows").innerHTML = ""; $("legend").innerHTML = "";
+    $("tlabel").innerHTML = "step <b>0</b>";
     return;
   }
-  const max = Math.max(...panes.map(p => p.r.length - 1));
-  $("scrub").max = max;
-  $("stage").innerHTML = panes.map((p,i) => `<article class="pane${panes.length===1?" solo":""}" id="pane${i}">
-      <h3>${esc(title(p))}<span class="${p.success?"ok":"no"}">${p.success?"goal reached":"goal not reached"} · ${p.steps} steps</span></h3>
-      <div class="body"><img class="grid" alt="Grid at the current step">
-      <div class="side"><div class="phase"></div><div class="stack"></div><div class="probs"></div><div class="meta"></div></div></div>
+  cells = Math.max(...panes.map(p => p.r.length));
+  $("scrub").max = cells - 1;
+  if (panes.length > 1) st.dataset.n = panes.length; else delete st.dataset.n;
+  st.innerHTML = panes.map((p,i) => `<article class="pane" id="pane${i}">
+      <header><h3>${esc(title(p))}</h3><span class="result ${p.success?"ok":"no"}">${p.success?"Goal reached":"Goal not reached"} in ${p.steps} steps</span></header>
+      <div class="gridbox"><img class="grid" width="480" height="480" alt="The grid world at the current step"></div>
+      <div class="read"><p class="phase"></p><div><h4>Skills running now</h4><div class="stack"></div></div><div class="probs-wrap"><h4>Task classifier: which task is this?</h4><div class="probs"></div></div><p class="meta"></p></div>
     </article>`).join("");
+  renderTimeline();
   draw();
+}
+
+function renderTimeline() {
+  const used = new Set();
+  let anyObs = false, anyMark = false;
+  $("trkrows").innerHTML = panes.map(p => {
+    const runs = [];
+    p.r.forEach(r => {
+      const k = activeKey(r), obs = r.p === "observing", last = runs[runs.length - 1];
+      if (k) used.add(k);
+      if (obs) anyObs = true;
+      if (last && last.k === k && last.obs === obs) last.n++; else runs.push({k, obs, n: 1});
+    });
+    const segs = runs.map(u => `<i class="${u.obs ? "obs" : ""}" style="width:${(u.n / cells * 100).toFixed(3)}%;background-color:${u.k ? `var(${colorVar(u.k)})` : "transparent"}" title="${esc(u.k === "flat" ? "one flat network" : u.k)}: ${u.n} step${u.n > 1 ? "s" : ""}"></i>`).join("");
+    const sel = p.r.findIndex(r => r.p === "selecting");
+    if (sel >= 0) anyMark = true;
+    const mark = sel >= 0 ? `<span class="mark" style="left:${((sel + .5) / cells * 100).toFixed(3)}%" title="task recognised at step ${sel}"></span>` : "";
+    const end = `<span class="end" style="left:calc(${(p.r.length / cells * 100).toFixed(3)}% - 4px);background:var(${p.success ? "--ok" : "--bad"})"></span>`;
+    return `<div class="trk"><span class="lab">${esc(trackLabel(p))}</span><div class="bar">${segs}${mark}${end}<span class="cur"></span></div></div>`;
+  }).join("");
+  const order = ["get_key","open_door","go_to_goal","drop_held","pickup_box","flat"];
+  $("legend").innerHTML = order.filter(k => used.has(k)).map(k => `<span><i style="--c:var(${colorVar(k)})"></i>${k === "flat" ? "one flat network" : k}</span>`).join("")
+    + (anyObs ? `<span><i class="obs"></i>task not known yet</span>` : "")
+    + (anyMark ? `<span><i class="mk"></i>task recognised</span>` : "");
+}
+
+function placeCursor() {
+  const left = ((state.t + .5) / cells * 100).toFixed(3) + "%";
+  document.querySelectorAll("#trkrows .cur").forEach(c => { c.style.left = left; });
 }
 
 function draw() {
   const t = state.t;
-  $("scrub").value = t; $("tlabel").textContent = "t = " + t;
+  $("scrub").value = t;
+  $("tlabel").innerHTML = `step <b>${t}</b> / ${cells - 1}`;
+  placeCursor();
   panes.forEach((p, i) => {
-    const el = $("pane"+i), k = Math.min(t, p.r.length - 1), r = p.r[k];
+    const el = $("pane"+i), k = Math.min(t, p.r.length - 1), r = p.r[k], end = k === p.r.length - 1;
     el.querySelector("img").src = "data:image/png;base64," + r.f;
     let phase;
     if (r.p==="observing") phase = "<b>Watching</b>: task not known yet; the opening skill runs while the classifier watches";
     else if (r.p==="selecting") phase = `<b>Task recognised</b>: ${esc(TASK[r.sel]||r.sel)}; its top-level skill starts`;
     else if (r.p==="flat") phase = "<b>One flat network</b>: no skills, no task classifier";
     else phase = "<b>Running</b> the task's skills";
-    if (k === p.r.length - 1) phase = p.success ? "<b>Done</b>: task goal reached" : "<b>Stopped</b>: task goal not reached";
-    el.querySelector(".phase").innerHTML = phase;
-    el.querySelector(".stack").innerHTML = (r.s||[]).map((id, d) =>
-      `<div class="${r.p==="observing"?"obs":""}" style="margin-left:${d*14}px">${esc(r.p==="flat" ? "one network for all tasks" : short(id))}</div>`).join("") || `<div style="opacity:.5">empty</div>`;
+    if (end) phase = p.success ? "<b>Done</b>: task goal reached" : "<b>Stopped</b>: task goal not reached";
+    const ph = el.querySelector(".phase");
+    ph.innerHTML = phase;
+    ph.className = "phase" + (end ? (p.success ? " done" : " fail") : "");
+    const stk = r.s || [];
+    el.querySelector(".stack").innerHTML = stk.map((id, d) => {
+      const top = d === stk.length - 1, name = isFlat(r) ? "one network for all tasks" : short(id);
+      const c = top ? ` act" style="--c:var(${colorVar(isFlat(r) ? "flat" : short(id))});margin-left:${d*20}px` : `" style="margin-left:${d*20}px`;
+      const why = r.p === "observing" && d === 0 ? `<span class="why">opening skill</span>` : "";
+      return `<div translate="no" class="fr${r.p==="observing" && d === 0 ? " obs" : ""}${c}">${esc(name)}${why}</div>`;
+    }).join("") || `<div class="fr none">no skill running</div>`;
     const pr = r.pr || lastProbs(p, k);
+    el.querySelector(".probs-wrap").hidden = !pr;
     el.querySelector(".probs").innerHTML = pr ? NAMES.map((n, j) => {
       const win = pr[j] === Math.max(...pr);
       return `<div class="row${win?" win":""}"><span>${esc(TASK[n]||n)}</span><span class="bar"><i style="width:${(pr[j]*100).toFixed(1)}%"></i></span><span>${(pr[j]*100).toFixed(0)}%</span></div>`;
     }).join("") : "";
-    el.querySelector(".meta").textContent = `action: ${r.a ?? "—"} · task goal reached: ${r.ok ? "yes" : "no"}`;
+    el.querySelector(".meta").innerHTML = `<span>Move this step: <b>${esc(r.a ?? "none")}</b></span><span>Task goal reached: <b>${r.ok ? "yes" : "not yet"}</b></span>`;
   });
 }
 
@@ -273,32 +470,33 @@ async function api(path, opts) {
 }
 
 function renderLive() {
-  $("pick").innerHTML = `<label for="lv-task">task</label><select id="lv-task">${Object.keys(TASK).map(k => `<option value="${k}"${k===state.liveTask?" selected":""}>${TASK[k]}</option>`).join("")}</select>
-    <label for="lv-seed">layout</label><input id="lv-seed" type="number" min="0" step="1" value="${esc(state.liveSeed)}">
-    <button id="lv-rand">Random layout</button><button id="lv-run">Run both agents</button><span id="lv-msg" class="msg" aria-live="polite"></span>`;
+  $("pick").innerHTML = `<label for="lv-task">Task</label><select id="lv-task">${Object.keys(TASK).map(k => `<option value="${k}"${k===state.liveTask?" selected":""}>${TASK[k]}</option>`).join("")}</select>
+    <label for="lv-seed">Layout</label><input id="lv-seed" name="layout" type="number" inputmode="numeric" autocomplete="off" min="0" step="1" value="${esc(state.liveSeed)}">
+    <button id="lv-rand">Random layout</button><button id="lv-run" class="primary">Run both agents</button><span id="lv-msg" class="msg" aria-live="polite"></span>`;
   $("lv-task").addEventListener("change", ev => { state.liveTask = ev.target.value; });
   $("lv-seed").addEventListener("change", ev => { state.liveSeed = Math.max(0, Math.floor(+ev.target.value || 0)); });
   $("lv-rand").addEventListener("click", () => { state.liveSeed = 300000 + Math.floor(Math.random() * 100000); $("lv-seed").value = state.liveSeed; });
   $("lv-run").addEventListener("click", async () => {
-    const msg = $("lv-msg"), q = `task=${encodeURIComponent(state.liveTask)}&seed=${state.liveSeed}`;
-    msg.textContent = "running ...";
+    const msg = $("lv-msg"), btn = $("lv-run"), q = `task=${encodeURIComponent(state.liveTask)}&seed=${state.liveSeed}`;
+    msg.textContent = "Running both agents…"; btn.disabled = true;
     try {
       const ours = await api(`/api/run?arm=system&${q}`);
       const flat = await api(`/api/run?arm=flat&${q}`);
       state.liveEps = [ours, flat]; msg.textContent = ""; load(); play();
     } catch (e) { msg.textContent = e.message; }
+    btn.disabled = false;
   });
 }
 
 function renderAdd() {
   const a = state.added;
-  $("pick").innerHTML = `<div class="spec">Declared task: <b>DoorKey</b> · done when <b>the agent stands on the goal square</b> · starts when <b>the door is locked</b> · time limit <b>360 steps</b> · may use <b>get_key, open_door, go_to_goal, unlock_door</b> (frozen)</div>
-    <button id="ad-train">Train the DoorKey skill now</button><button id="ad-play"${a ? "" : " disabled"}>Play it on a new layout</button>
+  $("pick").innerHTML = `<div class="spec">Declared task: <b>DoorKey</b>. Done when <b>the agent stands on the goal square</b>; starts when <b>the door is locked</b>; time limit <b>360 steps</b>; may use the frozen skills <b>get_key, open_door, go_to_goal, unlock_door</b>.</div>
+    <button id="ad-train" class="primary">Train the DoorKey skill now</button><button id="ad-play"${a ? "" : " disabled"}>Play it on a new layout</button>
     <span id="ad-msg" class="msg" aria-live="polite">${a ? esc(addedLine(a)) : "Not trained yet in this session."}</span>`;
   $("ad-train").addEventListener("click", async () => {
     const msg = $("ad-msg"), btn = $("ad-train"), t0 = performance.now();
     btn.disabled = true;
-    const tick = setInterval(() => { msg.textContent = `training ... ${((performance.now() - t0) / 1000).toFixed(0)} s`; }, 250);
+    const tick = setInterval(() => { msg.textContent = `Training… ${((performance.now() - t0) / 1000).toFixed(0)} s`; }, 250);
     try { state.added = await api("/api/add_task", {method: "POST"}); clearInterval(tick); renderAdd(); }
     catch (e) { clearInterval(tick); msg.textContent = e.message; btn.disabled = false; }
   });
@@ -316,26 +514,42 @@ function addedLine(a) {
   return `Passed its test: ${a.own_env_steps} practice moves, ${a.wall_seconds} s in total including the test${held}.`;
 }
 
-function stop() { state.playing = false; clearInterval(timer); $("play").textContent = "Play"; }
+function setPlayLabel(on) { $("play").innerHTML = (on ? ICON.pause : ICON.play) + `<span>${on ? "Pause" : "Play"}</span>`; }
+function stop() { state.playing = false; clearInterval(timer); setPlayLabel(false); }
 function play() {
   if (state.playing) return stop();
-  state.playing = true; $("play").textContent = "Pause";
+  if (!panes.length) return;
+  state.playing = true; setPlayLabel(true);
   if (state.t >= +$("scrub").max) state.t = 0;
   timer = setInterval(() => { if (state.t >= +$("scrub").max) return stop(); state.t++; draw(); }, +$("speed").value);
 }
+function seek(t) { stop(); state.t = Math.max(0, Math.min(+$("scrub").max, t)); draw(); }
 
 $("play").addEventListener("click", play);
-$("back").addEventListener("click", () => { stop(); state.t = Math.max(0, state.t - 1); draw(); });
-$("fwd").addEventListener("click", () => { stop(); state.t = Math.min(+$("scrub").max, state.t + 1); draw(); });
-$("scrub").addEventListener("input", ev => { stop(); state.t = +ev.target.value; draw(); });
+$("back").addEventListener("click", () => seek(state.t - 1));
+$("fwd").addEventListener("click", () => seek(state.t + 1));
+$("scrub").addEventListener("input", ev => seek(+ev.target.value));
 $("speed").addEventListener("change", () => { if (state.playing) { stop(); play(); } });
+
+// The timeline is the scrubber: click or drag on any track to jump to that step.
+function seekAt(ev) {
+  const bar = document.querySelector("#trkrows .bar");
+  if (!bar) return;
+  const b = bar.getBoundingClientRect();
+  seek(Math.floor((ev.clientX - b.left) / b.width * cells));
+}
+$("tracks").addEventListener("pointerdown", ev => { if (!panes.length) return; $("tracks").setPointerCapture(ev.pointerId); $("scrub").focus({preventScroll:true}); seekAt(ev); });
+$("tracks").addEventListener("pointermove", ev => { if ($("tracks").hasPointerCapture(ev.pointerId)) seekAt(ev); });
+
 document.addEventListener("keydown", ev => {
-  if (ev.target.tagName === "SELECT") return;
-  if (ev.key === "ArrowRight") $("fwd").click();
-  if (ev.key === "ArrowLeft") $("back").click();
+  const tg = ev.target;
+  if (tg.id === "scrub") { if (ev.key !== " ") return; }               // the range handles its own arrows
+  else if (tg.closest && tg.closest("select,input,textarea")) return;  // typing in a field
+  else if (tg.closest && tg.closest("button,a") && (ev.key === " " || ev.key === "Enter")) return;  // native activation
+  if (ev.key === "ArrowRight") seek(state.t + 1);
+  if (ev.key === "ArrowLeft") seek(state.t - 1);
   if (ev.key === " ") { ev.preventDefault(); play(); }
 });
-document.querySelectorAll("#scenes button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.scene; }));
 addEventListener("hashchange", () => { hash(); renderClaim(); renderPick(); load(); });
 
 hash(); renderClaim(); renderPick(); load();
