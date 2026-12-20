@@ -22,7 +22,7 @@ tab("Table 3. The Proposal's objectives and how far they were met.",
          "Higher skills choose among frozen lower skills",
          "Reuse shown: DoorKey at three levels; UnlockPickup 49/50 against 0/50 for flat PPO stopped at its budget of 3,000,320 steps (one effective run on our side, one skill admitted under an exception, hand-written subgoals on our side only); under the default mask the learned choice beats random choice, and it matches the hand-coded order of the strict mask (4.1)"],
         ["Planning over options (stretch goal)", "Not attempted", "Future work (8)"],
-        ["A graphical interface for inspecting the agent", "Recorded-run viewer", "Done, four scenes (4.7)"],
+        ["A graphical interface for inspecting the agent", "Step-by-step viewer", "Done: four recorded scenes and two live ones (4.7)"],
     ], [2.6, 2.6, 4.4])
 # [brief objectives table; U1, U2, U12, K2, N4, P1]
 
@@ -310,13 +310,27 @@ p("A choice that depends on colour was not learned. In a variant of Unlock with 
 # [S1, S2, S3]
 
 # ------------------------------------------------------------------------------------
-h2("4.7 The Demo: a Recorded-Run Viewer")
-p("A recorded-run viewer shows the system at work, step by step (Figure 4). It replays recorded "
-  "episodes and shows, at each step, the grid, the phase the agent is in (observing, choosing or "
-  "executing), the recogniser's probability for each task and the active stack of skills. Four "
-  "scenes cover the full system, a three-level hierarchy, retention against flat PPO, and the "
-  "failures of Section 4.6; each states what is shown, what we claim and the caveat. The viewer "
-  "opens in a web browser by double-click, without a server or installation.")
+h2("4.7 The Demo: Recorded and Live Runs")
+p("A viewer shows the system at work, step by step (Figure 4). At each step it shows the grid, "
+  "the phase the agent is in (observing, choosing or executing), the recogniser's probability for "
+  "each task and the active stack of skills. A timeline under the episode colours every step by "
+  "the lowest-level skill that acted and marks the step at which the task was recognised. Each "
+  "scene is laid out like a slide: the question it answers, our claim and the caveat that limits "
+  "it, with the episode below as the evidence. A glossary defines every term for a reader outside "
+  "the project.")
+
+p("Four scenes replay recorded episodes: the full system, a three-level hierarchy, retention "
+  "against flat PPO, and the failures of Section 4.6. They open in a web browser by double-click, "
+  "without a server or installation. Two more scenes run the system live, when the viewer is "
+  "opened from a small local server included in the code. In the first, the person watching picks a task "
+  "and any layout number, and our agent and the flat PPO network after all its training play that "
+  "layout at once; this answers whether the recorded episodes were picked to look good. Layouts "
+  "of the reserved final test set are refused, so that set stays unseen. In the second, DoorKey "
+  "is added as a task, described only by its goal and the four frozen skills it may use: one new "
+  "top-level skill is trained and checked with the acceptance rule on a laptop CPU, in about a "
+  "minute with the checks included, and can then be played on a new layout. This is the live "
+  "form of the cost measured in Section 4.1. Nothing trained in the demo is kept; the new skill "
+  "lives in a temporary folder that is deleted when the server stops.")
 
 p("Figure 4 shows one recorded DoorKey episode, which also illustrates the whole method. For its "
   "first 18 steps the shared opening runs: the door-unlocking skill first chooses its "
@@ -326,12 +340,13 @@ p("Figure 4 shows one recorded DoorKey episode, which also illustrates the whole
   "finished. It then starts the DoorKey skill, whose first choice is the go-to-goal skill; that "
   "skill reaches the goal square in six more steps, 24 in all. Nowhere in the episode is the "
   "task's name given to the agent.")
-# [D1]
+# [D1, D4, D5]
 
 fig("viewer", 5.2,
-    "Figure 4. The recorded-run viewer during a DoorKey episode. The shared opening is running "
+    "Figure 4. The viewer during a recorded DoorKey episode, at step 14. The shared opening is running "
     "(the door-unlocking skill has chosen its door-opening child) and the recogniser already gives "
-    "DoorKey almost 100 %.")
+    "DoorKey almost 100 %. The timeline at the bottom colours each step by the skill that acted; "
+    "hatching marks the steps before the task was recognised.")
 
 # ------------------------------------------------------------------------------------
 h2("4.8 How the Results Differ From the Plan and From Related Work")

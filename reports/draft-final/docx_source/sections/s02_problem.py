@@ -76,7 +76,7 @@ tab("Table 1. The Proposal's objectives, with their intended results, and their 
         ["Hierarchical reuse: earlier skills used as options by a meta-controller",
          "Higher skills choose among frozen lower skills (three levels so far)"],
         ["Planning over options, that is, working out a sequence of skills before acting (stretch goal)", "Not attempted"],
-        ["A graphical interface to inspect the agent's decisions", "A recorded-run viewer"],
+        ["A graphical interface to inspect the agent's decisions", "A step-by-step viewer of recorded and live runs"],
     ], [5.2, 4.4])
 
 # ------------------------------------------------------------------------------------

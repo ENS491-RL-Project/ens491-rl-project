@@ -185,9 +185,11 @@ bound: GRU and AE training, all evaluation-only scripts, smoke runs and runs kep
 
 | ID | Value | Source | Sentence |
 |---|---|---|---|
-| D1 | recorded-run viewer, four scenes (full system, full depth, retention, where it fails); opens by double-click, no server | `docs/plans/2026-12-19_demo_viewer.md` | §4.10 |
+| D1 | viewer, four recorded scenes (full system, full depth, retention, where it fails); recorded scenes open by double-click, no server; per-step skill timeline, question/claim/caveat per scene, glossary (PR 51, PR 52) | `docs/plans/2026-12-19_demo_viewer.md`; `demo/viewer/index.html` | §4.7 |
 | D2 | 5,121 recorded frames | same, "Reproduction" | not used |
 | D3 | layouts 210000–210002 (system and flat), 210000 (supplied-root scenes), 212000–212049 (probe) | same, "Seeds and checkpoints" | Appendix |
+| D4 | two live scenes when opened from `scripts/demo_server.py`: any task and layout, routed system vs flat PPO seed 42 after stage 3; adding DoorKey as a composite over four frozen skills in a temporary registry, deleted on exit; final-test layouts refused (checked 2026-12-20 with layout 271136090) | `scripts/demo_server.py` docstring and guards; `demo_live_check.md` | §4.7 |
+| D5 | one live add-a-task run (2026-12-20, this laptop, CPU): accepted, 42,639 own env steps, 55.9 s wall including the acceptance checks, held-out 50/50; report says "about a minute with the checks included" and quotes no number from it | `demo_live_check.md` | §4.7 |
 
 ## 11. Team, dates
 

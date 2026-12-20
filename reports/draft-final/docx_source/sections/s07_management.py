@@ -17,6 +17,7 @@ tab("Table 6. Timeline of the project.",
         ["1 December 2026", "Supervisor meeting: scope reduced to a working, demonstrable system"],
         ["7–8 December 2026", "Retention test against sequential flat PPO; repeat of the flat collapse; cost comparison"],
         ["19 December 2026", "Recorded-run viewer; bigger-room test"],
+        ["20 December 2026", "Live scenes in the viewer (any layout, adding a task); viewer redesigned for projection"],
         ["20 December 2026", "This Draft Final Report"],
         ["3 January 2027", "Final Report, with the one run on the reserved final test set"],
     ], [2.4, 7.6])
@@ -73,7 +74,7 @@ tab("Table 7. What was planned and what was done.",
         ["Automatic growth of the library", "Proposal", "Out of scope since December; future work"],
         ["FourRooms", "Progress Report I", "Removed from the critical path in October"],
         ["Planning over options", "Proposal (stretch)", "Not attempted"],
-        ["Graphical interface", "Proposal", "Recorded-run viewer"],
+        ["Graphical interface", "Proposal", "Step-by-step viewer, recorded and live"],
     ], [4.2, 2.0, 3.8])
 
 h2("7.5 What We Learned")
