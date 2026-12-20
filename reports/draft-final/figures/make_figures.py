@@ -253,7 +253,8 @@ def fig3_viewer(out: Path, shot: Path) -> None:
     from PIL import Image
     im = Image.open(shot).convert("RGB")
     # the redesigned viewer (PR 52) fits one screen: keep it whole, scene tabs to timeline legend.
-    # Shot: headless Edge, window 1100x1000, scale 2, scene 1, DoorKey, layout 210000, step 14.
+    # Shot: headless Edge, window 1100x1000, scale 2, scene 1, DoorKey, layout 210000, step 14,
+    # scene tabs 5-6 unhidden as the live server shows them.
     im.save(out / "fig3_viewer.png", dpi=(300, 300))
     print(f"wrote {out / 'fig3_viewer.png'}")
 

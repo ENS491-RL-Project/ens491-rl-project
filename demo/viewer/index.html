@@ -260,7 +260,7 @@ const SCENES = {
     why: "Can the agent tell which task it is in, and solve it, without being told?",
     show: "One whole episode. The agent is never told the task. It first runs an opening skill shared by all three tasks (fetch the key, open the door) while the task classifier watches the screen (the bars). Once the door is open and the classifier is confident, the agent starts that task's own skill.",
     claim: "The agent recognises a known task from what it sees and runs the right set of frozen skills.",
-    caveat: "Recognition happens only after the door is open, because before that the three tasks look alike. In Unlock, opening the door already finishes the task, so the task's own skill is never needed.",
+    caveat: "The agent commits to a task only after the door is open, because until then Unlock and UnlockPickup can look identical; it waits even when, as in DoorKey, the classifier is already sure. In Unlock, opening the door already finishes the task, so the task's own skill is never needed.",
     pick: ["task","seed"],
     panes: s => [E.find(e => e.arm==="hierarchy" && e.task===s.task && e.seed===s.seed)]
   },

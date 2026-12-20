@@ -9,7 +9,7 @@ p("In MiniGrid's key-door-box tasks, each skill is trained to reach a subgoal we
   "is frozen when it passes a fixed acceptance test. Higher skills learn which frozen lower skill "
   "to run next (three levels deep in our tasks). A recurrent network watches the start of each "
   "episode, identifies which of three known tasks is running, and starts that task's top-level "
-  "skill. A viewer shows every step, of recorded episodes and of episodes run live.")
+  "skill. A viewer shows every step of recorded and live episodes.")
 p("Three findings stand. Frozen skills are reused unchanged: the UnlockPickup hierarchy, built "
   "on an earlier door-unlocking skill, succeeded in 49 of 50 episodes on layouts not used in training, where a "
   "single network trained on the task's reward succeeded in none within its budget. The comparison "

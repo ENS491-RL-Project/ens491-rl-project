@@ -199,6 +199,26 @@ paragraphs (4.1, 4.9), "added in seconds" in Impact and Conclusion beside the ca
 roles, no repository link, Table B1 lists only the frozen library (skills from the ball and bigger-room
 tests were never frozen), the glossary's shorter acceptance rule.
 
+## Rounds 14-17 (2026-12-20): demo section after PRs 50-52
+
+Section 4.7 was rewritten for the live scenes and the redesigned viewer; each round used the text of
+the built docx and the new Figure 4. In every round both readers stated the three findings and every
+section's main point; the rounds did not pass because the demo material did not fit.
+
+| Round | Reported (demo-related) | Changed |
+|---|---|---|
+| 14 | 4.7 reads like a user manual and makes no claim; viewer caveat "the three tasks look alike" contradicts 4.3 (DoorKey at 100 % before the door opens, visible in Figure 4); calibrated copy and its numbers sit in Methodology; viewer labels (task classifier, Watching, code names) differ from the report's; live flat network unnamed; timeline row "redesigned for projection" | 4.7 opens with a claim, install details cut; viewer caveat fixed in `demo/viewer/index.html` (only Unlock and UnlockPickup look alike) and Figure 4 re-shot with all six tabs; calibrated paragraph moved to 4.7; label mapping; flat seed 42 and its Table 5 scores; timeline rows merged |
+| 15 | "live scenes show the results are not chosen" overclaims; calibrated measurement breaks 4.7; Figure 4 episode looks chosen (18-step opening); only one code name mapped; one-run 50/50 duplicates 4.1 with another denominator | live scenes "add no evidence of their own"; calibrated result moved to 4.3; Figure 4 is the first common layout, opening longer than average; all four code names; one-run number dropped (D5) |
+| 16 | no reason for a second recogniser; "validation layouts" undefined; "within one episode" ambiguous; final-test refusal inside scene 1 | 3.4 states calibration as the design's (decision 0018), temperature scaling cited [25]; validation layouts listed in 3.5; "to within one in 100"; refusal sentence covers both scenes |
+| 17 | calibration claimed, not measured; "as good as" rests on task success only; parenthesis in 4.7 dangles; Section 4 roadmap omits 4.8 | 3.4 says calibration quality was not measured; 4.3 gives the copy's recognition counts (K13; checked per episode: two of three wrong Unlock choices per seed came after the opening finished the task, one before); 4.7 names the calibrated recogniser in the sentence; roadmap lists 4.8 |
+
+Not demo-related, reported in most rounds and left for Emir: 4.2 heading equals its first sentence;
+"Three findings stand"; replay and "frozen, so cannot forget" repeated three to four times; 4.1
+"added in seconds" against 4.9 "not yet clearly cheaper"; five flat seeds in the text, three in
+Table 5 / Figure 3; dense executive-summary findings paragraph; 4.7's worked episode would help more
+next to Section 3; no individual contributions (Emir's decision); modes not restated for some rates
+in 4.3, 4.6 and Table B5.
+
 ## Verdict
 
 All three pass conditions were met in round 11, and again in round 13 after the late autoencoder and threshold edits. Comments that remain are judgements, not gaps: there is
