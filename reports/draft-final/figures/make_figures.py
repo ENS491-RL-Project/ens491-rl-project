@@ -13,7 +13,7 @@ Fig. 2  Retention: successes per 100 common layouts (210000-210099), routed hier
         (``runs/v2/w8_w4b_common_map.json``) vs sequential flat PPO
         (``runs/v2/w4b_sequential_s{42,43,44}.json``), Unlock and DoorKey, stages 1-3.
         Both deterministic (see claims.md section 3).
-Fig. 3  A frame of the recorded-run viewer, cropped from a headless-browser screenshot
+Fig. 3  A frame of the viewer: a headless-browser screenshot, used whole
         (``--viewer-shot``); skipped when not given.
 """
 
@@ -252,10 +252,10 @@ def fig2_retention(out: Path) -> None:
 def fig3_viewer(out: Path, shot: Path) -> None:
     from PIL import Image
     im = Image.open(shot).convert("RGB")
-    w, h = im.size
-    # keep the scene buttons, the claim/caveat row and the episode panel; drop page title and footer
-    box = (0, int(0.105 * h), w, int(0.905 * h))
-    im.crop(box).save(out / "fig3_viewer.png", dpi=(300, 300))
+    # the redesigned viewer (PR 52) fits one screen: keep it whole, scene tabs to timeline legend.
+    # Shot: headless Edge, window 1100x1000, scale 2, scene 1, DoorKey, layout 210000, step 14,
+    # scene tabs 5-6 unhidden as the live server shows them.
+    im.save(out / "fig3_viewer.png", dpi=(300, 300))
     print(f"wrote {out / 'fig3_viewer.png'}")
 
 

@@ -10,8 +10,8 @@ p("The scientific contribution is a working, end-to-end measured example of a li
 
 p("Technologically, the system shows that a skill library of this kind runs on ordinary laptop "
   "CPUs: each skill is a small network, and adding a task whose parts already exist took seconds "
-  "of training once those parts were trained (Section 4.1). The recorded-run viewer shows which skill the agent chose at "
-  "each step and what the recogniser believed, which matters for any system whose behaviour must be explained.")
+  "of training once those parts were trained (Section 4.1). The viewer shows which skill the agent chose at "
+  "each step and what the recogniser believed, so its behaviour can be followed step by step.")
 
 p("We claim no direct socio-economic or commercial impact: the result is a research prototype in "
   "a simulated grid world. In the longer term, agents that keep and reuse skills could lower the "

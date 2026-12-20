@@ -84,8 +84,9 @@ Headings, then each paragraph's first sentence.
 - Our attempts to repair this did not succeed.
 - The same skills succeed far less often in bigger rooms.
 - A choice that depends on colour was not learned.
-### 4.7 The Demo: a Recorded-Run Viewer
-- A recorded-run viewer shows the system at work, step by step (Figure 4).
+### 4.7 The Demo: Recorded and Live Runs
+- A viewer shows the system at work, step by step (Figure 4).
+- Four scenes replay recorded episodes; two more run the system live.
 - Figure 4 shows one recorded DoorKey episode, which also illustrates the whole method.
 ### 4.8 How the Results Differ From the Plan and From Related Work
 - The results differ from the Proposal's plan in three ways.

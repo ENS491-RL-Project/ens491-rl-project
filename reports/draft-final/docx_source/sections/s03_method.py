@@ -91,18 +91,17 @@ p("The agent is not told which task it faces. At the start of every episode the 
   "top-level skill takes over: the door-unlocking skill for Unlock, "
   "the DoorKey skill and the UnlockPickup skill for the other two. The opening is needed because "
   "some Unlock and UnlockPickup layouts look identical until the door is open (Section 4.3). "
-  "The demo viewer (Figure 4) uses a calibrated copy of the recogniser: the scores from which it "
-  "computes probabilities are divided by one constant fitted on layouts kept apart from training "
-  "and testing, and its threshold is 0.5. On 100 fresh layouts per task, the system with this "
-  "recogniser (three training seeds) succeeded in 98, 100 and 97–98 of 100 episodes on Unlock, DoorKey and UnlockPickup, against 98, 100 and 98 with the "
-  "correct top-level skill given.")
-# [K4, K10, R3, X8, K12]
+  "Section 4.7 follows one episode of the whole system step by step.")
+# [K4, K10, R3, X8]
 
 p("If no task passes the threshold, no top-level skill starts and the episode normally fails. The "
   "recogniser is trained on 500 layouts per task, all different from the test layouts. It is "
   "retrained each time a task is added, on stored observations from episodes of all tasks seen so far. Keeping old data in this way is called replay; the Proposal excluded it, "
-  "and we use it only here (assumption A7).")
-# [K8, N4]
+  "and we use it only here (assumption A7). The viewer of Section 4.7 uses a temperature-scaled "
+  "copy [25]: its scores are divided by one constant before the probabilities are computed, and "
+  "its threshold is 0.5; both values were fitted on validation layouts. Its check is in Section "
+  "4.3; every other recognition result in this report uses the copy described here.")
+# [K8, N4, K12, decision 0018 "Calibration"]
 
 # ------------------------------------------------------------------------------------
 h2("3.5 Training Order, Baseline and Test Layouts")
@@ -123,7 +122,7 @@ p("Two kinds of seed appear in the results. A training seed fixes the random sta
   "whole network. A layout seed fixes one "
   "generated layout. Every layout is generated from a numbered seed, and each kind of test uses its own range of "
   "seeds: stopping and held-out layouts (50 each, the same two ranges for every skill); fresh layouts (50 to 500 per test) for "
-  "further tests; and, for the retention test, one common set of "
+  "further tests; validation layouts for calibrating the recogniser; and, for the retention test, one common set of "
   "100 layouts per task, used for both systems. A further set is reserved as the final test set. "
   "It has never been run, no number in this report comes from it, and it will be opened once, "
   "for the Final Report. All layouts except the final test set are called development layouts. "
@@ -139,7 +138,7 @@ tab("Table 2. Training settings (PPO for primitives, masked PPO for composites, 
         ["Learning rate; discount factor; generalised advantage estimation λ", "3e-4; 0.99; 0.95", "3e-4; 0.99; 0.95"],
         ["PPO clip range; entropy bonus weight", "0.2; 0.01", "0.2; 0.01"],
         ["Network (hidden layers)", "147 → 64 → 64", "147 → 64 → 64"],
-        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6 (0.5 in the demo's copy)", ""],
+        ["Recogniser", "GRU, hidden size 64, window of 20 observations, confidence threshold 0.6 (0.5 in the viewer's temperature-scaled copy, Section 3.4)", ""],
     ], [3.6, 3.0, 3.0])
 # [X4, M11, K10]
 
@@ -158,7 +157,7 @@ b("**A2. The structure is declared by us.** Which lower skills a higher skill ma
 b("**A3. One task per episode.** The task stays the same for a whole episode; a "
   "switch mid-episode is not handled.")
 b("**A4. New tasks are announced.** The user declares a new task. The autoencoder's novelty score "
-  "is not used by the system or shown in the demo, because it failed its pre-set criterion (Section 4.5).")
+  "is not used by the system or shown in the viewer, because it failed its pre-set criterion (Section 4.5).")
 b("**A5. Retention by freezing.** Old skills are kept by freezing their weights, so they "
   "cannot forget; we measure whether the whole system, recognition included, still performs the "
   "old tasks.")

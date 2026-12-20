@@ -5,8 +5,8 @@ p("Within the reduced scope set in December (Section 2.1), the system runs end t
   "the Proposal's objectives has an outcome (Table 3); one, planning, was not attempted, and the "
   "final test is still to run. The "
   "rest of this section gives the three findings (reuse, retention, recognition), then what we "
-  "tested and dropped, what worked only in part, and where the system stops, then the demo and "
-  "the cost. Every success rate below comes from development layouts and, unless marked otherwise, from deterministic execution "
+  "tested and dropped, what worked only in part, and where the system stops, then the demo, "
+  "how the results differ from the plan and from related work, and the cost. Every success rate below comes from development layouts and, unless marked otherwise, from deterministic execution "
   "(Sections 3.1 and 3.5); none comes from the reserved final test set, which is still unopened.")
 
 tab("Table 3. The Proposal's objectives and how far they were met.",
@@ -22,7 +22,7 @@ tab("Table 3. The Proposal's objectives and how far they were met.",
          "Higher skills choose among frozen lower skills",
          "Reuse shown: DoorKey at three levels; UnlockPickup 49/50 against 0/50 for flat PPO stopped at its budget of 3,000,320 steps (one effective run on our side, one skill admitted under an exception, hand-written subgoals on our side only); under the default mask the learned choice beats random choice, and it matches the hand-coded order of the strict mask (4.1)"],
         ["Planning over options (stretch goal)", "Not attempted", "Future work (8)"],
-        ["A graphical interface for inspecting the agent", "Recorded-run viewer", "Done, four scenes (4.7)"],
+        ["A graphical interface for inspecting the agent", "Step-by-step viewer", "Done: four recorded scenes and two live ones (4.7)"],
     ], [2.6, 2.6, 4.4])
 # [brief objectives table; U1, U2, U12, K2, N4, P1]
 
@@ -223,6 +223,14 @@ p("Recognition is decided once per episode. Detecting a change of task in the mi
   "(assumption A3).")
 # [K9]
 
+p("The viewer's temperature-scaled copy of the recogniser (Section 3.4) was checked on 100 fresh "
+  "layouts per task, different from those of Table 5, for each of the three training seeds. It "
+  "chose the correct task in 97 of 100 Unlock episodes on each seed, 100 of 100 DoorKey and 99 to "
+  "100 of 100 UnlockPickup, and the system with it succeeded in 98, 100 and 97 to 98 of 100 "
+  "episodes (deterministic), against 98, 100 and 98 with the correct top-level skill given on "
+  "the same layouts.")
+# [K12, K13]
+
 # ------------------------------------------------------------------------------------
 h2("4.4 What We Tested and Dropped: the Progressive-Network Connection")
 p("A Progressive-Network lateral connection gave no measurable speed-up, so the final design does "
@@ -310,28 +318,43 @@ p("A choice that depends on colour was not learned. In a variant of Unlock with 
 # [S1, S2, S3]
 
 # ------------------------------------------------------------------------------------
-h2("4.7 The Demo: a Recorded-Run Viewer")
-p("A recorded-run viewer shows the system at work, step by step (Figure 4). It replays recorded "
-  "episodes and shows, at each step, the grid, the phase the agent is in (observing, choosing or "
-  "executing), the recogniser's probability for each task and the active stack of skills. Four "
-  "scenes cover the full system, a three-level hierarchy, retention against flat PPO, and the "
-  "failures of Section 4.6; each states what is shown, what we claim and the caveat. The viewer "
-  "opens in a web browser by double-click, without a server or installation.")
+h2("4.7 The Demo: Recorded and Live Runs")
+p("A step-by-step viewer makes each run of the system inspectable: at each step it shows the "
+  "grid, the stack of active skills, the recogniser's probability for each task, and whether the "
+  "recogniser is still watching or the task's own skill is running (Figure 4). A timeline under "
+  "the episode colours every step by the skill that moved the agent. The viewer calls the "
+  "recogniser the task classifier and names skills by their code names: get_key, open_door, "
+  "go_to_goal and unlock_door are the key-fetching, door-opening, go-to-goal and door-unlocking "
+  "skills. Four scenes replay recorded episodes: the full system, a three-level hierarchy, "
+  "retention against flat PPO, and the failures of Section 4.6; each states the question it "
+  "answers, our claim and its caveat.")
 
-p("Figure 4 shows one recorded DoorKey episode, which also illustrates the whole method. For its "
+p("Figure 4 shows one recorded DoorKey episode, which also illustrates the whole method. It is "
+  "on the first of the 100 common layouts of Table 5, not a chosen one, and its opening is longer "
+  "than average (Section 4.3). For its "
   "first 18 steps the shared opening runs: the door-unlocking skill first chooses its "
   "key-fetching child, which reaches the key and picks it up at step 11, then its door-opening "
-  "child, which walks to the door and opens it at step 18. The recogniser's probability for "
+  "child, which walks to the door and opens it at step 18. The probability that the viewer's "
+  "recogniser (the temperature-scaled copy) gives "
   "DoorKey is above 90 % from the third step on, but it decides only once the opening has "
   "finished. It then starts the DoorKey skill, whose first choice is the go-to-goal skill; that "
   "skill reaches the goal square in six more steps, 24 in all. Nowhere in the episode is the "
   "task's name given to the agent.")
-# [D1]
+
+p("Two live scenes run the same system on layouts chosen while the viewer runs; they "
+  "illustrate the measured results but add no evidence of their own. In the first, our agent "
+  "and the flat PPO network of training seed 42, after its training on all three tasks "
+  "in turn, play the same layout, which shows on one layout the collapse that Table 5 measures "
+  "over 100. In the second, DoorKey is added over the four frozen skills of Section 4.1 and its "
+  "new top-level skill is trained, checked with the acceptance rule and played on a new layout, "
+  "as in that section's test. Both scenes refuse layouts of the reserved final test set, so that "
+  "set stays unseen.")
+# [D1, D4, D5, T5]
 
 fig("viewer", 5.2,
-    "Figure 4. The recorded-run viewer during a DoorKey episode. The shared opening is running "
-    "(the door-unlocking skill has chosen its door-opening child) and the recogniser already gives "
-    "DoorKey almost 100 %.")
+    "Figure 4. The viewer at step 14 of a recorded DoorKey episode, with the temperature-scaled "
+    "recogniser: the shared opening is running and the recogniser already gives DoorKey 100 % "
+    "(rounded). In the timeline, hatching marks the steps before the task was recognised.")
 
 # ------------------------------------------------------------------------------------
 h2("4.8 How the Results Differ From the Plan and From Related Work")

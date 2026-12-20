@@ -27,6 +27,13 @@ Emir's decisions of 2026-12-19 are all done (retention heading, A8, reader test 
 Phase 4 in PR 46, docx and PDF copied to the course folder). Waiting for Emir: review, upload the
 draft, merge PR 45 and PR 46. If he edits the docx in Word, diff his copy before the next build.
 
+## 2026-12-20: demo section after PRs 50-52
+Branch `report/draft-final-demo`: Section 4.7 covers the live scenes and the redesign; Figure 4 is a new
+shot of the redesigned viewer (headless Edge, 1100x1000, scene 1, DoorKey, layout 210000, step 14, used
+whole). Live server check in `demo_live_check.md` (claims D4, D5). Course docx rebuilt (backup in
+`backup_2026-12-20_before_demo`), table of contents updated in Word, 30 pages; the PDF still needs
+exporting from Word.
+
 ## Open [EMIR: ...] items
 None.
 

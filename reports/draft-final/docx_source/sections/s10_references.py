@@ -26,5 +26,6 @@ for r in [
     "[22]\tS. Huang and S. Ontañón, \"A closer look at invalid action masking in policy gradient algorithms,\" in *Proceedings of the International FLAIRS Conference,* vol. 35, 2022.",
     "[23]\tA. Raffin, A. Hill, A. Gleave, A. Kanervisto, M. Ernestus, and N. Dormann, \"Stable-Baselines3: Reliable reinforcement learning implementations,\" *Journal of Machine Learning Research,* vol. 22, no. 268, pp. 1–8, 2021.",
     "[24]\tT. G. Dietterich, \"Hierarchical reinforcement learning with the MAXQ value function decomposition,\" *Journal of Artificial Intelligence Research,* vol. 13, pp. 227–303, 2000.",
+    "[25]\tC. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, \"On calibration of modern neural networks,\" in *Proceedings of the 34th International Conference on Machine Learning (ICML)*, PMLR vol. 70, pp. 1321–1330, 2017.",
 ]:
     B.append(("ref", r))
